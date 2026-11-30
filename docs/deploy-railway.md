@@ -3,8 +3,9 @@
 O serviço único (`server`) roda o Colyseus, a API HTTP e entrega o build do web na mesma origem.
 O banco é o Postgres gerenciado do Railway. As migrações rodam sozinhas no boot.
 
-Arquivos envolvidos: `Dockerfile` (build multi-stage), `.dockerignore` e `railway.json`
-(build pelo Dockerfile, health check em `/saude`, 1 réplica, reinício em caso de falha).
+Arquivos envolvidos: `Dockerfile` (build multi-stage) e `.dockerignore`. O resto da configuração fica
+no próprio serviço do Railway (passo 2), não em `railway.json`. O arquivo foi removido em 30/11/2026 para o deploy não depender dele
+(a revisão de 26/11 apontou que ele deixaria de valer em 01/12); os valores já estavam nos Settings do serviço.
 
 ## 0. Antes de começar
 
@@ -47,7 +48,15 @@ Depois disso, cada `git push` no branch configurado dispara um novo deploy no Ra
 ## 2. Criar o projeto no Railway
 
 1. Railway → **New Project** → **Deploy from GitHub repo** → autorize o acesso ao repositório → escolha-o.
-2. O Railway lê o `railway.json`: build pelo `Dockerfile`, health check em `/saude`, 1 réplica.
+2. Em **Settings** do serviço, confira (é a configuração que vale em produção):
+
+   | Onde | Campo | Valor |
+   |---|---|---|
+   | Build | Dockerfile Path | `Dockerfile` (com o arquivo na raiz, o Railway builda por ele) |
+   | Deploy | Healthcheck Path / Timeout | `/saude` / `120` s |
+   | Deploy | Restart Policy | On Failure, 5 tentativas |
+   | Deploy | Réplicas | 1 |
+
    Não precisa configurar comando de build/start nem porta.
 3. O primeiro deploy **vai falhar** até existir uma URL pública (passo 5): em produção o servidor
    se recusa a subir sem `TRUCO_URL_PUBLICA` ou `RAILWAY_PUBLIC_DOMAIN`. É esperado.
