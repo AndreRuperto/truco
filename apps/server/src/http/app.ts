@@ -360,13 +360,7 @@ export function configurarApp(app: Application, s: Servicos, x: ExtrasApp = {}):
     res.json({ linhas: await ranking(s.banco, v as Variante) });
   });
 
-  rotasLoja(api, {
-    s,
-    usuarioDe,
-    ehAdmin,
-    // Sem URL pública (só fora de produção) a origem é a do pedido, como no link mágico.
-    origem: (req) => s.urlPublica ?? origemDoPedido(req),
-  });
+  rotasLoja(api, { s, usuarioDe, ehAdmin });
 
   api.get('/salas', async (_req, res) => {
     res.json({ salas: x.listarSalas ? await x.listarSalas() : [] });

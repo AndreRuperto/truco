@@ -55,7 +55,7 @@ export function dicaAgora(msg: MsgEstado, ui: AcoesUI, vistas: readonly IdDica[]
       ? { id: 'conferir', texto: 'Pediram família fechada, que pode ser blefe. Conferir: se era família, eles pontuam; se era blefe, vocês pontuam. Deixar passar: ninguém pontua.' }
       : null,
     v.fase === 'respondendoTruco' && tem('aceitar')
-      ? { id: 'responder', texto: 'Pediram truco! Aceitar: a mão passa a valer mais. Aumentar: você sobe a aposta. Correr: eles levam o que a mão valia antes.' }
+      ? { id: 'responder', texto: 'Pediram truco! Aceitar: a mão passa a valer mais. Aumentar: a mão vale ainda mais. Correr: eles levam o que a mão valia antes.' }
       : null,
     ui.empilhaveis.length > 0
       ? {

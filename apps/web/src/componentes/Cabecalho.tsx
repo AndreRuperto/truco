@@ -12,7 +12,7 @@ interface Props {
   /** Tela atual (`Rota['tela']`): a aba dela fica marcada com aria-current. */
   atual?: string;
   /** Saldos da conta (null = sem conta ou carregando). */
-  saldos?: { fichas: number; pila: number } | null;
+  saldos?: { fichas: number } | null;
   /** Moldura equipada (aparece no avatar do menu). */
   moldura?: string | null;
 }
@@ -26,14 +26,10 @@ export function Cabecalho({ pronta, usuario, aoSair, atual, saldos, moldura }: P
       <a href="#/ranking/paulista" aria-current={aba('ranking')}>Ranking</a>
       <a href="#/loja" aria-current={aba('loja')}>Loja</a>
       {usuario && saldos && (
-        <a href="#/loja" className="cabecalho-saldo" aria-label={`Saldo: ${formatarSaldo(saldos.fichas)} Fichas e ${formatarSaldo(saldos.pila)} Pila`} data-testid="cabecalho-saldo">
+        <a href="#/loja" className="cabecalho-saldo" aria-label={`Saldo: ${formatarSaldo(saldos.fichas)} Fichas`} data-testid="cabecalho-saldo">
           <span className="ficha">
             <IconeMoeda moeda="fichas" />
             <span data-testid="saldo-cab-fichas">{formatarSaldo(saldos.fichas)}</span>
-          </span>
-          <span className="pila">
-            <IconeMoeda moeda="pila" />
-            <span data-testid="saldo-cab-pila">{formatarSaldo(saldos.pila)}</span>
           </span>
         </a>
       )}

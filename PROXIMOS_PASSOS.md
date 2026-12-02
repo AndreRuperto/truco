@@ -1,5 +1,19 @@
 # Próximos passos — Truco
 
+## 2026-12-02 · branch `feat/sem-loja-paga` · loja só com Fichas (parecer D2)
+
+- [x] Tirada a compra com dinheiro: InfinitePay, pacotes de Pila, pedidos, webhook, retorno, tela de obrigado e aba de pedidos do admin.
+  O código antigo continua no histórico (e no repositório `truco-privado`).
+- [x] Itens que custavam Pila agora custam Fichas x20 (ex.: Corda 80 Pila → 1.600 Fichas). Pila sumiu da loja, do cabeçalho e da API (`/api/loja/eu`).
+- [x] Banco intocado: coluna `carteiras.pila`, tabela `pedidos` e lançamentos antigos ficam como histórico (nenhuma migração).
+- [x] Vocabulário: "apostáveis" virou "usadas nas mesas"; textos do jogo trocaram "sobe a aposta" por "a mão vale ainda mais". Termos e Privacidade sem Pila nem InfinitePay.
+- [x] Testes: servidor 495, web 623, e2e `loja.spec.ts` e `cabecalho-saldo.spec.ts` (4) passando localmente.
+- [ ] **Termos e Privacidade:** preencher `RESPONSAVEL` (nome) e `VIGENCIA` em `apps/web/src/logica/legal.ts` (dados do André).
+- [ ] No Railway, apagar as variáveis `LOJA_PAGAMENTO` e `INFINITEPAY_*` se existirem (não fazem mais nada).
+- [ ] Quem tinha saldo de Pila (só ajustes de teste, a compra fechou em 25/11) não tem onde gastar: converter à mão por ajuste de admin, se aparecer alguém.
+- [ ] Testes Playwright instáveis no CI (tour, tutorial, anúncio do TRUCO!) falham também em PRs que não mexem no código: investigar.
+- [ ] Arquivar `truco-privado` e `voa-ai-privado` depois da confirmação do André.
+
 ## 2026-11-26 · branch `claude/mesa-3d-enquadramento` · vista 3D (PR)
 
 - [x] Estudo das cenas 3D do Júri, Conversa de Boteco e Vasco 3D; prancha-guia "Cena 3D" (https://claude.ai/artifact/3fYPVwgGuiVArScxn9LmF6, cópia em `C:\projetos\pranchas`).
@@ -132,7 +146,7 @@ O CI do GitHub Actions está sem minutos até virar o ciclo de cobrança: o gate
 - [ ] Ciclo 2 (temas, mesas e modos): pendências P2/P3 do Ciclo 1 (etiqueta de família, layout de paisagem, dica sobre o centro em 320 px, desktop 1440×900 rolando 35 px).
 - [ ] Baixa prioridade: limpar o cache de `/assets` entre deploys; avatar repetido em cada estado; limites por IP em `/api/perfil/:id` e na criação de salas; trilha de auditoria.
 
-## Loja com duas moedas — branch `claude/loja` (worktree `C:/projetos/truco-loja`), 2026-11-11
+## Loja com duas moedas — branch `claude/loja`, 2026-11-11 (SUBSTITUÍDO em 2026-12-02: a compra com dinheiro saiu, ver o topo)
 
 Design: `docs/plans/2026-11-11-loja-duas-moedas-design.md` · Plano: `docs/plans/2026-11-11-loja-duas-moedas.md` · Base legal: `docs/legal/modo-apostado-2026-11.md`.
 A branch sai de `claude/seguranca` (inclui os commits de segurança ainda sem merge).

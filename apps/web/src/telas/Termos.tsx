@@ -32,10 +32,10 @@ export function TelaTermos() {
         em pouco tempo podem não mudar o Elo. Podemos corrigir o ranking se houver trapaça ou erro.
       </p>
 
-      <h2>Fichas e Pila</h2>
+      <h2>Fichas</h2>
       <ul>
         <li>
-          Fichas e Pila <strong>não têm valor em dinheiro</strong>: não podem ser sacados, vendidos nem trocados entre si.
+          Fichas <strong>não têm valor em dinheiro</strong>. Não existe compra com dinheiro no Truco.
         </li>
         <ItensTermosLoja />
       </ul>

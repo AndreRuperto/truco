@@ -179,7 +179,7 @@ function idDoAvatar(avatar: string | null | undefined): string | null {
 }
 /** Os dois primeiros humanos ficam parceiros. */
 const ORDEM_SENTAR: Cadeira[] = [0, 2, 1, 3];
-/** Valendo Fichas, os dois primeiros ficam adversários (senão apostariam juntos contra os bots). */
+/** Valendo Fichas, os dois primeiros ficam adversários (senão jogariam juntos contra os bots pelas Fichas). */
 const ORDEM_SENTAR_CACIFE: Cadeira[] = [0, 1, 2, 3];
 const NOMES_BOT = ['Zé', 'Tião', 'Dita', 'Nhô'];
 

@@ -240,7 +240,7 @@ export function opcoesDeEntrada(f: FormLobby): OpcoesEntrada {
     ritmo: f.ritmo,
     tempoJogadaS: f.tempoJogadaS,
     modo: f.privada ? 'privada' : f.nivelBot === 'dificil' ? 'desafio' : 'classica',
-    // Sozinho contra bots não há aposta.
+    // Sozinho contra bots não há cacife.
     cacife: f.privada || f.humanos >= 2 ? (f.cacife ?? 0) : 0,
     ...(f.privada && f.semLimiteDeTempo ? { semLimiteDeTempo: true } : {}),
   };

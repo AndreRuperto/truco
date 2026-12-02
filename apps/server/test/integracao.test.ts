@@ -837,11 +837,10 @@ describe('conta suspensa (auditoria de segurança 2026-11-10)', () => {
 });
 
 /** Logado com saldo ajustado direto no banco. */
-async function logadoCom(email: string, fichas: number, pila = 0) {
+async function logadoCom(email: string, fichas: number) {
   const r = await logado(email);
   await banco.db.transaction(async (tx) => {
     if (fichas) await movimentar(tx, r.u.id, 'fichas', fichas, 'ajuste_admin');
-    if (pila) await movimentar(tx, r.u.id, 'pila', pila, 'ajuste_admin');
   });
   return r;
 }
@@ -856,7 +855,7 @@ describe('mesa com cacife', () => {
   });
 
   test('dois logados viram adversários, pagam o cacife e o estado mostra o pote e o visual', async () => {
-    const { u: ana, cliente: ca } = await logadoCom('ana@x.com', 1000, 300);
+    const { u: ana, cliente: ca } = await logadoCom('ana@x.com', 7000);
     await comprarItem(banco.db, ana.id, 'verso-chita');
     await equipar(banco.db, ana.id, 'verso', 'verso-chita');
     const { u: bia, cliente: cb } = await logadoCom('bia@x.com', 1000);
