@@ -10,7 +10,8 @@ for (const [nomeTela, uso] of [
   ['360x640', { ...devices['Pixel 7'], viewport: { width: 360, height: 640 } }],
 ] as const) {
   test(`tutorial: 1ª visita, passos guiados e pular quando quiser - ${nomeTela}`, async ({ browser }, testInfo) => {
-    test.setTimeout(120_000);
+    // A partida guiada anda devagar no CI (passou de 120 s lá); localmente leva bem menos.
+    test.setTimeout(process.env.CI ? 240_000 : 120_000);
     const ctx = await browser.newContext({ ...uso, baseURL: test.info().project.use.baseURL, storageState: SEM_VISITA });
     const page = await ctx.newPage();
     try {
