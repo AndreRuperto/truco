@@ -36,8 +36,8 @@ export function TelaPrivacidade() {
           <strong>Jogo:</strong> partidas, placares, estatísticas (truco pedido, aceito, corridas), Elo e patente, conquistas.
         </li>
         <li>
-          <strong>Loja:</strong> saldo e extrato de Fichas e Pila, itens que você tem e, quando a compra de Pila existir, os
-          pedidos (valor, status e forma de pagamento; os dados do cartão ficam só com a InfinitePay).
+          <strong>Loja:</strong> saldo e extrato de Fichas e os itens que você tem. Não há compra com dinheiro, então não
+          guardamos dados de pagamento.
         </li>
         <li>
           <strong>Endereço IP:</strong> usado só na memória do servidor, por alguns minutos, para limitar pedidos em excesso
@@ -57,7 +57,7 @@ export function TelaPrivacidade() {
       <h2>Para que usamos</h2>
       <ul>
         <li>Fazer você entrar na conta, jogar, montar o ranking e o histórico.</li>
-        <li>Manter o saldo e as compras corretos e resolver reclamações.</li>
+        <li>Manter o saldo de Fichas e os itens corretos e resolver reclamações.</li>
         <li>Proteger o jogo contra trapaça, abuso e ataques, e corrigir erros.</li>
       </ul>
 
@@ -72,9 +72,6 @@ export function TelaPrivacidade() {
         <li>
           <strong>Google</strong>: só se você escolher entrar com o Google.
         </li>
-        <li>
-          <strong>InfinitePay</strong>: quando a compra de Pila existir, processa o pagamento.
-        </li>
       </ul>
       <p>Não vendemos dados e não compartilhamos com mais ninguém, a não ser por ordem da Justiça.</p>
 
@@ -84,8 +81,7 @@ export function TelaPrivacidade() {
         <li>Conta, partidas e extrato ficam enquanto a conta existir.</li>
         <li>
           Ao excluir a conta, apagamos e-mail, Google, foto, apelido e ranking na hora. As partidas continuam no histórico
-          de quem jogou com você, como “Jogador removido”, e o extrato fica guardado sem identificação, para conferência
-          de pagamentos.
+          de quem jogou com você, como “Jogador removido”, e o extrato de Fichas fica guardado sem identificação.
         </li>
       </ul>
 
@@ -98,8 +94,7 @@ export function TelaPrivacidade() {
 
       <h2>Menores de idade</h2>
       <p>
-        O Truco não é feito para menores de 13 anos. Entre 13 e 18 anos, use com a autorização de um responsável. A compra
-        de Pila é só para maiores de 18 anos.
+        O Truco não é feito para menores de 13 anos. Entre 13 e 18 anos, use com a autorização de um responsável.
       </p>
 
       <p>

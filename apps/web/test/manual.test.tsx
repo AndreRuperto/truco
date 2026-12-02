@@ -64,7 +64,7 @@ describe('manual de como jogar', () => {
     render(<Manual varianteInicial="mineiro" />);
     const secao = (titulo: string) => screen.getByRole('heading', { level: 2, name: titulo }).closest('section')!;
     // D2: truco só da 2ª rodada é regra desta casa.
-    expect(within(secao('Truco: aumentando a aposta')).getByText(/Regra desta casa/)).toHaveTextContent(/1ª rodada/);
+    expect(within(secao('Truco: a mão valendo mais')).getByText(/Regra desta casa/)).toHaveTextContent(/1ª rodada/);
     // Mão de ferro: só com as duas duplas no limite (tipoPeloPlacar), às cegas, sem cangada (fecharRodada).
     const ferro = secao('Mão de ferro');
     expect(ferro).toHaveTextContent(/as duas duplas/);

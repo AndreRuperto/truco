@@ -86,29 +86,9 @@ describe('TelaAdmin', () => {
 });
 
 describe('admin da loja e auditoria (F4.7)', () => {
-  const PEDIDOS = [
-    { id: 'p-pago', pacoteId: 'bolso', pila: 220, valorCentavos: 990, status: 'pago', usuarioId: 2, apelido: 'ana', captureMethod: 'pix', criadoEm: '2026-11-10T12:00:00Z', pagoEm: '2026-11-10T12:01:00Z' },
-    { id: 'p-criado', pacoteId: 'punhado', pila: 90, valorCentavos: 490, status: 'criado', usuarioId: 3, apelido: 'bia', captureMethod: null, criadoEm: '2026-11-10T13:00:00Z', pagoEm: null },
-  ];
-
-  test('pedidos: tabela com data, usuário, pacote, valor e status; estorno só no pago e com confirmação', async () => {
-    const user = userEvent.setup();
-    const estorno = vi.fn(async () => ({ resultado: 'estornado', debitado: 220, faltou: 0 }));
-    const api = apiFalsa({ pedidos: vi.fn(async () => ({ pedidos: PEDIDOS })), estorno });
-    render(<TelaAdmin aba="pedidos" api={api} />);
-    const tabela = await screen.findByRole('table', { name: 'Pedidos de Pila' });
-    const linhas = within(tabela).getAllByRole('row');
-    expect(linhas).toHaveLength(3);
-    expect(linhas[1]).toHaveTextContent('ana');
-    expect(linhas[1]).toHaveTextContent('bolso');
-    expect(linhas[1]).toHaveTextContent('R$ 9,90');
-    expect(linhas[1]).toHaveTextContent('pago');
-    expect(within(linhas[2]).queryByRole('button', { name: /estornado/ })).toBeNull();
-    await user.click(within(linhas[1]).getByRole('button', { name: 'Marcar estornado…' }));
-    expect(estorno).not.toHaveBeenCalled();
-    await user.click(screen.getByRole('button', { name: 'Confirmar estorno' }));
-    expect(estorno).toHaveBeenCalledWith('p-pago');
-    expect(await screen.findByRole('status')).toHaveTextContent('Estornado: 220 Pila tirados.');
+  test('não há mais aba de pedidos (sem compra com dinheiro)', async () => {
+    render(<TelaAdmin aba="resumo" api={apiFalsa()} />);
+    expect(screen.queryByRole('link', { name: 'Pedidos' })).toBeNull();
   });
 
   test('usuários: ajuste de saldo exige motivo e confirmação antes de enviar', async () => {
@@ -117,8 +97,7 @@ describe('admin da loja e auditoria (F4.7)', () => {
     render(<TelaAdmin aba="usuarios" api={apiFalsa({ ajuste })} />);
     const cartao = await screen.findByRole('listitem', { name: 'ana' });
     await user.click(within(cartao).getByRole('button', { name: 'Ajustar saldo…' }));
-    await user.selectOptions(within(cartao).getByLabelText('Moeda'), 'fichas');
-    await user.type(within(cartao).getByLabelText('Quanto (use - para tirar)'), '50');
+    await user.type(within(cartao).getByLabelText('Quantas Fichas (use - para tirar)'), '50');
     await user.click(within(cartao).getByRole('button', { name: 'Revisar' }));
     expect(within(cartao).getByRole('alert')).toHaveTextContent('Diga o motivo');
     await user.type(within(cartao).getByLabelText('Motivo'), 'compensação');

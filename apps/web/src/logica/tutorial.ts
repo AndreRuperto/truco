@@ -144,7 +144,7 @@ export function passoDoTutorial(msg: MsgEstado, nome: (c: Cadeira) => string): P
     return {
       id: 'responder',
       titulo: 'Pediram truco!',
-      texto: 'Aceitar: a mão passa a valer mais. Correr: eles levam o que a mão valia. Aumentar: você sobe a aposta.',
+      texto: 'Aceitar: a mão passa a valer mais. Correr: eles levam o que a mão valia. Aumentar: a mão vale ainda mais.',
       topico: 'truco',
       repete: true,
     };

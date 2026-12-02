@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { gratisDoSlot, itemPorId, ITENS, PACOTES, pacotePorId, SLOTS } from '../src/loja/catalogo';
+import { gratisDoSlot, itemPorId, ITENS, SLOTS } from '../src/loja/catalogo';
 import {
   bonusDoDia,
   CACIFES_MESA,
@@ -95,16 +95,9 @@ describe('catálogo', () => {
       ['habilidade-floreios', { moeda: 'fichas', valor: 5000 }],
     ]);
   });
-  it('itens de Fichas não estão à venda por Pila e vice-versa (um preço só)', () => {
-    expect(ITENS.some((i) => i.preco?.moeda === 'fichas')).toBe(true);
-    expect(ITENS.some((i) => i.preco?.moeda === 'pila')).toBe(true);
-  });
-  it('pacotes respeitam o mínimo da InfinitePay (R$ 1,00)', () => {
-    for (const p of PACOTES) {
-      expect(p.centavos).toBeGreaterThanOrEqual(100);
-      expect(Number.isInteger(p.pila)).toBe(true);
-      expect(pacotePorId(p.id)).toBe(p);
-    }
-    expect(pacotePorId('x')).toBeNull();
+  it('tudo que tem preço é em Fichas: não há moeda comprada com dinheiro (docs/revisao: D2)', () => {
+    expect(ITENS.filter((i) => i.preco).every((i) => i.preco!.moeda === 'fichas')).toBe(true);
+    // Os preços que eram de Pila viraram Fichas x20 (Corda: 80 Pila -> 1.600 Fichas).
+    expect(itemPorId('moldura-corda')?.preco).toEqual({ moeda: 'fichas', valor: 1600 });
   });
 });

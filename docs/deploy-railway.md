@@ -3,8 +3,9 @@
 O serviço único (`server`) roda o Colyseus, a API HTTP e entrega o build do web na mesma origem.
 O banco é o Postgres gerenciado do Railway. As migrações rodam sozinhas no boot.
 
-Arquivos envolvidos: `Dockerfile` (build multi-stage), `.dockerignore` e `railway.json`
-(build pelo Dockerfile, health check em `/saude`, 1 réplica, reinício em caso de falha).
+Arquivos envolvidos: `Dockerfile` (build multi-stage) e `.dockerignore`. O resto da configuração fica
+no próprio serviço do Railway (passo 2), não em `railway.json`. O arquivo foi removido em 30/11/2026 para o deploy não depender dele
+(a revisão de 26/11 apontou que ele deixaria de valer em 01/12); os valores já estavam nos Settings do serviço.
 
 ## 0. Antes de começar
 
@@ -47,7 +48,15 @@ Depois disso, cada `git push` no branch configurado dispara um novo deploy no Ra
 ## 2. Criar o projeto no Railway
 
 1. Railway → **New Project** → **Deploy from GitHub repo** → autorize o acesso ao repositório → escolha-o.
-2. O Railway lê o `railway.json`: build pelo `Dockerfile`, health check em `/saude`, 1 réplica.
+2. Em **Settings** do serviço, confira (é a configuração que vale em produção):
+
+   | Onde | Campo | Valor |
+   |---|---|---|
+   | Build | Dockerfile Path | `Dockerfile` (com o arquivo na raiz, o Railway builda por ele) |
+   | Deploy | Healthcheck Path / Timeout | `/saude` / `120` s |
+   | Deploy | Restart Policy | On Failure, 5 tentativas |
+   | Deploy | Réplicas | 1 |
+
    Não precisa configurar comando de build/start nem porta.
 3. O primeiro deploy **vai falhar** até existir uma URL pública (passo 5): em produção o servidor
    se recusa a subir sem `TRUCO_URL_PUBLICA` ou `RAILWAY_PUBLIC_DOMAIN`. É esperado.
@@ -73,10 +82,7 @@ Sem `DATABASE_URL` o servidor usa PGlite em disco dentro do container — os dad
 | `GOOGLE_CLIENT_ID` | para login Google | client ID (passo 6). Sem ela, o botão do Google não aparece. |
 | `TRUCO_ORIGENS` | raro | outras origens aceitas no CORS, separadas por vírgula |
 | `TRUCO_K_ELO` | não | K do Elo (inteiro de 1 a 100; padrão 32) |
-| `ADMIN_EMAILS` | para ter admin | e-mails de quem vê o painel `#/admin`, separados por vírgula (ex. `andrerupertodev@gmail.com`). Sem ela, ninguém é admin. |
-| `LOJA_PAGAMENTO` | só para vender Pila | `on` liga a compra de Pila pela InfinitePay. **Não ligue antes do advogado e da confirmação por escrito da InfinitePay** (ver `docs/legal/` e `docs/plans/2026-11-11-loja-duas-moedas-design.md`). Sem ela, a loja funciona só com itens de Fichas e mostra "em breve" nos pacotes. `simulado` é só para E2E/dev e é ignorado em produção. |
-| `INFINITEPAY_HANDLE` | com `LOJA_PAGAMENTO=on` | sua InfiniteTag, sem o `$`. O checkout precisa estar habilitado em Configurações do Checkout no app da InfinitePay. |
-| `INFINITEPAY_API_KEY` | opcional | chave `inchk_...` do Checkout Integrado (vai no header `X-Api-Key`; só no servidor). |
+| `ADMIN_EMAILS` | para ter admin | e-mails de quem vê o painel `#/admin`, separados por vírgula (ex. `voce@exemplo.com`). Sem ela, ninguém é admin. |
 | `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` | recomendada | `15` — tempo de desligamento gracioso (ver abaixo) |
 
 **Desligamento gracioso.** A cada redeploy o Railway manda `SIGTERM` ao deployment antigo e, passado o
@@ -92,15 +98,10 @@ morrer no meio (crash, `SIGKILL`), o próximo boot fecha as partidas que ficaram
 **Não** defina `PORT` (o Railway injeta). **Não** defina `TRUCO_PGLITE`, `TRUCO_TEMPOS` nem
 `TRUCO_EMAIL_TESTE` em produção (são de teste; a última é ignorada em produção).
 
-### Loja: webhook e retorno
+### Loja
 
-O servidor monta sozinho, a partir de `TRUCO_URL_PUBLICA` (ou do domínio do Railway):
-- retorno do checkout: `https://<site>/api/loja/retorno`
-- webhook: `https://<site>/api/loja/webhook/infinitepay`
-
-O webhook da InfinitePay não tem assinatura: o servidor nunca credita pelo corpo dele, sempre confere
-com o `payment_check`. Não há sandbox: o teste real é comprar o menor pacote (R$ 4,90) e estornar pelo
-app da InfinitePay; depois do estorno, desconte o Pila no painel de admin (`POST /api/admin/usuarios/:id/ajuste`).
+A loja só vende itens de visual por Fichas (ganhas jogando). Não há compra com dinheiro desde 2026-12:
+as variáveis antigas `LOJA_PAGAMENTO` e `INFINITEPAY_*` não fazem mais nada e podem sair do serviço.
 
 ## 5. Domínio
 

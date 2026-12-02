@@ -13,53 +13,52 @@ beforeAll(async () => {
 beforeEach(() => b.limpar());
 afterAll(() => b.fechar());
 
-async function jogador(fichas: number, pila: number): Promise<number> {
+async function jogador(fichas: number): Promise<number> {
   const [u] = await b.db.insert(usuarios).values({ apelido: `J${Math.random().toString(36).slice(2, 8)}` }).returning();
   await carteiraDe(b.db, u.id, new Date('2026-11-11T15:00:00Z'));
   const s = await saldosDe(b.db, u.id);
   await b.db.transaction(async (tx) => {
     await movimentar(tx, u.id, 'fichas', fichas - s.fichas, 'ajuste_admin');
-    await movimentar(tx, u.id, 'pila', pila, 'ajuste_admin');
   });
   return u.id;
 }
 
 describe('loja: comprar', () => {
-  test('compra com Pila só mexe no Pila; com Fichas, só nas Fichas', async () => {
-    const id = await jogador(4000, 300);
+  test('compra com Fichas desconta só as Fichas (os itens que eram de Pila custam x20)', async () => {
+    const id = await jogador(8000);
     expect(await comprarItem(b.db, id, 'verso-azulejo')).toBe('ok');
-    expect(await saldosDe(b.db, id)).toEqual({ fichas: 4000, pila: 100 });
+    expect(await saldosDe(b.db, id)).toEqual({ fichas: 4000, pila: 0 });
     expect(await comprarItem(b.db, id, 'moldura-giz')).toBe('ok');
-    expect(await saldosDe(b.db, id)).toEqual({ fichas: 1000, pila: 100 });
+    expect(await saldosDe(b.db, id)).toEqual({ fichas: 1000, pila: 0 });
     expect((await inventarioDe(b.db, id)).sort()).toEqual(['moldura-giz', 'verso-azulejo']);
   });
 
   test('sem saldo não entra no inventário; repetido e inexistente são recusados', async () => {
-    const id = await jogador(1000, 50);
+    const id = await jogador(1000);
     expect(await comprarItem(b.db, id, 'verso-chita')).toBe('saldo');
     expect(await comprarItem(b.db, id, 'roupa-campeao')).toBe('saldo');
-    expect(await inventarioDe(b.db, id)).toEqual([]);
-    expect(await saldosDe(b.db, id)).toEqual({ fichas: 1000, pila: 50 });
     expect(await comprarItem(b.db, id, 'moldura-corda')).toBe('saldo');
-    await b.db.transaction((tx) => movimentar(tx, id, 'pila', 100, 'ajuste_admin'));
+    expect(await inventarioDe(b.db, id)).toEqual([]);
+    expect(await saldosDe(b.db, id)).toEqual({ fichas: 1000, pila: 0 });
+    await b.db.transaction((tx) => movimentar(tx, id, 'fichas', 600, 'ajuste_admin'));
     expect(await comprarItem(b.db, id, 'moldura-corda')).toBe('ok');
     expect(await comprarItem(b.db, id, 'moldura-corda')).toBe('ja-tem');
-    expect(await saldosDe(b.db, id)).toEqual({ fichas: 1000, pila: 70 });
+    expect(await saldosDe(b.db, id)).toEqual({ fichas: 0, pila: 0 });
     expect(await comprarItem(b.db, id, 'x')).toBe('inexistente');
     expect(await comprarItem(b.db, id, 'verso-classico')).toBe('gratis');
   });
 
   test('duas compras do mesmo item ao mesmo tempo cobram uma vez', async () => {
-    const id = await jogador(1000, 500);
+    const id = await jogador(3000);
     const r = await Promise.all([comprarItem(b.db, id, 'verso-boteco'), comprarItem(b.db, id, 'verso-boteco')]);
     expect(r.sort()).toEqual(['ja-tem', 'ok']);
-    expect((await saldosDe(b.db, id)).pila).toBe(380);
+    expect((await saldosDe(b.db, id)).fichas).toBe(600);
   });
 });
 
 describe('loja: equipar e visual', () => {
   test('só equipa o que tem (ou de série), no slot certo', async () => {
-    const id = await jogador(1000, 1000);
+    const id = await jogador(19000);
     expect(await equipar(b.db, id, 'verso', 'verso-chita')).toBe('nao-tem');
     expect(await equipar(b.db, id, 'verso', 'moldura-corda')).toBe('invalido');
     expect(await equipar(b.db, id, 'nada', 'verso-chita')).toBe('invalido');
@@ -80,7 +79,7 @@ describe('loja: equipar e visual', () => {
   });
 
   test('Floreios: só equipa depois de comprar; equipado entra em equipados.habilidade', async () => {
-    const id = await jogador(6000, 0);
+    const id = await jogador(6000);
     expect(await equipar(b.db, id, 'habilidade', 'habilidade-floreios')).toBe('nao-tem');
     await comprarItem(b.db, id, 'habilidade-floreios');
     expect(await equipar(b.db, id, 'habilidade', 'habilidade-floreios')).toBe('ok');
@@ -90,7 +89,7 @@ describe('loja: equipar e visual', () => {
   });
 
   test('avatar da loja vai para usuarios.avatar', async () => {
-    const id = await jogador(1000, 200);
+    const id = await jogador(2400);
     expect(await equipar(b.db, id, 'avatar', 'avatar-violeiro')).toBe('nao-tem');
     await comprarItem(b.db, id, 'avatar-violeiro');
     expect(await equipar(b.db, id, 'avatar', 'avatar-violeiro')).toBe('ok');

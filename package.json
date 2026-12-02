@@ -10,5 +10,10 @@
     "test": "pnpm -r test",
     "test:e2e": "pnpm --filter @truco/web test:e2e",
     "typecheck": "pnpm -r typecheck"
+  },
+  "pnpm": {
+    "overrides": {
+      "ws@>=8.0.0 <8.23.0": "^8.23.0"
+    }
   }
 }

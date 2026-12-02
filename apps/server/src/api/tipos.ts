@@ -201,13 +201,12 @@ export interface PartidaAdmin {
   jogadores: JogadorPartidaAdmin[];
 }
 
-// ---------- loja (Fichas e Pila) ----------
+// ---------- loja (Fichas) ----------
 
 export type {
   EstampaVerso,
   EstiloMoldura,
   ItemLoja,
-  PacotePila,
   Slot,
   SuperficieTampo,
   VisualAvatar,
@@ -230,9 +229,6 @@ export interface VisualJogador {
 /** `GET /api/loja/catalogo`. */
 export interface CatalogoApi {
   itens: import('../loja/catalogo').ItemLoja[];
-  pacotes: import('../loja/catalogo').PacotePila[];
-  /** false = compra de Pila desligada (a loja mostra "em breve"). */
-  pagamentoAtivo: boolean;
 }
 
 export interface LancamentoApi {
@@ -248,7 +244,6 @@ export interface LancamentoApi {
 /** `GET /api/loja/eu`. */
 export interface CarteiraApi {
   fichas: number;
-  pila: number;
   inventario: string[];
   equipados: Partial<Record<'verso' | 'roupa' | 'moldura' | 'tampo' | 'habilidade', string>>;
   /** Avatar da conta (`pronto:`, `loja:` ou imagem), para a loja saber qual está em uso. */
@@ -256,22 +251,6 @@ export interface CarteiraApi {
   /** Bônus aplicados nesta leitura (cadastro, diário, resgate), para o aviso na tela. */
   bonus: { motivo: import('../loja/regras').Motivo; delta: number }[];
   extrato: LancamentoApi[];
-}
-
-export interface PedidoApi {
-  id: string;
-  pacoteId: string;
-  pila: number;
-  valorCentavos: number;
-  status: 'criado' | 'pago' | 'estornado';
-}
-
-export interface PedidoAdmin extends PedidoApi {
-  usuarioId: number;
-  apelido: string;
-  captureMethod: string | null;
-  criadoEm: string;
-  pagoEm: string | null;
 }
 
 /** `GET /api/admin/auditoria`: o que os admins fizeram, mais nova primeiro. */
@@ -284,13 +263,6 @@ export interface LinhaAuditoria {
   /** Só ids, valores e o texto do admin (nunca e-mail de terceiros). */
   detalhe: unknown;
   criadoEm: string;
-}
-
-/** `POST /api/admin/pedidos/:id/estorno`. */
-export interface ResultadoEstornoApi {
-  resultado: 'estornado' | 'ja-estornado' | 'nao-pago' | 'desconhecido';
-  debitado: number;
-  faltou: number;
 }
 
 
