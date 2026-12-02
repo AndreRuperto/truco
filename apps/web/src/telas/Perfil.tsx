@@ -401,7 +401,7 @@ function ExcluirConta({ apelido, excluir, aoExcluir }: { apelido: string; exclui
     <section className="excluir-conta" aria-labelledby="titulo-excluir-conta">
       <h2 id="titulo-excluir-conta">Excluir conta</h2>
       <p>
-        Não dá para desfazer. Seu e-mail, Google, foto e apelido são apagados, você sai do ranking e perde Fichas, Pila e
+        Não dá para desfazer. Seu e-mail, Google, foto e apelido são apagados, você sai do ranking e perde Fichas e
         itens. As partidas ficam no histórico de quem jogou com você, como “Jogador removido”.
       </p>
       <form className="formulario" onSubmit={enviar}>

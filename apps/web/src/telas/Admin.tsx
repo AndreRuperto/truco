@@ -1,5 +1,4 @@
-import type { DiaAdmin, LinhaAuditoria, MesaAdmin, PaginaPartidasAdmin, PartidaAdmin, PedidoAdmin, UsuarioAdmin, VisaoPartidasAdmin } from '@truco/api';
-import { formatarReais } from '../logica/lojaItens';
+import type { DiaAdmin, LinhaAuditoria, MesaAdmin, PaginaPartidasAdmin, PartidaAdmin, UsuarioAdmin, VisaoPartidasAdmin } from '@truco/api';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Avatar } from '../componentes/Avatar';
 import { NOME_MODO, NOME_VARIANTE } from '../logica/conta';
@@ -9,7 +8,7 @@ import { useCarregar } from '../rede/hooks';
 
 type ApiAdmin = Pick<Api, 'admin'>;
 
-const NOME_ABA: Record<AbaAdmin, string> = { resumo: 'Resumo', usuarios: 'Usuários', pedidos: 'Pedidos', auditoria: 'Auditoria', mesas: 'Mesas agora', partidas: 'Partidas' };
+const NOME_ABA: Record<AbaAdmin, string> = { resumo: 'Resumo', usuarios: 'Usuários', auditoria: 'Auditoria', mesas: 'Mesas agora', partidas: 'Partidas' };
 
 const DATA = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' });
 const DATA_HORA = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
@@ -28,7 +27,6 @@ export function TelaAdmin({ aba, api }: { aba: AbaAdmin; api: ApiAdmin }) {
       </nav>
       {aba === 'resumo' && <Resumo api={api} />}
       {aba === 'usuarios' && <Usuarios api={api} />}
-      {aba === 'pedidos' && <Pedidos api={api} />}
       {aba === 'auditoria' && <Auditoria api={api} />}
       {aba === 'mesas' && <Mesas api={api} />}
       {aba === 'partidas' && <Partidas api={api} />}
@@ -165,7 +163,6 @@ function Usuarios({ api }: { api: ApiAdmin }) {
 
 function CartaoUsuario({ u, api, aoMudar }: { u: UsuarioAdmin; api: ApiAdmin; aoMudar: () => void }) {
   const [modo, setModo] = useState<'ver' | 'apelido' | 'banir' | 'ajuste' | 'confirmar-ajuste'>('ver');
-  const [moeda, setMoeda] = useState<'fichas' | 'pila'>('fichas');
   const [delta, setDelta] = useState('');
   const [motivo, setMotivo] = useState('');
   const [apelido, setApelido] = useState(u.apelido);
@@ -233,12 +230,7 @@ function CartaoUsuario({ u, api, aoMudar }: { u: UsuarioAdmin; api: ApiAdmin; ao
             setModo('confirmar-ajuste');
           }}
         >
-          <label htmlFor={`admin-moeda-${u.id}`}>Moeda</label>
-          <select id={`admin-moeda-${u.id}`} value={moeda} onChange={(e) => setMoeda(e.target.value as 'fichas' | 'pila')}>
-            <option value="fichas">Fichas</option>
-            <option value="pila">Pila</option>
-          </select>
-          <label htmlFor={`admin-delta-${u.id}`}>Quanto (use - para tirar)</label>
+          <label htmlFor={`admin-delta-${u.id}`}>Quantas Fichas (use - para tirar)</label>
           <input id={`admin-delta-${u.id}`} inputMode="numeric" value={delta} onChange={(e) => setDelta(e.target.value)} autoFocus />
           <label htmlFor={`admin-motivo-${u.id}`}>Motivo</label>
           <input id={`admin-motivo-${u.id}`} value={motivo} maxLength={120} onChange={(e) => setMotivo(e.target.value)} />
@@ -254,9 +246,9 @@ function CartaoUsuario({ u, api, aoMudar }: { u: UsuarioAdmin; api: ApiAdmin; ao
         <div className="admin-confirmar" role="group" aria-label={`Ajustar saldo de ${u.apelido}`}>
           <p>
             {Number(delta) > 0 ? '+' : ''}
-            {Number(delta)} {moeda === 'fichas' ? 'Fichas' : 'Pila'} para {u.apelido}. Motivo: {motivo.trim()}. Fica no extrato e na auditoria.
+            {Number(delta)} Fichas para {u.apelido}. Motivo: {motivo.trim()}. Fica no extrato e na auditoria.
           </p>
-          <button type="button" className="admin-botao" disabled={ocupado} onClick={() => void agir(() => api.admin.ajuste(u.id, moeda, Number(delta), motivo.trim()))}>
+          <button type="button" className="admin-botao" disabled={ocupado} onClick={() => void agir(() => api.admin.ajuste(u.id, 'fichas', Number(delta), motivo.trim()))}>
             Confirmar ajuste
           </button>
           <button type="button" className="admin-botao secundario" onClick={() => setModo('ajuste')}>
@@ -320,92 +312,6 @@ function CartaoUsuario({ u, api, aoMudar }: { u: UsuarioAdmin; api: ApiAdmin; ao
         </p>
       )}
     </li>
-  );
-}
-
-// ---------- pedidos de Pila ----------
-
-const NOME_STATUS: Record<PedidoAdmin['status'], string> = { criado: 'criado', pago: 'pago', estornado: 'estornado' };
-
-function Pedidos({ api }: { api: ApiAdmin }) {
-  const { dados, erro, carregando, recarregar } = useCarregar(() => api.admin.pedidos(), []);
-  const [confirmando, setConfirmando] = useState<string | null>(null);
-  const [aviso, setAviso] = useState<string | null>(null);
-  const [erroAcao, setErroAcao] = useState<string | null>(null);
-  const estornar = async (id: string) => {
-    setErroAcao(null);
-    try {
-      const r = await api.admin.estorno(id);
-      const faltou = r.faltou ? ` Faltaram ${r.faltou} (já tinham sido gastos).` : '';
-      setAviso(`Estornado: ${r.debitado} Pila tirados.${faltou}`);
-      setConfirmando(null);
-      recarregar();
-    } catch (e) {
-      setErroAcao(e instanceof Error ? e.message : String(e));
-    }
-  };
-  return (
-    <section aria-label="Pedidos de Pila">
-      <Estado carregando={carregando} erro={erro} temDados={!!dados} />
-      {aviso && <p role="status">{aviso}</p>}
-      {erroAcao && (
-        <p className="erro-form" role="alert">
-          {erroAcao}
-        </p>
-      )}
-      {dados && dados.pedidos.length === 0 && <p className="admin-vazio">Nenhum pedido ainda.</p>}
-      {dados && dados.pedidos.length > 0 && (
-        <div className="admin-tabela-rolagem">
-        <table className="admin-tabela">
-          <caption>Pedidos de Pila</caption>
-          <thead>
-            <tr>
-              <th scope="col">Data</th>
-              <th scope="col">Usuário</th>
-              <th scope="col">Pacote</th>
-              <th scope="col">Valor</th>
-              <th scope="col">Status</th>
-              <th scope="col">
-                <span className="so-leitor">Ações</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {dados.pedidos.map((p) => (
-              <tr key={p.id}>
-                <td>{fmt(DATA_HORA, p.criadoEm)}</td>
-                <td>
-                  <a href={hrefDe({ tela: 'perfil', id: p.usuarioId })}>{p.apelido}</a>
-                </td>
-                <td>
-                  {p.pacoteId} ({p.pila} Pila)
-                </td>
-                <td>{formatarReais(p.valorCentavos)}</td>
-                <td>{NOME_STATUS[p.status]}</td>
-                <td>
-                  {p.status === 'pago' &&
-                    (confirmando === p.id ? (
-                      <span role="group" aria-label={`Estornar o pedido de ${p.apelido}`}>
-                        <button type="button" className="admin-botao perigo" onClick={() => void estornar(p.id)}>
-                          Confirmar estorno
-                        </button>
-                        <button type="button" className="admin-botao secundario" onClick={() => setConfirmando(null)}>
-                          Cancelar
-                        </button>
-                      </span>
-                    ) : (
-                      <button type="button" className="admin-botao perigo-leve" onClick={() => setConfirmando(p.id)}>
-                        Marcar estornado…
-                      </button>
-                    ))}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        </div>
-      )}
-    </section>
   );
 }
 

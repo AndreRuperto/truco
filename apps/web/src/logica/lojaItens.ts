@@ -1,12 +1,11 @@
 import type { CarteiraApi, ItemLoja, Slot, VisualMoldura, VisualRoupa, VisualVerso } from '@truco/api';
 import type { CSSProperties } from 'react';
 
-const REAIS = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const NUMERO = new Intl.NumberFormat('pt-BR');
 
-export const formatarReais = (centavos: number): string => REAIS.format(centavos / 100);
 export const formatarSaldo = (n: number): string => NUMERO.format(n);
 
+/** `pila` só aparece em lançamentos antigos do extrato (a moeda paga saiu em 2026-12). */
 export const NOME_MOEDA = { fichas: 'Fichas', pila: 'Pila' } as const;
 
 export function rotuloPreco(item: ItemLoja): string {
@@ -27,7 +26,7 @@ export function equipadoNoSlot(slot: Slot, c: Pick<CarteiraApi, 'equipados' | 'a
 export function estadoDoItem(item: ItemLoja, c: CarteiraApi | null, itens: readonly ItemLoja[]): EstadoItem {
   if (equipadoNoSlot(item.slot, c, itens) === item.id) return 'equipado';
   if (!item.preco || c?.inventario.includes(item.id)) return 'equipar';
-  const saldo = c ? (item.preco.moeda === 'fichas' ? c.fichas : c.pila) : 0;
+  const saldo = c && item.preco.moeda === 'fichas' ? c.fichas : 0;
   return saldo >= item.preco.valor ? 'comprar' : 'sem-saldo';
 }
 

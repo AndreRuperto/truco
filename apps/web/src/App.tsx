@@ -8,7 +8,7 @@ import { formInicial, gravarAvatarLocal, lerApelido, lerAvatarLocal, lerPreferen
 import { criarMesaAberta, criarMesaPrivada, entrarNaMesa, entrarPorCodigo, lerToken, tentarReconectar } from './rede/conexao';
 import { useCarteira, useFila, useLoja, useSessao } from './rede/hooks';
 import { api, carteira, loja, lojaFila, sessao } from './rede/instancia';
-import { TelaLoja, TelaLojaObrigado } from './telas/Loja';
+import { TelaLoja } from './telas/Loja';
 import { type AvisoBonusDados, avisoDosBonus, itemPorIdDoCatalogo, temFloreios, versoEquipado } from './logica/lojaApp';
 import { vista3dLiberada } from './logica/visualizacaoMesa';
 import { marcarTutorial } from './logica/tutorial';
@@ -342,13 +342,6 @@ export function App() {
           />
         );
         break;
-      case 'lojaObrigado':
-        conteudo = ses.usuario ? (
-          <TelaLojaObrigado pedido={rota.pedido} api={api} aoPago={() => void carteira.carregar()} />
-        ) : (
-          <PedirLogin titulo="Compra de Pila" pronta={ses.pronta} />
-        );
-        break;
       case 'admin':
         conteudo = ses.usuario ? <TelaAdmin aba={rota.aba} api={api} /> : <PedirLogin titulo="Admin" pronta={ses.pronta} />;
         break;
@@ -401,7 +394,7 @@ export function App() {
           <Cabecalho
             pronta={ses.pronta}
             usuario={ses.usuario}
-            atual={rota.tela === 'perfil' && rota.id !== null ? undefined : rota.tela === 'lojaObrigado' ? 'loja' : rota.tela}
+            atual={rota.tela === 'perfil' && rota.id !== null ? undefined : rota.tela}
             saldos={cart.carteira}
             moldura={itemPorIdDoCatalogo(cart.catalogo, cart.carteira?.equipados.moldura)}
             aoSair={() => {

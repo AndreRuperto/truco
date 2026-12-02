@@ -2,8 +2,10 @@ import { PATENTES, type Patente, patenteDe } from '../ranking/elo';
 
 /*
  * Regras da economia do jogo (design: docs/plans/2026-11-11-loja-duas-moedas-design.md).
- * Fichas: ganhas jogando, apostáveis. Pila: comprado em reais, só para itens.
- * NÃO existe conversão entre as duas moedas.
+ * Fichas: ganhas jogando (cadastro, bônus do dia, prêmios), usadas nas mesas com cacife e na loja.
+ * Não valem dinheiro, não se compram e não se sacam.
+ * `pila` e os motivos `compra_pila`/`estorno_pila` ficam só para o extrato antigo: a moeda paga
+ * saiu em 2026-12 e nada novo é lançado nela.
  */
 
 export const MOEDAS = ['fichas', 'pila'] as const;

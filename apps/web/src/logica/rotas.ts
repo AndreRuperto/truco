@@ -13,27 +13,17 @@ export type Rota =
   | { tela: 'privacidade' }
   | { tela: 'termos' }
   | { tela: 'admin'; aba: AbaAdmin }
-  | { tela: 'loja'; aba: AbaLoja }
-  | { tela: 'lojaObrigado'; pedido: string | null };
+  | { tela: 'loja'; aba: AbaLoja };
 
-/**
- * Compra de Pila com dinheiro real (aba "Comprar Pila"). FECHADA desde 2026-11-25: sem a aba,
- * `#/loja/pila` cai na Loja normal. Para reabrir, troque para `true` junto com
- * `COMPRA_PILA_ABERTA` do servidor (apps/server/src/loja/compraPila.ts).
- */
-export const COMPRA_PILA_ABERTA: boolean = false;
-
-/** Todas as abas que a loja conhece: os slots de itens e os pacotes de Pila. */
-const TODAS_ABAS_LOJA = ['verso', 'roupa', 'moldura', 'avatar', 'tampo', 'habilidade', 'pila'] as const;
-export type AbaLoja = (typeof TODAS_ABAS_LOJA)[number];
-/** Abas que aparecem e que a rota aceita (sem "pila" enquanto a compra estiver fechada). */
-export const ABAS_LOJA: readonly AbaLoja[] = COMPRA_PILA_ABERTA ? TODAS_ABAS_LOJA : TODAS_ABAS_LOJA.filter((a) => a !== 'pila');
+/** Abas da loja: os slots de itens. Não há compra com dinheiro (docs/revisao: D2). */
+export const ABAS_LOJA = ['verso', 'roupa', 'moldura', 'avatar', 'tampo', 'habilidade'] as const;
+export type AbaLoja = (typeof ABAS_LOJA)[number];
 
 /** Abas do perfil: dados da conta (só no próprio), pontos por variante e conquistas. */
 export const ABAS_PERFIL = ['conta', 'pontos', 'conquistas'] as const;
 export type AbaPerfil = (typeof ABAS_PERFIL)[number];
 
-export const ABAS_ADMIN = ['resumo', 'usuarios', 'pedidos', 'auditoria', 'mesas', 'partidas'] as const;
+export const ABAS_ADMIN = ['resumo', 'usuarios', 'auditoria', 'mesas', 'partidas'] as const;
 export type AbaAdmin = (typeof ABAS_ADMIN)[number];
 
 export function lerRota(hash: string): Rota {
@@ -69,13 +59,8 @@ export function lerRota(hash: string): Rota {
       return { tela: 'termos' };
     case 'admin':
       return { tela: 'admin', aba: (ABAS_ADMIN as readonly string[]).includes(partes[1]) ? (partes[1] as AbaAdmin) : 'resumo' };
-    case 'loja': {
-      if (partes[1] === 'obrigado') {
-        const id = new URLSearchParams(busca).get('pedido');
-        return { tela: 'lojaObrigado', pedido: id && /^[0-9a-f-]{36}$/.test(id) ? id : null };
-      }
+    case 'loja':
       return { tela: 'loja', aba: (ABAS_LOJA as readonly string[]).includes(partes[1]) ? (partes[1] as AbaLoja) : 'verso' };
-    }
     default:
       return { tela: 'inicio' };
   }
@@ -110,8 +95,6 @@ export function hrefDe(r: Rota): string {
       return r.aba === 'resumo' ? '#/admin' : `#/admin/${r.aba}`;
     case 'loja':
       return r.aba === 'verso' ? '#/loja' : `#/loja/${r.aba}`;
-    case 'lojaObrigado':
-      return r.pedido ? `#/loja/obrigado?pedido=${r.pedido}` : '#/loja/obrigado';
   }
 }
 

@@ -362,7 +362,7 @@ export function opcoesDaSala(cru: unknown): OpcoesSala {
   // Mesa privada é para chamar gente pelo link: com 1 humano ela começaria na hora, sem sala de
   // espera (e sem link). Espera até 4; o dono pode começar com bots quando quiser.
   const humanosMesa = modo === 'privada' && humanos < 2 ? 4 : humanos;
-  // Sozinho contra bots não há com quem apostar.
+  // Sozinho contra bots não há com quem disputar Fichas.
   const cacife = humanosMesa >= 2 ? cacifeValido(o.cacife) : 0;
   // Sem limite de tempo é coisa de mesa entre amigos: nas públicas o relógio segura a mesa. A
   // exceção é o tutorial: sozinho contra bots fáceis, ninguém espera por quem está aprendendo.

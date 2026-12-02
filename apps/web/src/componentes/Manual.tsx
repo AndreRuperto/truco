@@ -385,7 +385,7 @@ function secoesDe(v: Variante): SecaoInfo[] {
   },
   {
     id: 'truco',
-    titulo: 'Truco: aumentando a aposta',
+    titulo: 'Truco: a mão valendo mais',
     corpo: (
       <>
         <p>

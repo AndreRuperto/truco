@@ -1,4 +1,4 @@
-// Saldo de Fichas e Pila com ícones, encostado na conta no canto direito do cabeçalho, do 320×568 ao desktop.
+// Saldo de Fichas com ícone, encostado na conta no canto direito do cabeçalho, do 320×568 ao desktop.
 import { type Browser, devices, expect, type Page, test } from '@playwright/test';
 
 const WEB = 'http://127.0.0.1:5180';
@@ -60,7 +60,7 @@ for (const scheme of ['light', 'dark'] as const) {
         expect(m.sobra, nome).toBeLessThanOrEqual(0);
         expect(m.mesmaLinha, nome).toBe(true);
         expect(m.cortados, nome).toEqual([]);
-        if (t.width > 540) await expect(saldo.locator('svg.moeda-pila')).toBeVisible();
+        await expect(saldo.locator('svg.moeda-pila')).toHaveCount(0);
         expect(m.cabAltura, `${nome}: cabeçalho numa linha só`).toBeLessThan(64);
         // Encostado na conta (só o espaço entre itens) e afastado das abas quando sobra lugar.
         expect(m.folgaConta, nome).toBeGreaterThanOrEqual(0);
@@ -70,14 +70,14 @@ for (const scheme of ['light', 'dark'] as const) {
         await page.locator('.cabecalho').screenshot({ path: `test-results/cabecalho-saldo-${t.width}x${t.height}-${scheme}.png` });
       }
       await page.setViewportSize({ width: 390, height: 844 });
-      // O saldo leva à Loja normal (itens), nunca à compra de Pila com dinheiro, que está fechada.
+      // O saldo leva à Loja (itens); não existe compra com dinheiro.
       await page.goto('/#/');
       await expect(page.getByTestId('cabecalho-saldo')).toHaveAttribute('href', '#/loja');
       await expect(page.locator('a[href="#/loja/pila"]')).toHaveCount(0);
       await page.getByTestId('cabecalho-saldo').click();
       await expect(page.getByRole('heading', { level: 2, name: 'Baralho' })).toBeVisible();
       await expect(page.getByText(/Comprar Pila|Pacotes de Pila/)).toHaveCount(0);
-      await expect(page.locator('.loja-saldos svg.moeda-pila')).toBeVisible();
+      await expect(page.locator('.loja-saldos svg.moeda-pila')).toHaveCount(0);
       await page.locator('.loja-saldos').screenshot({ path: `test-results/loja-saldos-${scheme}.png` });
     } finally {
       await page.context().close();
