@@ -80,13 +80,15 @@ for (const [nomeTela, uso] of [
       await testInfo.attach('tutorial-recolhido', { path: fotoRecolhido, contentType: 'image/png' });
 
       // "Pular" está na etiqueta (desktop) ou no painel, a um toque (celular).
-      const pularRecolhido = treinador.getByRole('button', { name: 'Pular', exact: true });
-      if (await pularRecolhido.isVisible()) await pularRecolhido.click();
-      else {
-        await treinador.getByRole('button', { name: /Abrir o tutorial/ }).click();
-        await treinador.getByRole('button', { name: 'Pular tutorial' }).click();
-      }
-      await expect(treinador).toHaveCount(0);
+      // No CI a partida anda enquanto o teste mede: o treinador pode passar ao passo seguinte e abrir
+      // sozinho. Por isso aceita os três estados (etiqueta com "Pular", recolhido no celular, aberto).
+      await expect(async () => {
+        if ((await treinador.count()) === 0) return;
+        const pular = treinador.getByRole('button', { name: /^Pular( tutorial)?$/ });
+        if (await pular.first().isVisible()) await pular.first().click({ timeout: 2_000 });
+        else await treinador.getByRole('button', { name: /Abrir o tutorial/ }).click({ timeout: 2_000 });
+        await expect(treinador).toHaveCount(0, { timeout: 1_000 });
+      }).toPass({ timeout: 30_000 });
       // A partida segue normal.
       await expect(page.locator('.tela-mesa')).toBeVisible();
       // Pulado não volta a oferecer na próxima visita.
