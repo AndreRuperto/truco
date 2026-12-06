@@ -1,5 +1,11 @@
 # Próximos passos — Truco
 
+## 2026-12-06 · master · Vite 6 (PR #2 do Dependabot, merge cf1d2da)
+
+- [x] Vite 6.4.5 no web, com `vitest.config.ts` separado (o Vitest 2 ainda usa o Vite 5) e aliases em `vite-resolve.ts`.
+- [x] CI verde nos 4 jobs depois das correções dos testes instáveis (ver item de 02/12 abaixo).
+- [ ] Conferir em `https://truco.up.railway.app/saude` que `versao` virou `cf1d2da` (ou mais novo) e jogar uma partida no ar.
+
 ## 2026-12-02 · branch `feat/sem-loja-paga` · loja só com Fichas (parecer D2)
 
 - [x] Tirada a compra com dinheiro: InfinitePay, pacotes de Pila, pedidos, webhook, retorno, tela de obrigado e aba de pedidos do admin.
@@ -11,7 +17,7 @@
 - [ ] **Termos e Privacidade:** preencher `RESPONSAVEL` (nome) e `VIGENCIA` em `apps/web/src/logica/legal.ts` (dados do André).
 - [ ] No Railway, apagar as variáveis `LOJA_PAGAMENTO` e `INFINITEPAY_*` se existirem (não fazem mais nada).
 - [ ] Quem tinha saldo de Pila (só ajustes de teste, a compra fechou em 25/11) não tem onde gastar: converter à mão por ajuste de admin, se aparecer alguém.
-- [ ] Testes Playwright instáveis no CI (tour, tutorial, anúncio do TRUCO!) falham também em PRs que não mexem no código: investigar.
+- [x] Testes Playwright instáveis no CI corrigidos (06/12, PR #2): retries=1 só no CI; cliques com folga de 3 s no CI (anúncio, floreios); floreios recomeça a partida se ela acabar antes da vez de embaralhar; tutorial aceita o treinador que reabre sozinho no passo seguinte.
 - [ ] Arquivar `truco-privado` e `voa-ai-privado` depois da confirmação do André.
 
 ## 2026-11-26 · branch `claude/mesa-3d-enquadramento` · vista 3D (PR)
