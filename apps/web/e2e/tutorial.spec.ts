@@ -10,7 +10,8 @@ for (const [nomeTela, uso] of [
   ['360x640', { ...devices['Pixel 7'], viewport: { width: 360, height: 640 } }],
 ] as const) {
   test(`tutorial: 1ª visita, passos guiados e pular quando quiser - ${nomeTela}`, async ({ browser }, testInfo) => {
-    test.setTimeout(120_000);
+    // A partida guiada anda devagar no CI (passou de 120 s lá); localmente leva bem menos.
+    test.setTimeout(process.env.CI ? 240_000 : 120_000);
     const ctx = await browser.newContext({ ...uso, baseURL: test.info().project.use.baseURL, storageState: SEM_VISITA });
     const page = await ctx.newPage();
     try {
@@ -79,13 +80,15 @@ for (const [nomeTela, uso] of [
       await testInfo.attach('tutorial-recolhido', { path: fotoRecolhido, contentType: 'image/png' });
 
       // "Pular" está na etiqueta (desktop) ou no painel, a um toque (celular).
-      const pularRecolhido = treinador.getByRole('button', { name: 'Pular', exact: true });
-      if (await pularRecolhido.isVisible()) await pularRecolhido.click();
-      else {
-        await treinador.getByRole('button', { name: /Abrir o tutorial/ }).click();
-        await treinador.getByRole('button', { name: 'Pular tutorial' }).click();
-      }
-      await expect(treinador).toHaveCount(0);
+      // No CI a partida anda enquanto o teste mede: o treinador pode passar ao passo seguinte e abrir
+      // sozinho. Por isso aceita os três estados (etiqueta com "Pular", recolhido no celular, aberto).
+      await expect(async () => {
+        if ((await treinador.count()) === 0) return;
+        const pular = treinador.getByRole('button', { name: /^Pular( tutorial)?$/ });
+        if (await pular.first().isVisible()) await pular.first().click({ timeout: 2_000 });
+        else await treinador.getByRole('button', { name: /Abrir o tutorial/ }).click({ timeout: 2_000 });
+        await expect(treinador).toHaveCount(0, { timeout: 1_000 });
+      }).toPass({ timeout: 30_000 });
       // A partida segue normal.
       await expect(page.locator('.tela-mesa')).toBeVisible();
       // Pulado não volta a oferecer na próxima visita.

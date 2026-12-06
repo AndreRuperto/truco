@@ -21,30 +21,39 @@ async function entrar(browser: Browser, email: string, ip: string): Promise<Page
   return page;
 }
 
+// No CI (2 núcleos, sem GPU) a mesa 3D responde devagar: clique com folga.
+const ESPERA = process.env.CI ? 3_000 : 500;
+
 /** Joga (cartas, ritual dos outros passos) até ser a sua vez de embaralhar; não aperta "Embaralhar". */
 async function ateMinhaVezDeEmbaralhar(page: Page) {
-  const fim = Date.now() + 150_000;
+  const fim = Date.now() + (process.env.CI ? 240_000 : 150_000);
   const vez = page.getByText(/Sua vez de embaralhar/);
+  // A partida pode acabar antes da sua vez (os bots fecham 12 com truco): começa outra.
+  const deNovo = page.getByRole('button', { name: 'Jogar de novo' });
   while (Date.now() < fim) {
     if (await vez.isVisible().catch(() => false)) return;
+    if (await deNovo.isVisible().catch(() => false)) {
+      await deNovo.click({ timeout: ESPERA }).catch(() => {});
+      continue;
+    }
     const acoes = page.locator('.barra-acoes button:enabled');
     const n = await acoes.count();
     for (let i = 0; i < n; i++) {
       const b = acoes.nth(i);
       const nome = (await b.textContent().catch(() => '')) ?? '';
       if (/Embaralhar|Truco|Seis|Nove|Doze|Correr/.test(nome)) continue;
-      await b.click({ timeout: 500 }).catch(() => {});
+      await b.click({ timeout: ESPERA }).catch(() => {});
       break;
     }
     const carta = page.getByTestId('minha-mao').locator('button.carta-botao:enabled').first();
-    if (await carta.isVisible().catch(() => false)) await carta.click({ timeout: 500 }).catch(() => {});
+    if (await carta.isVisible().catch(() => false)) await carta.click({ timeout: ESPERA }).catch(() => {});
     await page.waitForTimeout(250);
   }
   throw new Error('a vez de embaralhar não chegou');
 }
 
 test('admin: na vez de embaralhar, os floreios aparecem e embaralham de verdade', async ({ browser }, testInfo) => {
-  test.setTimeout(200_000);
+  test.setTimeout(process.env.CI ? 300_000 : 200_000);
   const page = await entrar(browser, 'admin.qa@teste.dev', '192.0.2.92');
   try {
     await page.goto('/');
@@ -67,7 +76,7 @@ test('admin: na vez de embaralhar, os floreios aparecem e embaralham de verdade'
 });
 
 test('sem a habilidade (sem conta): nenhum truque, só o "Embaralhar" normal', async ({ browser }) => {
-  test.setTimeout(200_000);
+  test.setTimeout(process.env.CI ? 300_000 : 200_000);
   const ctx = await browser.newContext({ ...devices['Pixel 7'], viewport: { width: 390, height: 844 }, baseURL: WEB });
   const page = await ctx.newPage();
   try {

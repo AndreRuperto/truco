@@ -167,26 +167,30 @@ async function conferirAnuncio(page: Page, testInfo: TestInfo, nome: string, tex
  * Joga até o botão "Truco!" estar disponível e o aperta. Diferente de `ateMinhaVezComAcao`, aceita
  * quando um bot pede truco (aí as cartas ficam bloqueadas até responder) e segue quando a mão acaba.
  */
-async function pedirTruco(page: Page, antes: () => Promise<unknown> = async () => {}, timeout = 120_000): Promise<void> {
+// No CI (sem GPU) a vista 3D deixa a página lenta: um isEnabled de 200 ms ou um clique de 1 s estouram com
+// o botão na tela, e o clique feito parecia ter falhado (rastro do CI, 2026-12-02). Prazos folgados aqui.
+const ESPERA = process.env.CI ? 3_000 : 800;
+
+async function pedirTruco(page: Page, antes: () => Promise<unknown> = async () => {}, timeout = process.env.CI ? 200_000 : 120_000): Promise<void> {
   const truco = page.getByRole('button', { name: 'Truco!', exact: true });
   const carta = page.getByTestId('minha-mao').locator('button.carta-botao:enabled').first();
   const limite = Date.now() + timeout;
   while (Date.now() < limite) {
-    if (await truco.isEnabled({ timeout: 200 }).catch(() => false) && (await truco.isVisible())) {
+    if ((await truco.isVisible()) && (await truco.isEnabled({ timeout: ESPERA }).catch(() => false))) {
       await antes();
-      if (await truco.click({ timeout: 1_000 }).then(() => true).catch(() => false)) return;
+      if (await truco.click({ timeout: 5_000 }).then(() => true).catch(() => false)) return;
     }
     if (!(await agirNoRitual(page).catch(() => false))) {
       let agiu = false;
       for (const nome of ['Aceitar', 'Jogar a mão', 'Jogar de novo', 'Sem família']) {
         const b = page.getByRole('button', { name: nome, exact: true });
-        if (await b.isVisible()) { agiu = await b.click({ timeout: 800 }).then(() => true).catch(() => false); break; }
+        if (await b.isVisible()) { agiu = await b.click({ timeout: ESPERA }).then(() => true).catch(() => false); break; }
       }
       // Sem truco na 1ª rodada: joga uma carta para a partida andar.
       if (!agiu && (await carta.isVisible())) {
         await page.waitForTimeout(600);
-        if (!(await truco.isVisible()) || !(await truco.isEnabled({ timeout: 200 }).catch(() => false))) {
-          await carta.click({ timeout: 800 }).catch(() => {});
+        if (!(await truco.isVisible()) || !(await truco.isEnabled({ timeout: ESPERA }).catch(() => false))) {
+          await carta.click({ timeout: ESPERA }).catch(() => {});
         }
       }
     }
@@ -209,7 +213,7 @@ const telas: [number, number, Vista][] = [
 
 for (const [largura, altura, vista] of telas) {
   test(`TRUCO! grande ao pedir truco - ${largura}x${altura} ${vista}`, async ({ page }, testInfo) => {
-    test.setTimeout(150_000);
+    test.setTimeout(process.env.CI ? 260_000 : 150_000);
     await abrirMesa(page, largura, altura, vista);
     // Com os bots rápidos, às vezes correm na hora e o resumo da mão toma a tela: tenta outro truco.
     const texto = /^(VocêTRUCO|.+(SEIS|NOVE|DOZE))!$/;

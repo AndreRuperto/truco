@@ -7,7 +7,10 @@ const PORTA_WEB = 5180;
 export default defineConfig({
   testDir: './e2e',
   workers: 1,
-  retries: 0,
+  // No CI (2 núcleos, Vite de desenvolvimento) uma partida às vezes não chega ao ponto esperado no
+  // prazo do teste: cada execução falha num teste diferente (tutorial, anúncio, teclado) e tudo passa
+  // localmente. Uma nova tentativa só no CI; o que passa na segunda aparece como "flaky" no relatório.
+  retries: process.env.CI ? 1 : 0,
   reporter: 'list',
   timeout: 300_000,
   use: {
