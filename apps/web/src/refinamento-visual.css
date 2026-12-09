@@ -156,7 +156,7 @@ button:active:not(:disabled), a.botao-link:active {
   list-style: none;
 }
 .podio-item {
-  --cor-premio: #c38f63;
+  --cor-premio: var(--premio-bronze);
   display: grid;
   flex: 1 1 0;
   align-content: center;
@@ -174,9 +174,9 @@ button:active:not(:disabled), a.botao-link:active {
   box-shadow: inset 0 2px 0 color-mix(in srgb, var(--cor-premio) 40%, transparent), 0 12px 22px color-mix(in srgb, var(--sombra) 25%, transparent);
   text-align: center;
 }
-.podio-item.posicao-2 { --cor-premio: #c6d0d5; min-height: 181px; }
+.podio-item.posicao-2 { --cor-premio: var(--premio-prata); min-height: 181px; }
 .podio-item.posicao-1 {
-  --cor-premio: #f4c65e;
+  --cor-premio: var(--premio-ouro);
   min-height: 207px;
   box-shadow: inset 0 2px 0 var(--grito), 0 10px 28px color-mix(in srgb, var(--grito) 11%, transparent);
 }
@@ -258,7 +258,7 @@ button:active:not(:disabled), a.botao-link:active {
   height: 68px;
   border: 7px solid var(--madeira);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 32%, #365244, var(--lousa-noite));
+  background: radial-gradient(circle at 35% 32%, var(--sala-mini-feltro), var(--lousa-noite));
   box-shadow: 0 4px 0 var(--madeira-funda), 0 10px 17px color-mix(in srgb, var(--sombra) 30%, transparent);
 }
 .sala-mini-assento {

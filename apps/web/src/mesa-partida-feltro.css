@@ -9,7 +9,7 @@
  */
 @layer app {
 .tela-mesa .mesa-ambiente > .tampo.tampo-feltro {
-  --feltro-mesa: #184d37;
+  --feltro-mesa: var(--feltro-padrao);
   position: relative;
   isolation: isolate;
   border-radius: 50% / 47%;
@@ -28,12 +28,12 @@
   background:
     radial-gradient(ellipse 80% 56% at 50% 0%, rgba(217, 165, 88, .18), transparent 72%),
     repeating-linear-gradient(0deg, rgba(0, 0, 0, .12) 0 1px, transparent 1px 7px),
-    linear-gradient(90deg, #4a2c1b 0%, #91603a 23%, #5a3621 58%, #3d2519 100%);
+    linear-gradient(90deg, var(--borda-feltro-1) 0%, var(--borda-feltro-2) 23%, var(--borda-feltro-3) 58%, var(--borda-feltro-4) 100%);
   box-shadow:
-    inset 0 0 0 3px #2d1b13,
+    inset 0 0 0 3px var(--borda-feltro-friso),
     inset 0 0 0 7px rgba(208, 151, 87, .62),
     inset 0 0 0 12px rgba(25, 16, 11, .92),
-    0 11px 0 -3px #342016,
+    0 11px 0 -3px var(--borda-feltro-sombra),
     0 24px 38px rgba(5, 10, 7, .55);
 }
 
@@ -99,7 +99,7 @@
   .tela-mesa .mesa-ambiente > .tampo.tampo-feltro::before {
     inset: 0 -1% -7px;
     box-shadow:
-      inset 0 0 0 2px #2d1b13,
+      inset 0 0 0 2px var(--borda-feltro-friso),
       inset 0 0 0 5px rgba(208, 151, 87, .65),
       inset 0 0 0 9px rgba(25, 16, 11, .9),
       0 8px 15px rgba(5, 10, 7, .45);
@@ -215,15 +215,15 @@
   place-items: center;
   width: 85px;
   height: 65px;
-  border: 5px solid #684027;
-  background: #996039;
+  border: 5px solid var(--amostra-mesa-borda);
+  background: var(--amostra-mesa);
   border-radius: 12px;
   box-shadow: 0 5px 10px rgba(0, 0, 0, .35), inset 0 0 10px rgba(0, 0, 0, .2);
 }
 .amostra-mesa > span {
   width: 16px;
   height: 23px;
-  border: 2px solid #f1ead5;
+  border: 2px solid var(--amostra-mesa-pano);
   border-radius: 3px;
   background: var(--naipe-vermelho);
   transform: rotate(-12deg);
@@ -231,9 +231,9 @@
 }
 .amostra-feltro {
   border-radius: 50% / 45%;
-  border-color: #5a3423;
-  background: radial-gradient(ellipse at 40% 25%, #2f7550, #11452e 78%);
-  box-shadow: inset 0 0 0 3px #a89154, 0 5px 10px rgba(0,0,0,.35);
+  border-color: var(--amostra-feltro-borda);
+  background: radial-gradient(ellipse at 40% 25%, var(--amostra-feltro-luz), var(--amostra-feltro) 78%);
+  box-shadow: inset 0 0 0 3px var(--amostra-feltro-friso), 0 5px 10px rgba(0,0,0,.35);
 }
 .amostra-plastico {
   border: 5px solid var(--plastico-borda);

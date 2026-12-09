@@ -53,6 +53,17 @@ describe('camadas do CSS', () => {
     expect(fora).toEqual([]);
   });
 
+  test('cor literal só em tokens.css', () => {
+    const fora: string[] = [];
+    for (const f of folhas) {
+      if (f.nome === 'tokens.css') continue;
+      f.raiz.walkDecls((d) => {
+        for (const h of d.value.match(/#[0-9a-fA-F]{3,8}\b/g) ?? []) fora.push(`${f.nome}:${d.source?.start?.line} ${h}`);
+      });
+    }
+    expect(fora).toEqual([]);
+  });
+
   test('sem as famílias --ui-* e --pol-*', () => {
     const texto = folhas.map((f) => f.raiz.toString()).join('\n');
     expect(texto.match(/--(ui|pol)-[\w-]+/g) ?? []).toEqual([]);

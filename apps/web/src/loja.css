@@ -47,13 +47,13 @@
   box-shadow: 0 0 0 2px var(--lousa);
 }
 .moldura-corda {
-  background: repeating-conic-gradient(from 0deg, #c9a15e 0 12deg, #8a6a36 12deg 24deg);
+  background: repeating-conic-gradient(from 0deg, var(--corda-clara) 0 12deg, var(--corda-escura) 12deg 24deg);
 }
 .moldura-madeira {
   /* Madeira clara entalhada (o fundo do avatar com inicial já é a madeira do tampo). */
   background:
     repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--madeira-funda) 55%, transparent) 0 4deg, transparent 4deg 30deg),
-    #d9a066;
+    var(--moldura-madeira-clara);
   box-shadow: inset 0 0 0 1px var(--madeira-funda), 0 0 0 1px var(--madeira-funda);
 }
 .moldura-neon {
@@ -78,39 +78,39 @@
 
 /* ---------- Tampos da loja (variam a madeira; mesma forma) ---------- */
 .tampo[data-superficie='marmore'] {
-  --tampo-lateral: #8e918f;
+  --tampo-lateral: var(--marmore-lateral);
   --tampo-fundo:
     linear-gradient(115deg, transparent 0 38%, rgba(120, 125, 122, .35) 39% 40%, transparent 41%),
     linear-gradient(35deg, transparent 0 62%, rgba(120, 125, 122, .28) 63% 64%, transparent 65%),
-    radial-gradient(ellipse at 30% 20%, #f7f6f1, #d9dbd6 70%);
-  --tampo-borda: inset 0 0 0 6px #b7bab6, inset 0 0 0 7px #7b7f7c;
+    radial-gradient(ellipse at 30% 20%, var(--marmore-claro), var(--marmore-sombra) 70%);
+  --tampo-borda: inset 0 0 0 6px var(--marmore-borda), inset 0 0 0 7px var(--marmore-borda-escura);
   background: var(--tampo-fundo);
   box-shadow: var(--tampo-borda), var(--sombra-tampo);
   color: var(--tinta);
 }
 .tampo[data-superficie='formica'] {
-  --tampo-lateral: #9aa3a6;
+  --tampo-lateral: var(--formica-lateral);
   --tampo-fundo:
     radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .25) 0 1px, transparent 1.5px) 0 0 / 9px 9px,
-    #8fcfbf;
-  --tampo-borda: inset 0 0 0 5px #c8ced0, inset 0 0 0 6px #7f888b;
+    var(--formica);
+  --tampo-borda: inset 0 0 0 5px var(--formica-borda), inset 0 0 0 6px var(--formica-borda-escura);
   background: var(--tampo-fundo);
   box-shadow: var(--tampo-borda), var(--sombra-tampo);
   color: var(--tinta);
 }
 .amostra-marmore {
-  border-color: #7b7f7c;
-  background: radial-gradient(ellipse at 30% 20%, #f7f6f1, #d1d3ce 70%);
+  border-color: var(--marmore-borda-escura);
+  background: radial-gradient(ellipse at 30% 20%, var(--marmore-claro), var(--marmore-amostra) 70%);
 }
 .amostra-formica {
-  border-color: #7f888b;
-  background: #8fcfbf;
+  border-color: var(--formica-borda-escura);
+  background: var(--formica);
 }
 .personalizar-mesa-preview.amostra-marmore {
-  --preview-pano: #e4e5e1;
+  --preview-pano: var(--marmore-pano);
 }
 .personalizar-mesa-preview.amostra-formica {
-  --preview-pano: #8fcfbf;
+  --preview-pano: var(--formica);
 }
 
 /* ---------- Tela da loja ---------- */
@@ -236,7 +236,7 @@
   color: var(--madeira-funda);
 }
 .loja-preco.preco-pila {
-  color: #2a6b45;
+  color: var(--preco-pila);
 }
 .loja-equipado {
   display: inline-flex;
@@ -247,7 +247,7 @@
   margin-top: auto;
   border-radius: var(--raio-botao);
   background: color-mix(in srgb, var(--nos) 18%, transparent);
-  color: #1f5c39;
+  color: var(--verde-equipado);
   font-weight: 800;
 }
 .loja-previa {
@@ -403,7 +403,7 @@
 .icone-moeda .traco,
 .icone-moeda .miolo {
   fill: none;
-  stroke: color-mix(in srgb, #000 45%, currentColor);
+  stroke: color-mix(in srgb, var(--preto) 45%, currentColor);
   stroke-width: 1.4;
 }
 .loja-saldos dt {
