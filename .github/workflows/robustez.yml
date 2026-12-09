@@ -1,0 +1,84 @@
+name: Truco - robustez (semanal)
+
+# Bateria longa: milhares de partidas no motor, centenas de mesas no servidor e partidas inteiras no
+# navegador em 9 aparelhos. Toda segunda às 6h (horário de Brasília) e quando pedir à mão, com a
+# semente que quiser (para reproduzir uma falha). A semente da semana muda sozinha (número da execução).
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+    inputs:
+      semente:
+        description: 'Semente (vazio = nova a cada execução)'
+        required: false
+      jogos:
+        description: 'Partidas por perfil e aparelho no navegador'
+        required: false
+        default: '2'
+
+permissions:
+  contents: read
+
+env:
+  ROBUSTEZ_SEMENTE: ${{ inputs.semente || github.run_number }}
+
+jobs:
+  motor-e-servidor:
+    name: Motor (3.600 partidas) e servidor (300 mesas)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Motor
+        run: pnpm --filter @truco/engine exec vitest run test/robustez
+        env:
+          ROBUSTEZ_PARTIDAS: '50'
+      - name: Servidor
+        if: success() || failure()
+        run: pnpm --filter @truco/server exec vitest run test/robustez-mesa.test.ts
+        env:
+          ROBUSTEZ_MESAS: '300'
+
+  navegador:
+    name: Navegador - ${{ matrix.aparelho }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        aparelho: [celular-320, celular-360, celular-360-alto, celular-390, celular-430, celular-deitado, tablet, notebook-1280, desktop-1440]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @truco/web exec playwright install --with-deps chromium
+      - run: pnpm --filter @truco/web robustez --project=${{ matrix.aparelho }}
+        env:
+          CI: 'true'
+          ROBUSTEZ_JOGOS: ${{ inputs.jogos || '2' }}
+          ROBUSTEZ_WORKERS: '2'
+      - name: Resumo na página da execução
+        if: always()
+        run: cat apps/web/test-results/robustez-resumo.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Guardar relatório, capturas e rastros
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robustez-${{ matrix.aparelho }}
+          path: apps/web/test-results/
+          retention-days: 14
+          if-no-files-found: ignore
