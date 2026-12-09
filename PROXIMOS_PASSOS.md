@@ -7,8 +7,16 @@ Recomendações r193 a r212 no `banca/dados.json` da auditoria, todas ajustávei
 - [x] P1: guia "Ordem" cobria o placar a 1280×800 (`mesa-mobile.css` anulava o `max-width: 900px`).
 - [x] P1: foco caía no body ao entrar e sair da mesa e quando somem os botões (`logica/foco.ts`, `h1` da mesa).
 - [x] P2: diálogo de saída com `aria-modal`, foco inicial, Tab preso, Esc e foco de volta.
-- [ ] Mergear o PR #7 depois do CI.
-- [ ] P1: consolidar o CSS (9 folhas, `estilos.css` com 6.027 linhas, 20 `!important`).
+- [x] PR #7 mergeado e no ar (`/saude` com `versao 5e6d060`).
+- [x] P1 (r197), branch `refactor/css-camadas`: camadas `tokens < app < utilitarios`, zero `!important`, variáveis do
+  `:root` só em `tokens.css`, sem `--ui-*`/`--pol-*`, 20 regras mortas e 45 declarações sempre sobrescritas removidas.
+  CSS de 191,18 para 187,58 kB (gzip 37,38 → 36,67). Prova: `scripts/estilos-computados.mjs`, 144 casos, 0 diferenças
+  fora dos nomes das variáveis.
+- [ ] Mergear o PR do CSS e marcar r197 como feita na auditoria.
+- [ ] Ainda do CSS: 107 cores literais de uso único (paradas de gradiente dos materiais) ficaram nas folhas;
+  mover a loja e o perfil para carregamento sob demanda exige separar do `loja.css` o que o cabeçalho e a mesa
+  usam (molduras de avatar, saldo); as folhas de ajuste (`refinamento-visual`, `polimento-v2`) ainda não foram
+  fundidas nos componentes.
 - [ ] P2: prazo de 20 s com cerca de 14 Tabs até a mão; chips "Sua vez" sob a vaza; alvos "provocar" de 16 px.
 - [ ] P2 back-end e segurança: CORS `*` com credentials; e-mail no log sem `RESEND_API_KEY`; retenção de dados;
   teste de ponta a ponta do isolamento das cartas; falha silenciosa no `registroMesa`; `SECURITY.md` com `pnpm dev`.

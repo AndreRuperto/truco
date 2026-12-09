@@ -2,6 +2,7 @@
  * Loja (Fichas e Pila) e os visuais equipáveis: estampas do verso, molduras do avatar e
  * os tampos vendidos. Usa só os tokens de estilos.css (madeira, lousa, giz, papel).
  */
+@layer app {
 
 /* ---------- Verso do baralho: estampas (as cores vêm de --verso / --verso-linha) ---------- */
 [data-verso='listra'] .carta.verso {
@@ -154,9 +155,6 @@
 .saldo-fichas dd {
   color: var(--grito);
 }
-.saldo-pila dd {
-  color: var(--nos);
-}
 .loja-abas {
   display: flex;
   flex-wrap: wrap;
@@ -293,18 +291,6 @@
   width: 120px;
   height: 72px;
 }
-.loja-pacote-pila {
-  display: grid;
-  place-items: center;
-  width: 84px;
-  height: 84px;
-  border: 4px double var(--nos);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--nos) 15%, var(--papel));
-  color: #1f5c39;
-  font-family: var(--fonte-giz);
-  font-size: var(--t2);
-}
 .loja-aviso {
   padding: var(--e2) var(--e3);
   border-radius: var(--raio-botao);
@@ -316,11 +302,6 @@
 .loja-aviso-erro {
   background: color-mix(in srgb, var(--eles) 25%, transparent);
   color: var(--erro-texto);
-}
-.loja-em-breve {
-  padding: var(--e3);
-  border: 2px dashed var(--grito);
-  border-radius: var(--raio-botao);
 }
 .loja-termos,
 .loja-extrato {
@@ -640,9 +621,6 @@
 .saldo-fichas .icone-moeda {
   color: var(--grito);
 }
-.saldo-pila .icone-moeda {
-  color: var(--nos);
-}
 
 /* Até 400 px: as quatro abas, as Fichas, o avatar e a ajuda só cabem sem a setinha do menu da conta
    (o avatar continua sendo o botão, com aria-expanded). */
@@ -766,4 +744,5 @@
   margin: 0;
   color: var(--texto);
   font-weight: 700;
+}
 }

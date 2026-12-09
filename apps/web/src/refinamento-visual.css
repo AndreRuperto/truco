@@ -3,13 +3,7 @@
  * Camada de aprimoramento sobre estilos.css: respeita tokens originais
  * (lousa, madeira, papel, giz e vermelho) e não altera regras do jogo.
  */
-:root {
-  --ui-vidro: color-mix(in srgb, var(--lousa) 94%, transparent);
-  --ui-contorno: color-mix(in srgb, var(--giz) 16%, transparent);
-  --ui-sombra: 0 12px 32px color-mix(in srgb, var(--sombra) 33%, transparent);
-  --ui-sombra-forte: 0 22px 55px color-mix(in srgb, var(--sombra) 50%, transparent);
-  --ui-luz: 0 0 0 1px color-mix(in srgb, var(--grito) 22%, transparent);
-}
+@layer app {
 
 /* Superfícies e microinterações compartilhadas */
 .cabecalho {
@@ -27,7 +21,7 @@
 }
 .cabecalho .menu-conta-botao[aria-expanded='true'],
 .menu-conta-lista {
-  box-shadow: var(--ui-sombra);
+  box-shadow: var(--sombra-painel);
 }
 button:not(:disabled), a.botao-link {
   -webkit-tap-highlight-color: transparent;
@@ -61,7 +55,6 @@ button:active:not(:disabled), a.botao-link:active {
 }
 .pagina-abertura h1 {
   margin: 6px 0 6px;
-  color: var(--texto);
   font-size: clamp(2rem, 5vw, 2.9rem);
   letter-spacing: -0.04em;
   line-height: 1.12;
@@ -74,7 +67,7 @@ button:active:not(:disabled), a.botao-link:active {
 }
 .formulario, .mesa-vazia, .editar-perfil, .conquistas,
 .historico-item, .cartao-variante {
-  box-shadow: var(--ui-sombra);
+  box-shadow: var(--sombra-painel);
 }
 
 /* Tela de entrada: foco no letreiro e no botão principal */
@@ -101,7 +94,6 @@ button:active:not(:disabled), a.botao-link:active {
 .lobby .formulario {
   position: relative;
   border-color: color-mix(in srgb, var(--giz) 20%, var(--lousa));
-  box-shadow: var(--ui-sombra-forte), inset 0 1px 0 color-mix(in srgb, var(--giz) 7%, transparent);
 }
 .lobby-principal .botao-principal {
   position: relative;
@@ -127,8 +119,7 @@ button:active:not(:disabled), a.botao-link:active {
 
 /* Ranking: pódio em feltro, classificação permanece tabela acessível */
 .pagina-ranking .painel-abas {
-  background: var(--papel);
-  box-shadow: var(--ui-sombra);
+  box-shadow: var(--sombra-painel);
 }
 .podio-secao {
   padding: clamp(16px, 3.5vw, 32px);
@@ -219,7 +210,6 @@ button:active:not(:disabled), a.botao-link:active {
 .ranking-lista-titulo {
   margin: 0;
   padding: 22px 20px 12px;
-  color: var(--tinta);
   font-size: 1.12rem;
 }
 .tabela-ranking-rolagem {
@@ -230,11 +220,7 @@ button:active:not(:disabled), a.botao-link:active {
 .tabela-ranking tbody tr {
   transition: background-color 140ms ease;
 }
-.tabela-ranking tbody tr:hover {
-  background: color-mix(in srgb, var(--madeira) 10%, var(--papel));
-}
 .tabela-ranking tbody tr:nth-child(-n + 3) td:first-child {
-  color: var(--madeira-funda);
   font-weight: 900;
 }
 
@@ -251,17 +237,17 @@ button:active:not(:disabled), a.botao-link:active {
   gap: clamp(10px, 2vw, 20px);
   align-items: center;
   padding: 16px;
-  border: 1px solid var(--ui-contorno);
+  border: 1px solid var(--contorno-giz);
   border-radius: var(--raio-painel);
   background: var(--lousa);
   color: var(--giz);
-  box-shadow: var(--ui-sombra);
+  box-shadow: var(--sombra-painel);
   transition: transform 180ms ease, border-color 180ms ease;
 }
-.lista-mesas li + li { border-top: 1px solid var(--ui-contorno); }
+.lista-mesas li + li { border-top: 1px solid var(--contorno-giz); }
 .mesa-lista-item:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--grito) 42%, var(--ui-contorno));
+  border-color: color-mix(in srgb, var(--grito) 42%, var(--contorno-giz));
 }
 .sala-mini-mesa { display: grid; place-items: center; width: 82px; height: 82px; }
 .sala-mini-tampo {
@@ -321,10 +307,9 @@ button:active:not(:disabled), a.botao-link:active {
 .perfil-apresentacao {
   margin: 0 0 20px;
   padding: 22px;
-  border: 1px solid var(--ui-contorno);
+  border: 1px solid var(--contorno-giz);
   border-radius: var(--raio-painel);
-  background: radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--grito) 10%, transparent), transparent 72%), var(--lousa);
-  box-shadow: var(--ui-sombra);
+  box-shadow: var(--sombra-painel);
 }
 .perfil-apresentacao .perfil-titulo {
   margin: 10px 0 7px;
@@ -334,9 +319,6 @@ button:active:not(:disabled), a.botao-link:active {
 .perfil-apresentacao .avatar {
   flex-shrink: 0;
   box-shadow: 0 0 0 3px var(--madeira), 0 0 0 6px color-mix(in srgb, var(--grito) 22%, transparent);
-}
-.cartao-variante {
-  border-color: color-mix(in srgb, var(--madeira) 38%, var(--papel-borda));
 }
 .cartao-variante h2 {
   display: flex;
@@ -368,7 +350,6 @@ button:active:not(:disabled), a.botao-link:active {
   font-size: 1.45rem;
   background: color-mix(in srgb, var(--grito) 12%, transparent);
 }
-.estatisticas > div { background: color-mix(in srgb, var(--madeira) 3%, var(--papel)); }
 .estatisticas dd { font-size: clamp(1.2rem, 3vw, 1.5rem); }
 .conquistas ul { gap: 12px; }
 .conquista {
@@ -392,7 +373,7 @@ button:active:not(:disabled), a.botao-link:active {
 }
 .historico-filtros button {
   min-height: 40px;
-  border-color: var(--ui-contorno);
+  border-color: var(--contorno-giz);
   border-radius: 999px;
   background: var(--lousa);
   color: var(--giz);
@@ -405,7 +386,7 @@ button:active:not(:disabled), a.botao-link:active {
 }
 .historico-sem-filtro {
   padding: 28px 15px;
-  border: 1px dashed var(--ui-contorno);
+  border: 1px dashed var(--contorno-giz);
   border-radius: 12px;
   text-align: center;
   color: var(--texto-suave);
@@ -480,10 +461,6 @@ button:active:not(:disabled), a.botao-link:active {
  * Lousa em tudo que é "da conta": Ranking e Perfil deixam o papel creme e ficam iguais ao
  * Histórico e ao Admin (cartões de lousa, giz por cima). O creme fica para cartas e formulários claros.
  */
-:root {
-  --lousa-linha: color-mix(in srgb, var(--giz) 14%, transparent);
-  --verde-giz: #7fd3a0;
-}
 
 /* abas de fichário: a ativa é da mesma lousa do painel */
 .abas a {
@@ -594,4 +571,5 @@ button:active:not(:disabled), a.botao-link:active {
 /* O título das páginas fica sempre numa placa de lousa (`.tela-conta h1`): giz em qualquer tema. */
 .pagina-abertura h1 {
   color: var(--giz);
+}
 }

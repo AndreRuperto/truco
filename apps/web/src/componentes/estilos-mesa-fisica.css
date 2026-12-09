@@ -5,14 +5,7 @@
  * Contraste sobre o plástico (#f4c430): tinta 11.4; os chips de nome/vira/manilha continuam em
  * madeira-funda com giz (8.3, independem do tampo); a vez troca o aro amarelo por tinta + papel.
  */
-:root {
-  --plastico: #f4c430;
-  --plastico-borda: #c99712;
-  --plastico-relevo: #fff1b8;
-  --plastico-sombra: #8a6400;
-  --zapada-verde: #1f5a36;
-  --zapada-creme: #fbf3dc;
-}
+@layer app {
 
 /* As fendas ficam sob as cartas: o centro passa a ser posicionado (pinta por cima do SVG). */
 .tampo > .centro {
@@ -389,4 +382,5 @@
   .barra-acoes .acao.bate.carregando {
     scale: none;
   }
+}
 }

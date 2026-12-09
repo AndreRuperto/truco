@@ -1,0 +1,167 @@
+/*
+ * Tokens do Truco: a única fonte de cores, tipos, espaços, raios, sombras e tempos.
+ * Juntados das variáveis do :root de cada folha, na ordem em que o build as carregava, então os
+ * valores finais são os mesmos de antes. As folhas da camada app só usam var(--…).
+ *
+ * Ordem das camadas: tokens < app < utilitarios. Uma camada posterior vence a anterior sem
+ * precisar de !important nem de seletor mais forte.
+ */
+@layer tokens, app, utilitarios;
+
+@layer tokens {
+  /* ---------- de componentes/estilos-mesa-fisica.css ---------- */
+  :root {
+    --plastico: #f4c430;
+    --plastico-borda: #c99712;
+    --plastico-relevo: #fff1b8;
+    --plastico-sombra: #8a6400;
+    --zapada-verde: #1f5a36;
+    --zapada-creme: #fbf3dc;
+  }
+  /* ---------- de estilos.css ---------- */
+  :root {
+    --madeira: #9a6337;
+    --madeira-funda: #5e3a1f;
+    --madeira-veio: #7a4a26;
+    --lousa: #1f2b25;
+    --lousa-borda: #3a2a1c;
+    --lousa-noite: #141c18;
+    --giz: #efeadf;
+    --giz-suave: #b9b4a8;
+    --papel: #fbf8f1;
+    --papel-borda: #d9d1c0;
+    --tinta: #1c1916;
+    --tinta-suave: #4a4540;
+    --naipe-vermelho: #b8202a;
+    --verso: #7a1a22;
+    --verso-linha: #c9767b;
+    --grito: #e9b02c;
+    --nos: #3f9b66;
+    /* Bolinhas das fitas do coringa (sobre papel, com o verde e o amarelo acima). */
+    --coringa-azul: #2f68b8;
+    --coringa-rosa: #d9478a;
+    --eles: #d0574d;
+    --eles-forte: #a3302a;
+    --branco: #ffffff;
+    --azulejo: #e7eee9;
+    --azulejo-junta: #d6e0d9;
+    --sombra: #0b0806;
+    /* Mão que arremessa a carta: pele neutra e manga da camisa em lousa, contorno em tinta. */
+    /* Roupa das figuras de naipe preto: papel 5.1, tinta 3.2 (contorno visível). */
+    --roupa-preta: #5f6b78;
+    --pele: #dcae86;
+    --pele-sombra: #a8764f;
+    /* papéis por tema (o padrão é o escuro; o claro troca só a moldura da página) */
+    --fundo: var(--lousa-noite);
+    --texto: var(--giz);
+    --texto-suave: var(--giz-suave);
+    --link: var(--giz);
+    --foco: var(--grito);
+    --erro-texto: #ffb4a8;
+    /* Borda de campo de formulário (WCAG 1.4.11, ≥ 3:1; F6.1): na lousa, 3,9:1 com a lousa e 4,6:1
+    com o campo; no papel, 4,0:1 com o papel e 4,2:1 com o campo branco. */
+    --campo-borda-lousa: color-mix(in srgb, var(--giz-suave) 65%, var(--lousa));
+    --campo-borda-papel: color-mix(in srgb, var(--tinta-suave) 70%, var(--papel));
+    --fonte-ui: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --fonte-giz: 'Caveat Brush', 'Bricolage Grotesque', cursive;
+    --t-1: 0.8rem;
+    --t0: 1rem;
+    --t1: 1.25rem;
+    --t2: 1.5625rem;
+    --t3: 1.953rem;
+    --t4: 2.441rem;
+    --e1: 4px;
+    --e2: 8px;
+    --e3: 12px;
+    --e4: 16px;
+    --e5: 24px;
+    --e6: 32px;
+    --e7: 48px;
+    --raio-carta: 8px;
+    --raio-botao: 12px;
+    --raio-painel: 16px;
+    --raio-tampo: 28px;
+    --dur: 160ms;
+    --sombra-carta: 0 1px 0 color-mix(in srgb, var(--sombra) 25%, transparent), 0 3px 6px color-mix(in srgb, var(--sombra) 40%, transparent);
+    --sombra-tampo: 0 10px 28px color-mix(in srgb, var(--sombra) 55%, transparent);
+    --carta-l: clamp(58px, 18vw, 96px);
+    --carta-p: clamp(20px, 6vw, 32px);
+    --carta-c: clamp(56px, 17vw, 84px);
+    --marcador: 20px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --fundo: var(--azulejo);
+      --texto: var(--tinta);
+      --texto-suave: var(--tinta-suave);
+      --link: var(--tinta);
+      --foco: var(--tinta);
+      --erro-texto: var(--naipe-vermelho);
+    }
+  }
+  :root {
+    --parede: #26322c;
+    --parede-faixa: #6f4628;
+    --azulejo-parede: #34463e;
+    --azulejo-parede-junta: #29372f;
+    --piso: #1a231f;
+    --piso-junta: #121915;
+    --piso-motivo: #22302a;
+    --cadeira: #6b4325;
+    --cadeira-luz: #84552f;
+    --cadeira-linha: #4a2d17;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --parede: #e6dac2;
+      --azulejo-parede: #dbe7e0;
+      --azulejo-parede-junta: #bfcfc6;
+      --piso: #d9cfbd;
+      --piso-junta: #c5b9a3;
+      --piso-motivo: #cdbfa6;
+    }
+  }
+  @media (min-width: 768px) {
+    :root {
+      --carta-l: 96px;
+      --carta-p: 34px;
+      --carta-c: 74px;
+      --marcador: 24px;
+    }
+  }
+  @media (max-height: 700px) and (max-width: 767px) {
+    :root {
+      --carta-l: clamp(54px, 16.5vw, 96px);
+      --carta-c: clamp(52px, 15vw, 76px);
+    }
+  }
+  @media (min-width: 768px) and (min-height: 521px) and (max-height: 959px) {
+    :root {
+      --carta-c: clamp(52px, (100vh - 370px) / 6.2, 74px);
+      --carta-l: calc(var(--carta-c) * 1.3);
+    }
+  }
+  /* ---------- de refinamento-visual.css ---------- */
+  :root {
+    --lousa-vidro: color-mix(in srgb, var(--lousa) 94%, transparent);
+    --contorno-giz: color-mix(in srgb, var(--giz) 16%, transparent);
+    --sombra-painel: 0 12px 32px color-mix(in srgb, var(--sombra) 33%, transparent);
+    --sombra-painel-forte: 0 22px 55px color-mix(in srgb, var(--sombra) 50%, transparent);
+    --anel-grito: 0 0 0 1px color-mix(in srgb, var(--grito) 22%, transparent);
+    --lousa-linha: color-mix(in srgb, var(--giz) 14%, transparent);
+    --verde-giz: #7fd3a0;
+    /* Bordas sobre a lousa (formulários, cartões do histórico e do admin). */
+    --lousa-contorno: #3e4d45;
+    /* Vermelho de giz: derrota, perigo leve e banido, sobre a lousa. */
+    --vermelho-giz: #f0948b;
+    /* Botão de ação destrutiva (apagar, banir). */
+    --perigo: #c9473e;
+  }
+  /* ---------- de polimento-v2.css ---------- */
+  :root {
+    --foco-forte: color-mix(in srgb, var(--grito) 82%, var(--giz));
+    --sombra-cartao: 0 14px 35px color-mix(in srgb, var(--sombra) 33%, transparent);
+    --sombra-cartao-forte: 0 20px 46px color-mix(in srgb, var(--sombra) 50%, transparent);
+    --dur-suave: 260ms;
+  }
+}

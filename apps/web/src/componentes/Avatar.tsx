@@ -1,5 +1,5 @@
 import { AVATARES_PRONTOS, type AvatarPronto } from '@truco/api';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 /** Nome de cada avatar do site (para o leitor de tela e o título do botão). */
 export const NOME_AVATAR: Record<AvatarPronto, string> = {
@@ -308,7 +308,9 @@ export function Avatar({
 
 function AvatarSemMoldura({ apelido, avatar, tamanho = 32, rotulo }: { apelido: string; avatar?: string | null; tamanho?: number; rotulo?: string }) {
   const nome = rotulo ? { role: 'img', 'aria-label': rotulo } : { 'aria-hidden': true as const };
-  const estilo = { width: tamanho, height: tamanho, fontSize: tamanho * 0.45 };
+  // O tamanho vai numa variável (e não em width/height inline): assim o CSS de cada lugar
+  // (sala de espera larga, seletor de avatar) ainda pode mudar o tamanho sem !important.
+  const estilo = { '--avatar-tamanho': `${tamanho}px`, fontSize: tamanho * 0.45 } as CSSProperties;
   if (avatar?.startsWith('data:image/')) {
     return (
       <span className="avatar avatar-foto" style={estilo} {...nome}>

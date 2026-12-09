@@ -7,6 +7,7 @@
  * cartas, monte, drag-and-drop e animações não precisarem ser reposicionados.
  * A superfície real é desenhada atrás com pseudo-elementos sem pointer events.
  */
+@layer app {
 .tela-mesa .mesa-ambiente > .tampo.tampo-feltro {
   --feltro-mesa: #184d37;
   position: relative;
@@ -44,12 +45,6 @@
   inset: 2.4% 2.1% 1.5%;
   border-radius: 50% / 47%;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 72% 54% at 47% 38%, rgba(138, 186, 128, .14), transparent 83%),
-    radial-gradient(ellipse 80% 80% at 70% 96%, rgba(2, 19, 12, .3), transparent 85%),
-    repeating-linear-gradient(45deg, rgba(235, 255, 218, .025) 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(-45deg, rgba(1, 12, 6, .035) 0 1px, transparent 1px 4px),
-    var(--feltro-mesa);
   box-shadow:
     inset 0 0 0 2px rgba(175, 148, 86, .83),
     inset 0 0 0 9px rgba(2, 22, 14, .58),
@@ -134,7 +129,6 @@
     radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--madeira) 15%, transparent), transparent 70%),
     var(--lousa);
   color: var(--giz);
-  box-shadow: 0 16px 42px rgba(0, 0, 0, .55);
 }
 .personalizar-mesa-cabecalho {
   display: flex;
@@ -193,7 +187,6 @@
 }
 .personalizar-mesa-opcao[aria-pressed='true'] {
   border-color: var(--grito);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--grito) 42%, transparent);
 }
 .personalizar-mesa-opcao:focus-visible,
 .personalizar-mesa-fechar:focus-visible {
@@ -202,7 +195,6 @@
 }
 .personalizar-mesa-opcao:disabled {
   cursor: not-allowed;
-  opacity: .63;
 }
 .personalizar-mesa-descricao {
   display: grid;
@@ -233,7 +225,7 @@
   height: 23px;
   border: 2px solid #f1ead5;
   border-radius: 3px;
-  background: #b8202a;
+  background: var(--naipe-vermelho);
   transform: rotate(-12deg);
   box-shadow: 0 2px 4px rgba(0, 0, 0, .5);
 }
@@ -244,9 +236,9 @@
   box-shadow: inset 0 0 0 3px #a89154, 0 5px 10px rgba(0,0,0,.35);
 }
 .amostra-plastico {
-  border: 5px solid #c99712;
+  border: 5px solid var(--plastico-borda);
   border-radius: 16px;
-  background: #f4c430;
+  background: var(--plastico);
 }
 .personalizar-mesa .personalizar-mesa-rodape { margin-bottom: 0; }
 @media (max-width: 480px) {
@@ -261,4 +253,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .personalizar-mesa-opcao { transition: none; }
+}
 }
