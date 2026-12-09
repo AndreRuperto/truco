@@ -1,5 +1,19 @@
 # Próximos passos — Truco
 
+## 2026-12-09 · branch `fix/banca-mesa-foco` · banca 7,28 (PR #7)
+
+Banca `app-full-stack-node` (régua 2.1.5), resumo em `C:/projetos/_auditoria-profissional/banca/2026-12-09-truco.md`.
+Recomendações r193 a r212 no `banca/dados.json` da auditoria, todas ajustáveis agora.
+- [x] P1: guia "Ordem" cobria o placar a 1280×800 (`mesa-mobile.css` anulava o `max-width: 900px`).
+- [x] P1: foco caía no body ao entrar e sair da mesa e quando somem os botões (`logica/foco.ts`, `h1` da mesa).
+- [x] P2: diálogo de saída com `aria-modal`, foco inicial, Tab preso, Esc e foco de volta.
+- [ ] Mergear o PR #7 depois do CI.
+- [ ] P1: consolidar o CSS (9 folhas, `estilos.css` com 6.027 linhas, 20 `!important`).
+- [ ] P2: prazo de 20 s com cerca de 14 Tabs até a mão; chips "Sua vez" sob a vaza; alvos "provocar" de 16 px.
+- [ ] P2 back-end e segurança: CORS `*` com credentials; e-mail no log sem `RESEND_API_KEY`; retenção de dados;
+  teste de ponta a ponta do isolamento das cartas; falha silenciosa no `registroMesa`; `SECURITY.md` com `pnpm dev`.
+- [ ] P3: título da aba por tela, proposta do site sem depender do tour, `Mesa.ts` grande, actions do CI por SHA.
+
 ## 2026-12-06 · master · Vite 6 (PR #2 do Dependabot, merge cf1d2da)
 
 - [x] Vite 6.4.5 no web, com `vitest.config.ts` separado (o Vitest 2 ainda usa o Vite 5) e aliases em `vite-resolve.ts`.
