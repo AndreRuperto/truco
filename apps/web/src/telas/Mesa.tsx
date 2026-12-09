@@ -228,6 +228,10 @@ export function TelaMesa({ snap, acoes, aoChat, aoJogarDeNovo, temConta = false,
       data-verso={verso?.estampa}
       style={verso?.style}
     >
+      {/* Título da tela para o leitor de tela; o foco vem para cá ao entrar na mesa. */}
+      <h1 className="so-leitor" tabIndex={-1}>
+        Mesa de truco
+      </h1>
       {/* Menu da mesa: ícones no canto de cima (o nome de cada um vai no aria-label e no title). */}
       <nav className="barra-mesa" aria-label="Menu da mesa">
         {msg.sinais !== false && (
