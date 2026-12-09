@@ -1,5 +1,5 @@
 import { RESPONSAVEL, VIGENCIA } from '../logica/legal';
-import { ItensTermosLoja } from './Loja';
+import { ItensTermosLoja } from '../componentes/ItensTermosLoja';
 import { AvisoRascunho } from './Privacidade';
 
 /** #/termos: termos de uso, em linguagem simples. */

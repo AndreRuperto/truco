@@ -5,6 +5,8 @@ import { NOME_MODO, NOME_VARIANTE } from '../logica/conta';
 import { ABAS_ADMIN, type AbaAdmin, hrefDe } from '../logica/rotas';
 import { type Api, ErroApi } from '../rede/api';
 import { useCarregar } from '../rede/hooks';
+import './compartilhado-admin-historico-ranking.css';
+import './tela-admin.css';
 
 type ApiAdmin = Pick<Api, 'admin'>;
 

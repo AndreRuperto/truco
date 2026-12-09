@@ -10,6 +10,8 @@ import { NOME_VARIANTE } from '../logica/conta';
 import type { AbaPerfil } from '../logica/rotas';
 import type { Api } from '../rede/api';
 import { useCarregar } from '../rede/hooks';
+import './compartilhado-loja-perfil.css';
+import './tela-perfil.css';
 
 interface Props {
   api: Pick<Api, 'perfil' | 'trocarApelido'> & Partial<Pick<Api, 'conectarGoogle' | 'trocarAvatar' | 'excluirConta'>>;

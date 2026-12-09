@@ -1929,59 +1929,6 @@ body:has(.tela-mesa) {
   color: var(--giz-suave);
 }
 
-/* Abas do perfil (Conta, Pontos, Conquistas): régua de madeira, a escolhida em madeira cheia. */
-.perfil-abas {
-  /* Cada aba parte da largura do próprio rótulo ("Conquistas" é o mais largo) e divide a sobra. */
-  display: flex;
-  gap: var(--e2);
-  margin: var(--e4) 0;
-}
-.perfil-abas [role='tab'] {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex: 1 1 auto;
-  min-height: 48px;
-  margin: 0;
-  padding: var(--e1) var(--e2);
-  border: 2px solid var(--madeira-funda);
-  border-radius: var(--raio-botao);
-  background: color-mix(in srgb, var(--madeira) 25%, transparent);
-  color: inherit;
-  font: inherit;
-  font-weight: 700;
-  line-height: 1.15;
-  cursor: pointer;
-  transition: background var(--dur), color var(--dur);
-}
-.perfil-abas [role='tab'][aria-selected='true'] {
-  background: var(--madeira);
-  color: var(--papel);
-  box-shadow: inset 0 -3px 0 var(--grito);
-}
-.perfil-abas [role='tab']:focus-visible {
-  outline: 3px solid var(--foco);
-  outline-offset: 2px;
-}
-.perfil-aba-resumo {
-  font-size: var(--t-1);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  opacity: 0.85;
-}
-.perfil-painel[hidden] {
-  display: none;
-}
-.perfil-painel:focus-visible {
-  outline: 3px solid var(--foco);
-  outline-offset: 4px;
-  border-radius: var(--raio-painel);
-}
-.perfil-painel > :first-child {
-  margin-top: 0;
-}
-
 /* Conquistas do perfil: medalhas de giz na lousa. */
 .conquistas {
   margin: var(--e5) 0 0;
@@ -2007,54 +1954,6 @@ body:has(.tela-mesa) {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-.conquista {
-  display: flex;
-  gap: var(--e2);
-  align-items: flex-start;
-  opacity: 0.62;
-}
-.conquista.feita {
-  opacity: 1;
-}
-.medalha {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 2px solid var(--giz-suave);
-  border-radius: 50%;
-  color: var(--giz-suave);
-  font-size: 18px;
-  line-height: 1;
-}
-.conquista.feita .medalha {
-  border-color: var(--grito);
-  background: color-mix(in srgb, var(--grito) 18%, transparent);
-  color: var(--grito);
-}
-.conquista-texto {
-  display: grid;
-  gap: 2px;
-  font-size: var(--t-1);
-}
-.conquista-texto strong {
-  font-size: var(--t0);
-}
-.conquista-texto > span {
-  color: var(--giz-suave);
-}
-.conquista-progresso {
-  display: flex;
-  align-items: center;
-  gap: var(--e1);
-  font-variant-numeric: tabular-nums;
-}
-.conquista-progresso progress {
-  width: 90px;
-  height: 6px;
-  accent-color: var(--grito);
 }
 
 /* Menu da mesa: ícones quadrados no canto de cima, à direita (sinais, falas, chat, 3D, som,
@@ -3495,16 +3394,6 @@ body:has(.tela-mesa) {
   margin: var(--e4) 0;
   min-height: 44px;
 }
-.cartao-variante {
-  margin: var(--e4) 0;
-  overflow: hidden;
-  border: 1px solid var(--papel-borda);
-  border-radius: var(--raio-painel);
-}
-.cartao-variante h2 {
-  margin: 0;
-  font-weight: 600;
-}
 .patente {
   display: flex;
   flex-wrap: wrap;
@@ -3514,43 +3403,6 @@ body:has(.tela-mesa) {
   padding: 0 var(--e4) var(--e4);
   background: var(--lousa);
   color: var(--giz);
-}
-.patente-faixa {
-  position: relative;
-  padding: var(--e1) var(--e5) var(--e1) var(--e3);
-  background: var(--madeira);
-  color: var(--papel);
-  font-size: var(--t2);
-  font-weight: 800;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%);
-}
-.patente-pontos {
-  font-variant-numeric: tabular-nums;
-}
-.patente-pontos strong {
-  font-size: var(--t1);
-}
-.patente-proxima {
-  width: 100%;
-  color: var(--giz-suave);
-  font-size: var(--t-1);
-}
-.estatisticas {
-  display: grid;
-  gap: 0;
-  margin: 0;
-}
-.estatisticas > div {
-  padding: var(--e3) var(--e4);
-  border-top: 1px solid var(--papel-borda);
-}
-.estatisticas dt {
-  font-size: var(--t-1);
-}
-.estatisticas dd {
-  margin: 0;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
 }
 .lista-dados {
   margin: 0;
@@ -3604,28 +3456,8 @@ body:has(.tela-mesa) {
   padding-bottom: 2px;
   font-weight: 800;
 }
-.painel-abas {
-  overflow: hidden;
-  border-radius: var(--raio-painel);
-}
-.painel-abas > p {
-  margin: 0;
-  padding: var(--e4);
-}
-.painel-abas .tabela-ranking {
-  border: 0;
-  border-radius: 0;
-}
 .vazio {
   padding: var(--e5) var(--e4);
-}
-.vazio h2 {
-  margin: 0 0 var(--e3);
-  font-size: var(--t2);
-}
-.vazio p {
-  margin: 0 0 var(--e3);
-  color: var(--tinta-suave);
 }
 .vazio .botao-principal {
   display: inline-flex;
@@ -3635,35 +3467,6 @@ body:has(.tela-mesa) {
   border: 2px solid var(--madeira-funda);
   border-radius: var(--raio-botao);
   text-decoration: none;
-}
-.tabela-ranking {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  overflow: hidden;
-  border: 1px solid var(--papel-borda);
-  border-radius: var(--raio-painel);
-  font-variant-numeric: tabular-nums;
-}
-.tabela-ranking th {
-  font-size: var(--t-1);
-  font-weight: 600;
-}
-.tabela-ranking th,
-.tabela-ranking td {
-  padding: var(--e2) var(--e2);
-  text-align: left;
-}
-.tabela-ranking td {
-  border-top: 1px solid var(--papel-borda);
-}
-.tabela-ranking a {
-  display: inline-block;
-  padding: var(--e2) 0;
-  font-weight: 600;
-}
-.tabela-ranking tbody tr:first-child td:first-child {
-  font-weight: 800;
 }
 .formulario.linha {
   display: flex;
@@ -4274,146 +4077,7 @@ body:has(.tela-mesa) {
 .dica-campo a {
   color: inherit;
 }
-.historico-vazio {
-  display: grid;
-  justify-items: start;
-  gap: var(--e2);
-  padding: var(--e4);
-  border: 3px solid var(--lousa-borda);
-  border-radius: var(--raio-painel);
-  background: var(--lousa);
-  color: var(--giz);
-}
-.historico-vazio h2 {
-  margin: 0;
-  font-family: var(--fonte-giz);
-  font-weight: 400;
-  font-size: var(--t2);
-  color: var(--grito);
-}
-.historico-vazio p {
-  margin: 0;
-  color: var(--giz-suave);
-}
-/* Histórico: cartões de lousa, a faixa da esquerda diz o resultado (verde nós, vermelho eles). */
-.tela-historico {
-  --tom: var(--giz-suave);
-}
-.historico-resumo {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e2) var(--e5);
-  margin: 0 0 var(--e4);
-  padding: var(--e3) var(--e4);
-  border: 1px solid var(--lousa-contorno);
-  border-radius: var(--raio-botao);
-  background: color-mix(in srgb, var(--lousa) 85%, transparent);
-  color: var(--giz-suave);
-  font-size: var(--t-1);
-}
-.historico-resumo strong {
-  margin-right: 2px;
-  color: var(--giz);
-  font-size: var(--t1);
-  font-weight: 800;
-}
-.historico-resumo .tom-vitoria strong {
-  color: var(--verde-giz);
-}
-.historico-resumo .tom-derrota strong {
-  color: var(--vermelho-giz);
-}
-.historico-lista {
-  display: grid;
-  gap: var(--e2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.historico-item {
-  --tom: var(--giz-suave);
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: var(--e3);
-  padding: var(--e3) var(--e4);
-  border: 1px solid var(--lousa-contorno);
-  border-left: 5px solid var(--tom);
-  border-radius: var(--raio-botao);
-  background: var(--lousa);
-  color: var(--giz);
-}
-.historico-item.tom-vitoria {
-  --tom: var(--verde-giz);
-}
-.historico-item.tom-derrota {
-  --tom: var(--vermelho-giz);
-}
-.historico-info {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-.historico-resultado {
-  color: var(--tom);
-  font-weight: 800;
-  font-size: var(--t0);
-}
-.historico-modo {
-  color: var(--giz);
-  font-size: var(--t-1);
-  font-weight: 600;
-}
-.historico-data {
-  color: var(--giz-suave);
-  font-size: var(--t-1);
-  font-variant-numeric: tabular-nums;
-}
 /* Ranqueada com Elo congelado (mesmo grupo 5 vezes em 24 h): texto, não só o "0" do delta. */
-.historico-congelado {
-  color: var(--giz-suave);
-  font-size: var(--t-1);
-  font-style: italic;
-}
-.historico-placar {
-  display: grid;
-  justify-items: center;
-  font-variant-numeric: tabular-nums;
-}
-.historico-placar span {
-  font-size: var(--t2);
-  font-weight: 800;
-  line-height: 1.1;
-  white-space: nowrap;
-}
-.historico-placar small {
-  color: var(--giz-suave);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.historico-delta {
-  min-width: 3.2em;
-  padding: var(--e1) var(--e2);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--giz) 10%, transparent);
-  color: var(--giz-suave);
-  font-size: var(--t-1);
-  font-weight: 800;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-.historico-delta.sobe {
-  background: color-mix(in srgb, var(--verde-giz) 16%, transparent);
-  color: var(--verde-giz);
-}
-.historico-delta.desce {
-  background: color-mix(in srgb, var(--vermelho-giz) 16%, transparent);
-  color: var(--vermelho-giz);
-}
-.historico-delta:empty {
-  background: none;
-}
 .regras-salvas {
   margin: var(--e3) 0 0;
   color: var(--form-tinta-suave, var(--tinta-suave));
@@ -4467,39 +4131,8 @@ body:has(.tela-mesa) {
 .avatar-pronto {
   background: transparent;
 }
-.perfil-titulo {
-  display: flex;
-  align-items: center;
-  gap: var(--e3);
-}
-.escolher-avatar {
-  margin: 0 0 var(--e4);
-  padding: 0;
-  border: 0;
-}
-.escolher-avatar legend {
-  margin-bottom: var(--e2);
-  padding: 0;
-  color: var(--giz-suave);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-.avatar-atual {
-  display: flex;
-  align-items: center;
-  gap: var(--e3);
-}
 .avatar-atual .avatar {
   box-shadow: 0 0 0 3px var(--lousa-borda);
-}
-.avatar-acoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e2);
-}
-.avatar-dica {
-  margin: var(--e3) 0 var(--e2);
-  color: var(--giz-suave);
 }
 .avatares-prontos {
   /* Ocupa a largura do bloco: as fotos crescem com a coluna (até 72 px) em vez de ficarem num canto. */
@@ -4546,11 +4179,6 @@ body:has(.tela-mesa) {
   display: block;
   width: 100%;
   height: 100%;
-}
-@media (prefers-reduced-motion: reduce) {
-  .editar-perfil .avatares-prontos button:hover:not(:disabled) {
-    transform: none;
-  }
 }
 .menu-conta-nome {
   max-width: 14ch;
@@ -4622,38 +4250,6 @@ body:has(.tela-mesa) {
   }
 }
 
-/* Excluir conta (F6.4): bloco de lousa no fim do perfil; o botão vermelho é o mesmo do admin (4,7:1 com branco). */
-.excluir-conta-abrir {
-  margin: var(--e5) 0 0;
-  text-align: center;
-}
-.excluir-conta {
-  margin: var(--e5) 0 0;
-  padding: var(--e4);
-  border: 3px solid var(--lousa-borda);
-  border-radius: var(--raio-painel);
-  background: var(--lousa);
-  color: var(--giz);
-  --foco: var(--grito);
-}
-.excluir-conta h2 {
-  margin-top: 0;
-}
-.excluir-conta .linha {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e3);
-}
-.botao-perigo {
-  border-color: var(--perigo);
-  background: var(--perigo);
-  color: var(--branco);
-}
-.botao-perigo:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
 /* Próprio perfil: bloco de edição em lousa. */
 .editar-perfil {
   margin: 0 0 var(--e5);
@@ -4664,10 +4260,6 @@ body:has(.tela-mesa) {
   color: var(--giz);
   --foco: var(--grito);
   scroll-margin-top: var(--e4);
-}
-.editar-perfil h2 {
-  margin: 0 0 var(--e3);
-  font-size: var(--t1);
 }
 .editar-perfil .formulario.linha {
   /* Dentro da lousa o formulário é sempre o escuro, nos dois temas. */
@@ -4684,31 +4276,6 @@ body:has(.tela-mesa) {
   padding: 0;
   border: 0;
   background: transparent;
-}
-.dados-conta {
-  display: grid;
-  gap: var(--e2);
-  margin: 0;
-}
-.dados-conta div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e1) var(--e3);
-}
-.dados-conta dt {
-  min-width: 7ch;
-  color: var(--giz-suave);
-  font-weight: 600;
-}
-.dados-conta dd {
-  margin: 0;
-}
-.conectar-google {
-  margin-top: var(--e3);
-}
-.conectar-google p {
-  margin: 0 0 var(--e2);
-  color: var(--giz-suave);
 }
 
 /*
@@ -4935,341 +4502,7 @@ body:has(.tela-mesa) {
       var(--sombra-carta);
   }
 }
-
-/* ---------- painel de admin: tudo em lousa, cartões no celular, duas colunas no computador ---------- */
-.tela-admin {
-  max-width: 1040px;
-}
-.admin-abas {
-  display: flex;
-  gap: var(--e1);
-  margin: 0 0 var(--e4);
-  padding: var(--e1);
-  overflow-x: auto;
-  border: 1px solid var(--lousa-contorno);
-  border-radius: var(--raio-botao);
-  background: var(--lousa);
-}
-.admin-abas a {
-  flex: 1 0 auto;
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 var(--e3);
-  border-radius: calc(var(--raio-botao) - 4px);
-  color: var(--giz-suave);
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-@media (max-width: 539px) {
-  .admin-abas {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.admin-abas a:hover {
-  color: var(--giz);
-}
-.admin-abas a[aria-current='page'] {
-  background: var(--grito);
-  color: var(--tinta);
-}
-/* Visões da aba Partidas (criadas por mim · que joguei · todas): mesmo trilho das abas, com botões. */
-.admin-visoes {
-  margin-bottom: var(--e3);
-}
-.admin-visoes button {
-  flex: 1 0 auto;
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 var(--e3);
-  border: 0;
-  border-radius: calc(var(--raio-botao) - 4px);
-  background: transparent;
-  color: var(--giz-suave);
-  font: inherit;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.admin-visoes button:hover {
-  color: var(--giz);
-}
-.admin-visoes button[aria-pressed='true'] {
-  background: var(--grito);
-  color: var(--tinta);
-}
-.admin-visao-conta {
-  margin-left: 0.25em;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-}
-@media (max-width: 539px) {
-  /* Três visões lado a lado: o nome quebra em duas linhas e a contagem desce. */
-  .admin-visoes {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .admin-visoes button {
-    flex-direction: column;
-    min-height: 48px;
-    padding: var(--e1);
-    white-space: normal;
-    line-height: 1.15;
-    text-align: center;
-  }
-  .admin-visao-conta {
-    margin-left: 0;
-  }
-}
-.admin-aviso {
-  margin: 0 0 var(--e3);
-  padding: var(--e2) var(--e3);
-  border: 1px solid var(--lousa-contorno);
-  border-left: 3px solid var(--grito);
-  border-radius: 4px;
-  /* Lousa nos dois temas, como os cartões: o giz é o texto (o --texto-suave do claro some no escuro da lousa). */
-  background: var(--lousa);
-  color: var(--giz-suave);
-  font-size: var(--t-1);
-}
-.admin-mais {
-  display: flex;
-  justify-content: center;
-  margin-top: var(--e3);
-}
-/* Fora dos cartões, no fundo da página: lousa atrás do giz, para ler no tema claro também. */
-.admin-mais .admin-botao.secundario {
-  min-width: 12rem;
-  background: var(--lousa);
-}
-.admin-numeros {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--e2);
-  margin: 0 0 var(--e4);
-}
-@media (min-width: 720px) {
-  .admin-numeros {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-.admin-numeros div {
-  padding: var(--e3) var(--e4);
-  border: 1px solid var(--lousa-contorno);
-  border-radius: var(--raio-botao);
-  background: var(--lousa);
-}
-.admin-numeros dt {
-  color: var(--giz-suave);
-  font-size: var(--t-1);
-  font-weight: 600;
-}
-.admin-numeros dd {
-  margin: 0;
-  color: var(--giz);
-  font-size: var(--t3);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-.admin-graficos {
-  display: grid;
-  gap: var(--e3);
-}
-@media (min-width: 720px) {
-  .admin-graficos {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.admin-barras {
-  margin: 0;
-  padding: var(--e3) var(--e4) var(--e2);
-  border: 1px solid var(--lousa-contorno);
-  border-radius: var(--raio-botao);
-  background: var(--lousa);
-  color: var(--giz);
-}
-.admin-barras figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--e2);
-  margin-bottom: var(--e3);
-  font-weight: 700;
-}
-.admin-barras figcaption span {
-  color: var(--giz-suave);
-  font-size: var(--t-1);
-  font-weight: 600;
-}
-.admin-barras ol {
-  display: grid;
-  grid-template-columns: repeat(14, 1fr);
-  align-items: end;
-  gap: 3px;
-  height: 140px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.admin-barras li {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  height: 100%;
-  min-width: 0;
-  text-align: center;
-}
-.admin-barra-valor {
-  color: var(--giz-suave);
-  font-size: 0.65rem;
-  font-variant-numeric: tabular-nums;
-  min-height: 1em;
-}
-.admin-barras li > .admin-barra {
-  align-self: end;
-  min-height: 2px;
-  border-radius: 3px 3px 0 0;
-  background: var(--grito);
-}
-.admin-barra-dia {
-  padding-top: 2px;
-  color: var(--giz-suave);
-  font-size: 0.6rem;
-  font-variant-numeric: tabular-nums;
-  overflow: hidden;
-}
-.admin-barras li:nth-child(odd) .admin-barra-dia {
-  visibility: hidden;
-}
-@media (min-width: 900px) {
-  .admin-barras li:nth-child(odd) .admin-barra-dia {
-    visibility: visible;
-  }
-}
-.admin-busca {
-  display: flex;
-  gap: var(--e2);
-  margin: 0 0 var(--e3);
-}
-.admin-busca input,
-.admin-form-apelido input {
-  flex: 1;
-  min-width: 0;
-  min-height: 44px;
-  padding: 0 var(--e3);
-  border: 1px solid var(--campo-borda-lousa);
-  border-radius: var(--raio-botao);
-  background: var(--lousa-noite);
-  color: var(--giz);
-  font: inherit;
-}
-.admin-botao {
-  min-height: 44px;
-  padding: 0 var(--e4);
-  border: 2px solid var(--grito);
-  border-radius: var(--raio-botao);
-  background: var(--grito);
-  color: var(--tinta);
-  font: inherit;
-  font-weight: 800;
-  cursor: pointer;
-}
-.admin-botao.secundario {
-  border-color: var(--lousa-contorno);
-  background: transparent;
-  color: var(--giz);
-}
-.admin-botao.perigo {
-  border-color: var(--perigo);
-  background: var(--perigo);
-  color: var(--branco);
-}
-.admin-botao.perigo-leve {
-  border-color: color-mix(in srgb, var(--vermelho-giz) 50%, transparent);
-  background: transparent;
-  color: var(--vermelho-giz);
-}
-.admin-botao:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-.admin-barra-topo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--e3);
-  margin-bottom: var(--e3);
-}
-.admin-contagem,
-.admin-vazio {
-  margin: 0 0 var(--e3);
-  color: var(--texto-suave);
-  font-size: var(--t-1);
-}
-.admin-barra-topo .admin-contagem {
-  margin: 0;
-}
 /* Pedidos de Pila (admin): a tabela rola dentro da própria caixa em telas estreitas, nunca a página. */
-.admin-lista {
-  display: grid;
-  gap: var(--e2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-@media (min-width: 860px) {
-  .admin-lista {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.admin-cartao {
-  display: grid;
-  align-content: start;
-  gap: var(--e2);
-  min-width: 0;
-  padding: var(--e3) var(--e4);
-  border: 1px solid var(--lousa-contorno);
-  border-radius: var(--raio-botao);
-  background: var(--lousa);
-  color: var(--giz);
-}
-.admin-cartao.banido {
-  border-left: 5px solid var(--vermelho-giz);
-}
-.admin-cartao-topo {
-  display: flex;
-  align-items: center;
-  gap: var(--e3);
-  min-width: 0;
-}
-.admin-cartao-nome {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-}
-.admin-cartao-nome a,
-.admin-cartao-nome strong {
-  color: var(--giz);
-  font-weight: 800;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.admin-cartao-nome span {
-  color: var(--giz-suave);
-  font-size: var(--t-1);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.admin-selos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--e1);
-}
 .selo {
   padding: 2px var(--e2);
   border-radius: 999px;
@@ -5278,78 +4511,6 @@ body:has(.tela-mesa) {
   font-size: 0.72rem;
   font-weight: 700;
   white-space: nowrap;
-}
-.selo-admin {
-  background: color-mix(in srgb, var(--grito) 20%, transparent);
-  color: var(--grito);
-}
-.selo-banido {
-  background: color-mix(in srgb, var(--vermelho-giz) 18%, transparent);
-  color: var(--vermelho-giz);
-}
-.admin-cartao-meta {
-  margin: 0;
-  color: var(--giz-suave);
-  font-size: var(--t-1);
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-.admin-acoes,
-.admin-confirmar,
-.admin-form-apelido {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--e2);
-}
-.admin-confirmar p {
-  flex-basis: 100%;
-  margin: 0;
-  font-size: var(--t-1);
-}
-.admin-form-apelido label {
-  flex-basis: 100%;
-  color: var(--giz-suave);
-  font-size: var(--t-1);
-}
-.admin-cartao .erro-form {
-  margin: 0;
-}
-.admin-partida {
-  display: grid;
-  gap: var(--e1);
-}
-.admin-dupla {
-  display: flex;
-  align-items: baseline;
-  gap: var(--e3);
-  color: var(--giz-suave);
-}
-.admin-dupla.venceu {
-  color: var(--giz);
-}
-.admin-dupla-placar {
-  min-width: 2ch;
-  font-size: var(--t1);
-  font-weight: 800;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.admin-dupla.venceu .admin-dupla-placar {
-  color: var(--verde-giz);
-}
-.admin-dupla-nomes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--e2);
-  min-width: 0;
-  font-size: var(--t-1);
-}
-.admin-dupla-nomes a {
-  color: inherit;
-}
-.admin-dupla-nomes .abandonou {
-  text-decoration: line-through;
 }
 
 /* ---------- famílias e cangada: revelação progressiva ---------- */

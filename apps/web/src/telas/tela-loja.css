@@ -1,0 +1,238 @@
+/* Estilos que só a tela loja usa: carregam com ela (React.lazy no App).
+   Saíram das folhas globais na mesma ordem em que estavam; ficam na camada app. */
+@layer app {
+
+  /* de loja.css */
+  /* ---------- Tela da loja ---------- */
+  .tela-conta.tela-loja {
+    max-width: 960px;
+  }
+
+  .loja-intro {
+    max-width: 62ch;
+    color: var(--texto-suave);
+  }
+
+  .loja-entrar {
+    font-weight: 700;
+  }
+
+  .loja-saldos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e3);
+    margin: var(--e4) 0;
+  }
+
+  .loja-saldos .saldo {
+    display: flex;
+    align-items: baseline;
+    gap: var(--e2);
+    min-width: 140px;
+    padding: var(--e2) var(--e4);
+    border: 3px solid var(--lousa-borda);
+    border-radius: var(--raio-botao);
+    background: var(--lousa);
+    color: var(--giz);
+  }
+
+  .loja-saldos dt {
+    font-size: var(--t-1);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+
+  .loja-saldos dd {
+    margin: 0;
+    font-family: var(--fonte-giz);
+    font-size: var(--t2);
+  }
+
+  .saldo-fichas dd {
+    color: var(--grito);
+  }
+
+  .loja-abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e2);
+    margin: var(--e4) 0;
+  }
+
+  .loja-abas a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--e4);
+    border: 2px solid var(--madeira-funda);
+    border-radius: var(--raio-botao);
+    background: color-mix(in srgb, var(--madeira) 25%, transparent);
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .loja-abas a[aria-current='page'] {
+    background: var(--madeira);
+    color: var(--papel);
+  }
+
+  .loja-abas a:focus-visible,
+  .loja-cartao button:focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 2px;
+  }
+
+  .loja-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    gap: var(--e3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .loja-cartao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--e2);
+    min-width: 0;
+    padding: var(--e3);
+    border: 2px solid var(--papel-borda);
+    border-radius: var(--raio-painel);
+    background: var(--papel);
+    color: var(--tinta);
+    text-align: center;
+    /* Cartão de papel nos dois temas: foco cor de tinta (o giz amarelo dava 1,8:1 no papel, F6.1). */
+    --foco: var(--tinta);
+  }
+
+  .loja-cartao[data-estado='equipado'] {
+    border-color: var(--nos);
+    box-shadow: inset 0 0 0 1px var(--nos);
+  }
+
+  .loja-cartao h3 {
+    margin: 0;
+    font-size: var(--t0);
+  }
+
+  .loja-cartao p {
+    margin: 0;
+  }
+
+  .loja-cartao button {
+    width: 100%;
+    min-height: 44px;
+    margin-top: auto;
+  }
+
+  /* Sem saldo: legível (sem transparência) e com cara de indisponível (tracejado, sem relevo). */
+  .loja-cartao button:disabled {
+    border: 2px dashed var(--papel-borda);
+    background: color-mix(in srgb, var(--tinta) 6%, var(--papel));
+    box-shadow: none;
+    color: var(--tinta-suave);
+    opacity: 1;
+  }
+
+  .loja-preco {
+    font-weight: 800;
+  }
+
+  .loja-preco.preco-fichas {
+    color: var(--madeira-funda);
+  }
+
+  .loja-preco.preco-pila {
+    color: var(--preco-pila);
+  }
+
+  .loja-equipado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    margin-top: auto;
+    border-radius: var(--raio-botao);
+    background: color-mix(in srgb, var(--nos) 18%, transparent);
+    color: var(--verde-equipado);
+    font-weight: 800;
+  }
+
+  .loja-aviso {
+    padding: var(--e2) var(--e3);
+    border-radius: var(--raio-botao);
+    font-weight: 700;
+  }
+
+  .loja-aviso-ok {
+    background: color-mix(in srgb, var(--nos) 22%, transparent);
+  }
+
+  .loja-aviso-erro {
+    background: color-mix(in srgb, var(--eles) 25%, transparent);
+    color: var(--erro-texto);
+  }
+
+  .loja-extrato ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .loja-extrato li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--e3);
+    padding: var(--e2) 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--giz) 18%, transparent);
+  }
+
+  .loja-extrato .credito {
+    color: var(--nos);
+    font-weight: 700;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .loja-extrato .credito {
+      color: color-mix(in srgb, var(--nos) 60%, var(--tinta));
+    }
+  }
+
+  .loja-extrato .debito {
+    color: var(--eles);
+    font-weight: 700;
+  }
+
+  .loja-confirmar-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e2);
+  }
+
+  .loja-confirmar-botoes button {
+    min-height: 44px;
+  }
+
+  .loja-saldos dt {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e1);
+  }
+
+  @media (max-width: 420px) {
+    .loja-saldos .saldo {
+      flex: 1 1 120px;
+      min-width: 0;
+    }
+  }
+
+  /* Ícone do cartão de saldo da loja na cor da moeda (o rótulo continua giz). */
+  .saldo-fichas .icone-moeda {
+    color: var(--grito);
+  }
+}

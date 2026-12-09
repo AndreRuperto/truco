@@ -7,6 +7,10 @@
 //
 // O ruído (propriedades que mudam sozinhas: animação, relógio, cartas sorteadas) sai de duas
 // fotografias do mesmo código: `comparar a.json b.json` grava o ruído com --gravar-ruido.
+//
+// CONTA=admin.qa@teste.dev fotografa as telas com conta (perfil, histórico, admin, loja). Precisa
+// de um servidor com TRUCO_EMAIL_TESTE=1 e esse e-mail em ADMIN_EMAILS: o script entra pelo link
+// de teste (/api/teste/emails) uma vez e reaproveita a sessão em todos os casos.
 import { chromium } from '@playwright/test';
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -20,6 +24,17 @@ const TELAS = [
   { nome: 'entrar', rota: '/#/entrar' },
   { nome: 'tutorial', rota: '/', acao: 'tutorial' },
   { nome: 'tutorial-cadeiras', rota: '/', acao: 'tutorial', vista: 'cadeiras' },
+];
+const TELAS_CONTA = [
+  { nome: 'perfil', rota: '/#/perfil' },
+  { nome: 'perfil-pontos', rota: '/#/perfil?aba=pontos' },
+  { nome: 'perfil-conquistas', rota: '/#/perfil?aba=conquistas' },
+  { nome: 'historico', rota: '/#/historico' },
+  { nome: 'loja', rota: '/#/loja/verso' },
+  { nome: 'admin', rota: '/#/admin' },
+  { nome: 'admin-pedidos', rota: '/#/admin/pedidos' },
+  { nome: 'admin-auditoria', rota: '/#/admin/auditoria' },
+  { nome: 'admin-partidas', rota: '/#/admin/partidas' },
 ];
 // LARGURAS=1440x900,360x740 troca a lista padrão.
 const LARGURAS = process.env.LARGURAS
@@ -86,20 +101,38 @@ function coletar() {
   return res;
 }
 
+async function entrar(nav, base, email) {
+  const ctx = await nav.newContext();
+  const pg = await ctx.newPage();
+  await pg.goto(base + '/#/entrar');
+  await pg.getByLabel('E-mail').fill(email);
+  await pg.getByRole('button', { name: 'Enviar link' }).click();
+  await pg.getByText(/Enviamos um link/).waitFor();
+  const { emails } = await (await pg.request.get(base + '/api/teste/emails')).json();
+  await pg.goto(emails.filter((e) => e.para === email).at(-1).link);
+  await pg.getByTestId('usuario-logado').waitFor({ timeout: 15000 });
+  const estado = await ctx.storageState();
+  await ctx.close();
+  return estado;
+}
+
 async function fotografar(base, saida) {
   const nav = await chromium.launch();
   const resultado = {};
+  const conta = process.env.CONTA;
+  const estado = conta ? await entrar(nav, base, conta) : undefined;
+  const telas = conta ? TELAS_CONTA : TELAS;
   for (const tema of TEMAS)
     for (const reduzido of [false, true])
       for (const [w, h] of LARGURAS) {
-        const ctx = await nav.newContext({ viewport: { width: w, height: h }, reducedMotion: reduzido ? 'reduce' : 'no-preference' });
+        const ctx = await nav.newContext({ storageState: estado, viewport: { width: w, height: h }, reducedMotion: reduzido ? 'reduce' : 'no-preference' });
         await ctx.addInitScript((t) => {
           localStorage.setItem('truco:tema', t);
           localStorage.setItem('truco.guiaOrdem', '1');
           if (!location.hash.includes('tutorial-zero')) localStorage.setItem('truco:tutorial', 'pulado');
         }, tema);
         const pg = await ctx.newPage();
-        for (const tela of TELAS) {
+        for (const tela of telas) {
           const chave = `${tela.nome}|${w}x${h}|${tema}|${reduzido ? 'reduzido' : 'normal'}`;
           try {
             await pg.goto(base + tela.rota, { waitUntil: 'networkidle' });

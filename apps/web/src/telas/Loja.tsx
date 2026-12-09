@@ -6,6 +6,8 @@ import { equiparNaConta } from '../logica/equipar';
 import { estadoDoItem, formatarSaldo, MOTIVO_LANCAMENTO, NOME_MOEDA, rotuloPreco } from '../logica/lojaItens';
 import { ABAS_LOJA, type AbaLoja, hrefDe } from '../logica/rotas';
 import type { Api } from '../rede/api';
+import './compartilhado-loja-perfil.css';
+import './tela-loja.css';
 
 export const NOME_ABA: Record<AbaLoja, string> = {
   verso: 'Baralho',
@@ -202,14 +204,3 @@ export function TelaLoja({ aba: abaPedida, api, usuario, catalogo, carteira, aoM
   );
 }
 
-/** Regras das Fichas e dos itens: aparecem nos Termos de uso (F6.4). */
-export function ItensTermosLoja() {
-  return (
-    <>
-      <li>Fichas são do jogo e não têm valor fora dele: não se compram, não se sacam, não viram dinheiro e não passam para outro jogador.</li>
-      <li>Fichas se ganham jogando (boas-vindas, bônus do dia e prêmios das mesas com cacife) e compram itens da loja.</li>
-      <li>Os itens são só de visual e não dão vantagem na partida.</li>
-      <li>Conta suspensa por violar as regras perde o acesso aos saldos.</li>
-    </>
-  );
-}

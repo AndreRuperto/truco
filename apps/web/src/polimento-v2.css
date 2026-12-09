@@ -34,6 +34,7 @@
 .tela-conta :where(.formulario, .mesa-vazia, .painel-abas, .cartao-variante, .editar-perfil, .historico-item) {
   box-shadow: var(--sombra-cartao);
 }
+/* :where() lista alternativas: estas valem também para salas, perfil e ranking, então ficam no pacote inicial. */
 .tela-conta :where(.lista-mesas .mesa-lista-item, .historico-item, .cartao-variante) {
   transition: border-color var(--dur-suave), transform var(--dur-suave), box-shadow var(--dur-suave);
 }
@@ -92,66 +93,9 @@
   scroll-margin-top: 12px;
 }
 
-/* Ranking: separar pódio e classificação com um ar de campeonato. */
-.podio-secao {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 14px 14px 0 0;
-}
-.podio-secao::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0, rgba(239, 184, 71, .1), transparent 62%);
-}
-.podio-item.posicao-1 .podio-medalha {
-  filter: drop-shadow(0 2px 8px rgba(244, 198, 94, .19));
-}
-.podio-ranking > li { transition: transform var(--dur-suave); }
-@media (hover: hover) {
-  .podio-ranking > li:hover { transform: translateY(-4px); }
-}
-.tabela-ranking th { letter-spacing: .04em; }
-.tabela-ranking tbody tr:nth-child(odd) {
-  background: color-mix(in srgb, var(--madeira) 3%, var(--papel));
-}
-.tabela-ranking tbody tr:focus-within {
-  outline: 2px solid var(--grito);
-  outline-offset: -2px;
-}
-
 /* Perfil: carteirinha com sensação de acabamento físico. */
-.perfil-apresentacao {
-  background:
-    radial-gradient(ellipse at 10% 0%, color-mix(in srgb, var(--grito) 12%, transparent), transparent 70%),
-    repeating-linear-gradient(125deg, transparent 0 15px, color-mix(in srgb, var(--giz) 2%, transparent) 15px 16px),
-    var(--lousa);
-}
 .perfil-apresentacao .avatar { filter: drop-shadow(0 4px 9px color-mix(in srgb, var(--sombra) 25%, transparent)); }
-.patente-emblema { box-shadow: 0 5px 14px color-mix(in srgb, var(--sombra) 22%, transparent); }
-.conquista.feita .medalha {
-  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--grito) 22%, transparent));
-}
 .conquistas progress { accent-color: var(--grito); }
-.historico-resumo strong { font-variant-numeric: tabular-nums; }
-.historico-item {
-  position: relative;
-  overflow: hidden;
-}
-.historico-item::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 3px;
-  background: var(--tom, var(--madeira));
-  opacity: .62;
-}
-.historico-placar span { font-variant-numeric: tabular-nums; }
 
 /* Placar da partida: situação discreta, legível e integrada. */
 .tela-mesa > .placar {

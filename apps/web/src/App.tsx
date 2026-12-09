@@ -1,5 +1,5 @@
 import type { PreferenciasMesa, UsuarioApi } from '@truco/api';
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { AvisoBonus } from './componentes/AvisoBonus';
 import { Cabecalho } from './componentes/Cabecalho';
 import { FundoCartas } from './componentes/FundoCartas';
@@ -8,7 +8,6 @@ import { formInicial, gravarAvatarLocal, lerApelido, lerAvatarLocal, lerPreferen
 import { criarMesaAberta, criarMesaPrivada, entrarNaMesa, entrarPorCodigo, lerToken, tentarReconectar } from './rede/conexao';
 import { useCarteira, useFila, useLoja, useSessao } from './rede/hooks';
 import { api, carteira, loja, lojaFila, sessao } from './rede/instancia';
-import { TelaLoja } from './telas/Loja';
 import { type AvisoBonusDados, avisoDosBonus, itemPorIdDoCatalogo, temFloreios, versoEquipado } from './logica/lojaApp';
 import { vista3dLiberada } from './logica/visualizacaoMesa';
 import { useFocoNaoSePerde } from './logica/foco';
@@ -18,18 +17,22 @@ import { navegar, useRota } from './rede/rota';
 import { TelaEntrar } from './telas/Entrar';
 import { TelaEntrarPrivada } from './telas/EntrarPrivada';
 import { TelaFila } from './telas/Fila';
-import { TelaHistorico } from './telas/Historico';
 import { Lobby } from './telas/Lobby';
 import { TelaMesa } from './telas/Mesa';
-import { TelaPerfil } from './telas/Perfil';
-import { TelaRanking } from './telas/Ranking';
 import { SalaEspera } from './telas/SalaEspera';
 import { TelaSalas } from './telas/Salas';
-import { TelaAdmin } from './telas/Admin';
 import { TelaComoJogar } from './telas/ComoJogar';
 import { TelaPrivacidade } from './telas/Privacidade';
 import { TelaTermos } from './telas/Termos';
 import { avisoDeAtualizacao } from './rede/recarga';
+
+// Telas fora do caminho de quem só quer jogar: o código e o CSS delas (telas/*.css) só descem
+// quando a pessoa abre a tela.
+const TelaLoja = lazy(() => import('./telas/Loja').then((m) => ({ default: m.TelaLoja })));
+const TelaHistorico = lazy(() => import('./telas/Historico').then((m) => ({ default: m.TelaHistorico })));
+const TelaPerfil = lazy(() => import('./telas/Perfil').then((m) => ({ default: m.TelaPerfil })));
+const TelaRanking = lazy(() => import('./telas/Ranking').then((m) => ({ default: m.TelaRanking })));
+const TelaAdmin = lazy(() => import('./telas/Admin').then((m) => ({ default: m.TelaAdmin })));
 
 /** Tela que exige login: espera a sessão; convidado (ou sessão expirada) recebe o link para entrar. */
 function PedirLogin({ titulo, pronta }: { titulo: string; pronta: boolean }) {
@@ -409,7 +412,9 @@ export function App() {
         {/* A tela inicial tem o fundo de cartas inteiro (com mouse); as outras, a versão discreta. */}
         {rota.tela !== 'inicio' && <FundoCartas discreto verso={versoFundo} />}
         {/* trocar de conta remonta a tela: nada do usuário anterior sobrevive em estado local */}
-        <Fragment key={ses.usuario?.id ?? 'anon'}>{conteudo}</Fragment>
+        <Fragment key={ses.usuario?.id ?? 'anon'}>
+          <Suspense fallback={<p className="aviso-centro" role="status">Carregando…</p>}>{conteudo}</Suspense>
+        </Fragment>
       </>
     );
   }

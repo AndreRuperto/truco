@@ -13,10 +13,15 @@ Recomendações r193 a r212 no `banca/dados.json` da auditoria, todas ajustávei
   CSS de 191,18 para 187,58 kB (gzip 37,38 → 36,67). Prova: `scripts/estilos-computados.mjs`, 144 casos, 0 diferenças
   fora dos nomes das variáveis.
 - [ ] Mergear o PR do CSS e marcar r197 como feita na auditoria.
-- [ ] Ainda do CSS: 107 cores literais de uso único (paradas de gradiente dos materiais) ficaram nas folhas;
-  mover a loja e o perfil para carregamento sob demanda exige separar do `loja.css` o que o cabeçalho e a mesa
-  usam (molduras de avatar, saldo); as folhas de ajuste (`refinamento-visual`, `polimento-v2`) ainda não foram
-  fundidas nos componentes.
+- [x] PR #9 (sobre o #8): as 107 cores literais viram tokens de material em `tokens.css`; fora dele, nenhum hex.
+- [x] Branch `refactor/css-telas-sob-demanda` (sobre o #9): loja, perfil, histórico, admin e ranking com
+  `React.lazy`, CSS delas em `src/telas/tela-*.css`. CSS inicial 191,8 → 161,8 kB (gzip 37,6 → 32,5), JS
+  inicial 441,7 → 403,4 kB. Harness com `CONTA=admin.qa@teste.dev` (servidor `truco-server-qa` no launch.json).
+- [ ] Mergear #8, #9 e o PR das telas sob demanda, nessa ordem.
+- [ ] Bug antigo, achado na separação: o admin foi feito para 1040 px (duas colunas no computador), mas
+  `.tela-conta { max-width: 680px }` sempre vencia. A regra morta saiu; decidir se o admin deve ficar largo.
+- [ ] Fundir as folhas de ajuste (`refinamento-visual`, `polimento-v2`) nos componentes (mais de 1 dia;
+  cada regra muda a ordem da cascata, conferir com `estilos-computados.mjs`).
 - [ ] P2: prazo de 20 s com cerca de 14 Tabs até a mão; chips "Sua vez" sob a vaza; alvos "provocar" de 16 px.
 - [ ] P2 back-end e segurança: CORS `*` com credentials; e-mail no log sem `RESEND_API_KEY`; retenção de dados;
   teste de ponta a ponta do isolamento das cartas; falha silenciosa no `registroMesa`; `SECURITY.md` com `pnpm dev`.
