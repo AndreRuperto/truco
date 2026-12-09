@@ -64,9 +64,11 @@
 
 /* Em qualquer tamanho (paisagem, zoom 200%, notebook estreito), a mobília decorativa
    (cadeiras, aria-hidden) não alarga o documento. clip, e não hidden: não cria contêiner
-   de rolagem, então o rodapé sticky continua funcionando. */
+   de rolagem, então o rodapé sticky continua funcionando.
+   min(): sem perder o limite de 900px de estilos.css; com só 100vw a mesa ocupava a tela
+   larga inteira e o guia da ordem, que mora na margem a partir de 1240px, cobria o placar. */
 .tela-mesa {
-  max-width: 100vw;
+  max-width: min(900px, 100vw);
   overflow-x: clip;
 }
 

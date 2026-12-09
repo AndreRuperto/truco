@@ -76,7 +76,7 @@ export function Mao({ cartas, jogaveis, cobriveis, variante, vira, aoJogar, pilh
   };
 
   return (
-    <div className={cx('minha-mao', pilha && `pilha-${pilha}`)} data-testid="minha-mao">
+    <div className={cx('minha-mao', pilha && `pilha-${pilha}`)} data-testid="minha-mao" data-foco-reserva>
       {pilha === 'escolher' && <p className="dica-pilha">Toque na carta que vai por cima</p>}
       <div className="cartas">
         {cartas.map((carta, i) => {

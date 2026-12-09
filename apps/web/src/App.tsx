@@ -11,6 +11,7 @@ import { api, carteira, loja, lojaFila, sessao } from './rede/instancia';
 import { TelaLoja } from './telas/Loja';
 import { type AvisoBonusDados, avisoDosBonus, itemPorIdDoCatalogo, temFloreios, versoEquipado } from './logica/lojaApp';
 import { vista3dLiberada } from './logica/visualizacaoMesa';
+import { useFocoNaoSePerde } from './logica/foco';
 import { marcarTutorial } from './logica/tutorial';
 import { estiloVerso } from './logica/lojaItens';
 import { navegar, useRota } from './rede/rota';
@@ -71,6 +72,7 @@ export function App() {
   const ses = useSessao(sessao);
   const rota = useRota();
   const fila = useFila(lojaFila);
+  useFocoNaoSePerde();
   // Partida guiada: vale da entrada pelo "Tutorial" até sair da mesa (ou pular/terminar).
   const [emTutorial, setEmTutorial] = useState(false);
   useEffect(() => {
