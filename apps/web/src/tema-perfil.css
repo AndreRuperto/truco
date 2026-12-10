@@ -1,4 +1,5 @@
 /* Ajustes de navegação móvel após mover o tema para o perfil. */
+@layer app {
 @media (max-width: 540px) {
   .cabecalho {
     display: flex;
@@ -40,10 +41,6 @@
     min-height: 40px;
     padding: 0 5px;
     gap: 4px;
-  }
-  .cabecalho .menu-conta-botao .avatar {
-    width: 30px;
-    height: 30px;
   }
   /* A conta é o separador entre as abas e as ações, sem espaço entre avatar e ajuda. */
   .cabecalho .menu-conta {
@@ -173,4 +170,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .preferencias-tema-opcoes button { transition: none; }
+}
 }

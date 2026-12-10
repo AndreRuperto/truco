@@ -1,0 +1,36 @@
+/*
+ * Utilitários que precisam vencer qualquer regra de componente: só para leitor de tela e
+ * movimento reduzido. Ficam na última camada (ordem em tokens.css), então ganham de qualquer
+ * seletor da camada app sem !important.
+ */
+@layer utilitarios {
+  /* Só para leitor de tela. Regras de componente (ex.: `.convite label { width: 100% }`)
+     não podem esticar o elemento escondido e empurrar a página para o lado. */
+  .visualmente-oculto,
+  .so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Redução de movimento é prioridade: sem pulsos, flutuações ou transições. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none;
+      transition: none;
+    }
+    .podio-ranking > li:hover,
+    .vitrine-mesa-card:hover .vitrine-mesa-oval {
+      transform: none;
+    }
+  }
+}

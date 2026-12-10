@@ -3,6 +3,7 @@
  * personagens (atual), cadeiras (recuperada da versão pré-2.5D) e Three.js.
  * Mantém a mesma grade e a mesma árvore de cartas/ações em ambos os modos 2D.
  */
+@layer app {
 .tela-mesa[data-visualizacao='cadeiras'] .mesa-ambiente {
   margin-top: 0;
 }
@@ -10,7 +11,7 @@
 .tela-mesa[data-visualizacao='cadeiras'] .prateleira,
 .tela-mesa[data-visualizacao='cadeiras']::before,
 .tela-mesa[data-visualizacao='cadeiras']::after {
-  display: none !important;
+  display: none;
 }
 .tela-mesa[data-visualizacao='cadeiras'] .cadeira {
   display: block;
@@ -162,4 +163,5 @@
     width: calc(100% - 10px);
     padding: 4px;
   }
+}
 }

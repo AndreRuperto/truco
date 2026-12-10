@@ -4,15 +4,7 @@
  * Direção de arte: lousa, feltro, madeira, papel e giz de um boteco brasileiro.
  * Arquivo carregado por último para consolidar acabamento mobile e desktop.
  */
-:root {
-  --pol-borda: color-mix(in srgb, var(--giz) 16%, transparent);
-  --pol-foco: color-mix(in srgb, var(--grito) 82%, var(--giz));
-  --pol-sombra: 0 14px 35px color-mix(in srgb, var(--sombra) 33%, transparent);
-  --pol-sombra-forte: 0 20px 46px color-mix(in srgb, var(--sombra) 50%, transparent);
-  --pol-raio: 16px;
-  --pol-rapido: 160ms;
-  --pol-suave: 260ms;
-}
+@layer app {
 
 /* Fundamentos: áreas de toque e foco consistentes. O anel segue o --foco de cada contexto
    (tinta no papel do tema claro, giz amarelo na lousa e na madeira): o amarelo fixo dava
@@ -28,8 +20,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 :where(.tela-mesa, .tela-conta, .lobby, .sala-espera) :where(.botao-principal, .botao-secundario, .vitrine-mesa-botao) {
-  transition: transform var(--pol-rapido) ease, filter var(--pol-rapido) ease,
-    box-shadow var(--pol-suave) ease, border-color var(--pol-rapido) ease;
+  transition: transform var(--dur) ease, filter var(--dur) ease,
+    box-shadow var(--dur-suave) ease, border-color var(--dur) ease;
 }
 
 /* Superfícies: mesmo acabamento em salas, ranking, histórico, conta e lobby. */
@@ -40,26 +32,26 @@
 }
 .tela-conta .pagina-abertura p { line-height: 1.65; }
 .tela-conta :where(.formulario, .mesa-vazia, .painel-abas, .cartao-variante, .editar-perfil, .historico-item) {
-  box-shadow: var(--pol-sombra);
+  box-shadow: var(--sombra-cartao);
 }
 .tela-conta :where(.lista-mesas .mesa-lista-item, .historico-item, .cartao-variante) {
-  transition: border-color var(--pol-suave), transform var(--pol-suave), box-shadow var(--pol-suave);
+  transition: border-color var(--dur-suave), transform var(--dur-suave), box-shadow var(--dur-suave);
 }
 @media (hover: hover) {
   .tela-conta :where(.lista-mesas .mesa-lista-item, .historico-item, .cartao-variante):hover {
-    box-shadow: var(--pol-sombra-forte);
+    box-shadow: var(--sombra-cartao-forte);
     transform: translateY(-3px);
   }
 }
 .tela-conta :where(.vazio, .mesa-vazia, .historico-vazio) {
-  border-radius: var(--pol-raio);
+  border-radius: var(--raio-painel);
 }
 .lobby .letreiro {
   text-wrap: balance;
 }
 .lobby .formulario {
-  border: 1px solid var(--pol-borda);
-  box-shadow: var(--pol-sombra-forte);
+  border: 1px solid var(--contorno-giz);
+  box-shadow: var(--sombra-cartao-forte);
 }
 .lobby .lobby-principal .botao-principal {
   font-weight: 900;
@@ -68,10 +60,10 @@
 
 /* Salas e espera: leitura rápida de vagas, regras e convite. */
 .sala-espera .sala-mesa {
-  border-radius: var(--pol-raio);
+  border-radius: var(--raio-painel);
 }
 .sala-espera :where(.sala-regras, .convite, .sala-truques) {
-  box-shadow: var(--pol-sombra);
+  box-shadow: var(--sombra-cartao);
 }
 .sala-espera .lugar-espera.vago .cadeira-vaga {
   outline: 2px dashed color-mix(in srgb, var(--grito) 27%, transparent);
@@ -88,7 +80,7 @@
   box-shadow: 0 16px 33px color-mix(in srgb, var(--sombra) 33%, transparent);
 }
 .vitrine-mesa-imagem .vitrine-mesa-oval {
-  transition: transform var(--pol-suave) ease, filter var(--pol-suave) ease;
+  transition: transform var(--dur-suave) ease, filter var(--dur-suave) ease;
 }
 @media (hover: hover) {
   .vitrine-mesa-card:hover .vitrine-mesa-oval {
@@ -118,7 +110,7 @@
 .podio-item.posicao-1 .podio-medalha {
   filter: drop-shadow(0 2px 8px rgba(244, 198, 94, .19));
 }
-.podio-ranking > li { transition: transform var(--pol-suave); }
+.podio-ranking > li { transition: transform var(--dur-suave); }
 @media (hover: hover) {
   .podio-ranking > li:hover { transform: translateY(-4px); }
 }
@@ -250,7 +242,7 @@
 
 /* Cartas: feedback físico delicado sem interferir com drag & drop. */
 .tela-mesa .carta {
-  transition: box-shadow var(--pol-rapido) ease, filter var(--pol-rapido) ease;
+  transition: box-shadow var(--dur) ease, filter var(--dur) ease;
 }
 .tela-mesa .jogada:not([data-anim]) .carta {
   animation: pol-carta-na-mesa 270ms cubic-bezier(.2,.8,.2,1) both;
@@ -301,7 +293,7 @@
   min-height: 48px;
   border-radius: 11px;
   line-height: 1.15;
-  transition: transform var(--pol-rapido), box-shadow var(--pol-rapido), filter var(--pol-rapido);
+  transition: transform var(--dur), box-shadow var(--dur), filter var(--dur);
 }
 .tela-mesa .barra-acoes .acao-destaque {
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--giz) 15%, transparent),
@@ -328,14 +320,14 @@
 }
 
 /* Personalização: showroom de mesas com prévia em tamanho maior. */
-.personalizar-mesa { box-shadow: var(--pol-sombra-forte); }
+.personalizar-mesa { box-shadow: var(--sombra-cartao-forte); }
 .personalizar-mesa-hero {
   display: grid;
   place-items: center;
   min-height: 146px;
   margin: 8px 0 14px;
   overflow: hidden;
-  border: 1px solid var(--pol-borda);
+  border: 1px solid var(--contorno-giz);
   border-radius: 14px;
   background:
     radial-gradient(ellipse at center, rgba(68, 92, 63, .4), transparent 68%),
@@ -355,14 +347,14 @@
     var(--preview-pano);
   box-shadow: inset 0 0 0 2px rgba(231, 188, 107, .46), 0 13px 18px rgba(0, 0, 0, .4);
   transform: perspective(600px) rotateX(9deg);
-  transition: border-radius var(--pol-suave), background-color var(--pol-suave);
+  transition: border-radius var(--dur-suave), background-color var(--dur-suave);
 }
 .personalizar-mesa-preview.amostra-feltro {
   --preview-pano: #1d6342;
   border-radius: 50% / 46%;
 }
 .personalizar-mesa-preview.amostra-plastico {
-  --preview-pano: #f4c430;
+  --preview-pano: var(--plastico);
   border-color: #c38c10;
   border-radius: 18px;
 }
@@ -395,7 +387,7 @@
   width: min(96vw, 480px);
   padding: clamp(20px, 5vw, 36px);
   border-radius: 20px;
-  box-shadow: var(--pol-sombra-forte);
+  box-shadow: var(--sombra-cartao-forte);
 }
 .overlay .resultado-partida::before {
   content: '';
@@ -423,7 +415,7 @@
 }
 .resultado-partida.derrota .resultado-decoracao {
   color: var(--giz-suave);
-  border-color: var(--pol-borda);
+  border-color: var(--contorno-giz);
 }
 .resultado-selo {
   display: block;
@@ -531,19 +523,4 @@
 }
 
 /* Redução de movimento é prioridade: sem pulsos, flutuações ou transições longas. */
-@media (prefers-reduced-motion: reduce) {
-  .tela-mesa[data-visualizacao='personagens'] .personagem.pensando,
-  .tela-mesa .jogada:not([data-anim]) .carta,
-  .resultado-decoracao { animation: none !important; }
-  .tela-mesa .carta,
-  .tela-mesa .barra-acoes .acao,
-  .vitrine-mesa-imagem .vitrine-mesa-oval,
-  .personalizar-mesa-preview,
-  .tela-conta :where(.lista-mesas .mesa-lista-item, .historico-item, .cartao-variante) {
-    transition: none !important;
-  }
-  .podio-ranking > li:hover,
-  .vitrine-mesa-card:hover .vitrine-mesa-oval {
-    transform: none !important;
-  }
 }

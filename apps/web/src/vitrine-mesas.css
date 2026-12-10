@@ -1,4 +1,5 @@
 /* Vitrine de abertura de mesas — mantém a paleta madeira, giz e feltro do Truco. */
+@layer app {
 .tela-conta.tela-salas.salas-com-vitrine {
   box-sizing: border-box;
   width: min(100%, 1420px);
@@ -289,7 +290,7 @@
   max-width: 1040px;
   margin-inline: auto;
   padding-top: clamp(12px, 3vw, 28px);
-  border-top: 1px solid var(--ui-contorno);
+  border-top: 1px solid var(--contorno-giz);
 }
 .salas-com-vitrine .salas-listagem .pagina-abertura h2 {
   margin: 6px 0;
@@ -322,4 +323,5 @@
   .vitrine-mesas-acesso label { transition: none; }
   .vitrine-mesa-card:hover,
   .vitrine-mesa-botao:hover { transform: none; }
+}
 }

@@ -1,5 +1,6 @@
 
 /* Convite de instalação do PWA sem encobrir a entrada nem tomar espaço da partida. */
+@layer app {
 .instalar-truco {
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr) auto;
@@ -469,4 +470,5 @@
   .tela-mesa .mesa-ambiente > .tampo {
     grid-template-rows: minmax(40px, auto) minmax(0, 1fr) minmax(42px, auto);
   }
+}
 }
