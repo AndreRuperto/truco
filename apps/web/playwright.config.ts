@@ -54,7 +54,7 @@ export default defineConfig({
         // Admins só para o E2E (contas de teste da caixa de saída): telas (responsividade.spec.ts) e o
         // baralho equipado no fundo (fundo-baralho.spec.ts) e "Seu visual" no perfil (perfil-visual.spec.ts);
         // admin tem todos os itens, sem comprar. admin.loja dá Fichas por ajuste (loja.spec.ts).
-        ADMIN_EMAILS: 'admin.loja@teste.dev,admin.qa@teste.dev,admin.baralho@teste.dev,admin.perfil.claro@teste.dev,admin.perfil.escuro@teste.dev',
+        ADMIN_EMAILS: 'admin.loja@teste.dev,admin.qa@teste.dev,admin.baralho@teste.dev,admin.perfil.claro@teste.dev,admin.perfil.escuro@teste.dev,admin.responsivo@teste.dev',
         TRUCO_URL_PUBLICA: `http://127.0.0.1:${PORTA_WEB}`,
       },
       stdout: 'pipe',

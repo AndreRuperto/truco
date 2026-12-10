@@ -83,11 +83,11 @@ test('telas com conta (perfil, histórico, fila, loja, admin) e sala de espera',
   await page.route('**/api/auth/**', (r) => r.continue({ headers: { ...r.request().headers(), 'x-forwarded-for': '192.0.2.30' } }));
   try {
     await page.goto('/#/entrar');
-    await page.getByLabel('E-mail').fill('admin.qa@teste.dev');
+    await page.getByLabel('E-mail').fill('admin.responsivo@teste.dev');
     await page.getByRole('button', { name: 'Enviar link' }).click();
     await expect(page.getByText(/Enviamos um link/)).toBeVisible();
     const { emails } = await (await page.request.get(`${API}/api/teste/emails`)).json();
-    await page.goto(emails.filter((e: { para: string }) => e.para === 'admin.qa@teste.dev').at(-1).link as string);
+    await page.goto(emails.filter((e: { para: string }) => e.para === 'admin.responsivo@teste.dev').at(-1).link as string);
     await expect(page.getByTestId('usuario-logado')).toBeVisible({ timeout: 15_000 });
 
     // Sala de espera: mesa privada criada uma vez; o convite reabre a sala em cada tamanho.
