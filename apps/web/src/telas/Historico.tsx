@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { NOME_MODO, NOME_VARIANTE, textoDelta, textoResultado } from '../logica/conta';
 import type { Api } from '../rede/api';
 import { useCarregar } from '../rede/hooks';
+import './compartilhado-admin-historico-ranking.css';
+import './tela-historico.css';
 
 type Tom = 'vitoria' | 'derrota' | 'neutro';
 

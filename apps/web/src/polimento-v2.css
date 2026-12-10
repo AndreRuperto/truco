@@ -34,6 +34,7 @@
 .tela-conta :where(.formulario, .mesa-vazia, .painel-abas, .cartao-variante, .editar-perfil, .historico-item) {
   box-shadow: var(--sombra-cartao);
 }
+/* :where() lista alternativas: estas valem também para salas, perfil e ranking, então ficam no pacote inicial. */
 .tela-conta :where(.lista-mesas .mesa-lista-item, .historico-item, .cartao-variante) {
   transition: border-color var(--dur-suave), transform var(--dur-suave), box-shadow var(--dur-suave);
 }
@@ -92,66 +93,9 @@
   scroll-margin-top: 12px;
 }
 
-/* Ranking: separar pódio e classificação com um ar de campeonato. */
-.podio-secao {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 14px 14px 0 0;
-}
-.podio-secao::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0, rgba(239, 184, 71, .1), transparent 62%);
-}
-.podio-item.posicao-1 .podio-medalha {
-  filter: drop-shadow(0 2px 8px rgba(244, 198, 94, .19));
-}
-.podio-ranking > li { transition: transform var(--dur-suave); }
-@media (hover: hover) {
-  .podio-ranking > li:hover { transform: translateY(-4px); }
-}
-.tabela-ranking th { letter-spacing: .04em; }
-.tabela-ranking tbody tr:nth-child(odd) {
-  background: color-mix(in srgb, var(--madeira) 3%, var(--papel));
-}
-.tabela-ranking tbody tr:focus-within {
-  outline: 2px solid var(--grito);
-  outline-offset: -2px;
-}
-
 /* Perfil: carteirinha com sensação de acabamento físico. */
-.perfil-apresentacao {
-  background:
-    radial-gradient(ellipse at 10% 0%, color-mix(in srgb, var(--grito) 12%, transparent), transparent 70%),
-    repeating-linear-gradient(125deg, transparent 0 15px, color-mix(in srgb, var(--giz) 2%, transparent) 15px 16px),
-    var(--lousa);
-}
 .perfil-apresentacao .avatar { filter: drop-shadow(0 4px 9px color-mix(in srgb, var(--sombra) 25%, transparent)); }
-.patente-emblema { box-shadow: 0 5px 14px color-mix(in srgb, var(--sombra) 22%, transparent); }
-.conquista.feita .medalha {
-  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--grito) 22%, transparent));
-}
 .conquistas progress { accent-color: var(--grito); }
-.historico-resumo strong { font-variant-numeric: tabular-nums; }
-.historico-item {
-  position: relative;
-  overflow: hidden;
-}
-.historico-item::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 3px;
-  background: var(--tom, var(--madeira));
-  opacity: .62;
-}
-.historico-placar span { font-variant-numeric: tabular-nums; }
 
 /* Placar da partida: situação discreta, legível e integrada. */
 .tela-mesa > .placar {
@@ -279,7 +223,7 @@
     radial-gradient(ellipse at 36% 22%, rgba(180, 210, 150, .19), transparent 54%),
     repeating-linear-gradient(45deg, rgba(232, 246, 205, .017) 0 1px, transparent 1px 5px),
     radial-gradient(ellipse at 65% 82%, rgba(0, 14, 6, .34), transparent 72%),
-    var(--feltro-mesa, #184d37);
+    var(--feltro-mesa, var(--feltro-padrao));
 }
 /* A madeira original mantém sua textura e efeitos 2.5D já existentes. */
 .tela-mesa .mesa-ambiente > .tampo.tampo-plastico {
@@ -331,16 +275,16 @@
   border-radius: 14px;
   background:
     radial-gradient(ellipse at center, rgba(68, 92, 63, .4), transparent 68%),
-    linear-gradient(155deg, #0f1b17, #15241e);
+    linear-gradient(155deg, var(--personalizar-fundo-1), var(--personalizar-fundo-2));
 }
 .personalizar-mesa-preview {
-  --preview-pano: #87562e;
+  --preview-pano: var(--previa-madeira);
   display: grid;
   place-items: center;
   width: min(260px, 82%);
   aspect-ratio: 2.35 / 1;
   border-radius: 14px;
-  border: 8px solid #5d3921;
+  border: 8px solid var(--previa-borda);
   background:
     repeating-linear-gradient(0deg, transparent 0 8px, rgba(51, 24, 7, .07) 9px),
     radial-gradient(ellipse at 40% 29%, rgba(255, 236, 180, .14), transparent),
@@ -350,12 +294,12 @@
   transition: border-radius var(--dur-suave), background-color var(--dur-suave);
 }
 .personalizar-mesa-preview.amostra-feltro {
-  --preview-pano: #1d6342;
+  --preview-pano: var(--previa-feltro);
   border-radius: 50% / 46%;
 }
 .personalizar-mesa-preview.amostra-plastico {
   --preview-pano: var(--plastico);
-  border-color: #c38c10;
+  border-color: var(--previa-plastico-borda);
   border-radius: 18px;
 }
 .personalizar-mesa-preview .preview-aro {
@@ -367,10 +311,10 @@
   border-radius: inherit;
 }
 .personalizar-mesa-preview .preview-cartas {
-  color: #f8f1df;
+  color: var(--previa-cartas);
   font-weight: 800;
   letter-spacing: .25em;
-  text-shadow: 0 2px 4px #1d160f;
+  text-shadow: 0 2px 4px var(--previa-cartas-sombra);
   transform: rotate(-8deg);
 }
 .personalizar-mesa-opcao[aria-pressed='true'] {

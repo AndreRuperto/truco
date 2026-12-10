@@ -1,0 +1,367 @@
+/* Estilos que só a tela ranking usa: carregam com ela (React.lazy no App).
+   Saíram das folhas globais na mesma ordem em que estavam; ficam na camada app. */
+@layer app {
+
+  /* de estilos.css */
+  .painel-abas {
+    overflow: hidden;
+    border-radius: var(--raio-painel);
+  }
+
+  .painel-abas > p {
+    margin: 0;
+    padding: var(--e4);
+  }
+
+  .painel-abas .tabela-ranking {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .tabela-ranking {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid var(--papel-borda);
+    border-radius: var(--raio-painel);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabela-ranking th {
+    font-size: var(--t-1);
+    font-weight: 600;
+  }
+
+  .tabela-ranking th,
+  .tabela-ranking td {
+    padding: var(--e2) var(--e2);
+    text-align: left;
+  }
+
+  .tabela-ranking td {
+    border-top: 1px solid var(--papel-borda);
+  }
+
+  .tabela-ranking a {
+    display: inline-block;
+    padding: var(--e2) 0;
+    font-weight: 600;
+  }
+
+  .tabela-ranking tbody tr:first-child td:first-child {
+    font-weight: 800;
+  }
+
+  /* de refinamento-visual.css */
+  .podio-secao {
+    padding: clamp(16px, 3.5vw, 32px);
+    color: var(--giz);
+    background:
+    radial-gradient(ellipse at 50% -16%, color-mix(in srgb, var(--grito) 11%, transparent), transparent 70%),
+    radial-gradient(ellipse at 50% 105%, color-mix(in srgb, var(--nos) 17%, transparent), transparent 60%),
+    var(--lousa-noite);
+  }
+
+  .podio-titulo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 22px;
+    color: var(--grito);
+  }
+
+  .podio-titulo h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--giz);
+  }
+
+  .podio-titulo small {
+    margin-left: auto;
+    color: var(--giz-suave);
+  }
+
+  .podio-ranking {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: clamp(7px, 1.5vw, 18px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .podio-item {
+    --cor-premio: var(--premio-bronze);
+    display: grid;
+    flex: 1 1 0;
+    align-content: center;
+    justify-items: center;
+    gap: 7px;
+    min-width: 0;
+    max-width: 210px;
+    min-height: 162px;
+    padding: 17px 9px;
+    border: 1px solid color-mix(in srgb, var(--cor-premio) 48%, transparent);
+    border-radius: 13px 13px 8px 8px;
+    background: linear-gradient(160deg,
+      color-mix(in srgb, var(--cor-premio) 16%, var(--lousa)),
+      var(--lousa-noite));
+    box-shadow: inset 0 2px 0 color-mix(in srgb, var(--cor-premio) 40%, transparent), 0 12px 22px color-mix(in srgb, var(--sombra) 25%, transparent);
+    text-align: center;
+  }
+
+  .podio-item.posicao-2 {
+    --cor-premio: var(--premio-prata);
+    min-height: 181px;
+  }
+
+  .podio-item.posicao-1 {
+    --cor-premio: var(--premio-ouro);
+    min-height: 207px;
+    box-shadow: inset 0 2px 0 var(--grito), 0 10px 28px color-mix(in srgb, var(--grito) 11%, transparent);
+  }
+
+  .podio-medalha {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border: 2px solid var(--cor-premio);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--cor-premio) 20%, var(--lousa));
+    color: var(--cor-premio);
+    font-size: 1.65rem;
+  }
+
+  .podio-nome {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: var(--giz);
+    font-size: clamp(0.83rem, 2vw, 1.06rem);
+  }
+
+  .podio-patente {
+    color: var(--cor-premio);
+    font-size: 0.79rem;
+    font-weight: 700;
+  }
+
+  .podio-elo {
+    color: var(--giz-suave);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ranking-lista-titulo {
+    margin: 0;
+    padding: 22px 20px 12px;
+    font-size: 1.12rem;
+  }
+
+  .tabela-ranking-rolagem {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .painel-abas .tabela-ranking {
+    min-width: 480px;
+  }
+
+  .tabela-ranking tbody tr {
+    transition: background-color 140ms ease;
+  }
+
+  .tabela-ranking tbody tr:nth-child(-n + 3) td:first-child {
+    font-weight: 900;
+  }
+
+  @media (max-width: 620px) {
+    .podio-secao {
+      padding: 16px 10px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .podio-ranking {
+      gap: 6px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .podio-item {
+      padding: 12px 4px;
+      min-height: 144px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .podio-item.posicao-2 {
+      min-height: 158px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .podio-item.posicao-1 {
+      min-height: 183px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .podio-medalha {
+      width: 38px;
+      height: 38px;
+      font-size: 1.25rem;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .podio-elo {
+      font-size: 0.72rem;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .podio-nome {
+      font-size: 0.75rem;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .podio-patente {
+      font-size: 0.7rem;
+    }
+  }
+
+  .painel-abas,
+  .pagina-ranking .painel-abas {
+    border: 1px solid var(--lousa-linha);
+    background: var(--lousa);
+    color: var(--giz);
+    --foco: var(--grito);
+  }
+
+  .painel-abas .erro-form {
+    color: var(--erro-texto);
+  }
+
+  .painel-abas .vazio p {
+    color: var(--giz-suave);
+  }
+
+  /* tabela do ranking */
+  .ranking-lista-titulo {
+    color: var(--giz);
+  }
+
+  .tabela-ranking {
+    background: transparent;
+    color: var(--giz);
+  }
+
+  .tabela-ranking th {
+    background: var(--lousa-noite);
+    color: var(--giz-suave);
+  }
+
+  .tabela-ranking td {
+    border-top-color: var(--lousa-linha);
+  }
+
+  .tabela-ranking a {
+    color: var(--giz);
+    --foco: var(--grito);
+  }
+
+  .tabela-ranking tbody tr:hover {
+    background: color-mix(in srgb, var(--giz) 6%, transparent);
+  }
+
+  .tabela-ranking tbody tr:nth-child(-n + 3) td:first-child {
+    color: var(--grito);
+  }
+
+  .tabela-ranking td:nth-child(n + 4),
+  .tabela-ranking th:nth-child(n + 4) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ranking-patente-celular {
+    display: none;
+  }
+
+  @media (max-width: 539px) {
+  /* No celular a tabela cabe sem rolar de lado: a patente desce para baixo do nome. */
+    .painel-abas .tabela-ranking {
+      min-width: 0;
+    }
+  }
+
+  @media (max-width: 539px) {
+    .tabela-ranking .col-patente {
+      display: none;
+    }
+  }
+
+  @media (max-width: 539px) {
+    .ranking-patente-celular {
+      display: block;
+      color: var(--giz-suave);
+      font-size: var(--t-1);
+    }
+  }
+
+  @media (max-width: 539px) {
+    .tabela-ranking td a {
+      padding-bottom: 0;
+    }
+  }
+
+  /* de polimento-v2.css */
+  /* Ranking: separar pódio e classificação com um ar de campeonato. */
+  .podio-secao {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .podio-secao::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 0, rgba(239, 184, 71, .1), transparent 62%);
+  }
+
+  .podio-item.posicao-1 .podio-medalha {
+    filter: drop-shadow(0 2px 8px rgba(244, 198, 94, .19));
+  }
+
+  .podio-ranking > li {
+    transition: transform var(--dur-suave);
+  }
+
+  @media (hover: hover) {
+    .podio-ranking > li:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  .tabela-ranking th {
+    letter-spacing: .04em;
+  }
+
+  .tabela-ranking tbody tr:nth-child(odd) {
+    background: color-mix(in srgb, var(--madeira) 3%, var(--papel));
+  }
+
+  .tabela-ranking tbody tr:focus-within {
+    outline: 2px solid var(--grito);
+    outline-offset: -2px;
+  }
+}

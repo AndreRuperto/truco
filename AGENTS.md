@@ -8,6 +8,7 @@ Antes de modificar a UI, leia [o protocolo do piloto](docs/qa-frontend/PILOTO.md
 - Monorepo pnpm: interface React/TypeScript/Vite em apps/web; servidor Colyseus em apps/server; regras em packages/engine.
 - Preserve a identidade de boteco (madeira, feltro, lousa, giz), os tokens existentes em apps/web/src/tokens.css (a única fonte de variáveis do :root) e as visualizações personagens, cadeiras e 3D.
 - CSS em três camadas, nesta ordem (declarada no topo de tokens.css): `tokens` < `app` < `utilitarios`. Toda folha nova vai dentro de `@layer app { … }`; nada de `!important`. Só leitor de tela e movimento reduzido vão em utilitarios.css. Para conferir que um refactor de CSS não mudou o visual: `node apps/web/scripts/estilos-computados.mjs` (fotografa os estilos computados antes e depois; instruções no topo do arquivo).
+- Loja, perfil, histórico, admin e ranking carregam sob demanda (`React.lazy` no App.tsx). O CSS que só elas usam fica em `apps/web/src/telas/tela-*.css` (e `compartilhado-*.css` quando duas usam), importado pela própria tela; não importe essas telas de outro arquivo, porque isso devolve a tela e o CSS ao pacote inicial (`test/telas-sob-demanda.test.ts` barra).
 - O comportamento de partidas e reconexão depende do servidor: não refatore protocolo/regras ao corrigir somente CSS.
 - Consulte apps/web/src/mesa-mobile.css e apps/web/e2e antes de mudar dimensões de mesa ou responsividade.
 - Não introduza framework CSS, design system ou dependências novas sem justificar necessidade, manutenção e regressão.

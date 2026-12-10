@@ -1,0 +1,666 @@
+/* Estilos que só a tela perfil usa: carregam com ela (React.lazy no App).
+   Saíram das folhas globais na mesma ordem em que estavam; ficam na camada app. */
+@layer app {
+
+  /* de estilos.css */
+  /* Abas do perfil (Conta, Pontos, Conquistas): régua de madeira, a escolhida em madeira cheia. */
+  .perfil-abas {
+    /* Cada aba parte da largura do próprio rótulo ("Conquistas" é o mais largo) e divide a sobra. */
+    display: flex;
+    gap: var(--e2);
+    margin: var(--e4) 0;
+  }
+
+  .perfil-abas [role='tab'] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-height: 48px;
+    margin: 0;
+    padding: var(--e1) var(--e2);
+    border: 2px solid var(--madeira-funda);
+    border-radius: var(--raio-botao);
+    background: color-mix(in srgb, var(--madeira) 25%, transparent);
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.15;
+    cursor: pointer;
+    transition: background var(--dur), color var(--dur);
+  }
+
+  .perfil-abas [role='tab'][aria-selected='true'] {
+    background: var(--madeira);
+    color: var(--papel);
+    box-shadow: inset 0 -3px 0 var(--grito);
+  }
+
+  .perfil-abas [role='tab']:focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 2px;
+  }
+
+  .perfil-aba-resumo {
+    font-size: var(--t-1);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+  }
+
+  .perfil-painel[hidden] {
+    display: none;
+  }
+
+  .perfil-painel:focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 4px;
+    border-radius: var(--raio-painel);
+  }
+
+  .perfil-painel > :first-child {
+    margin-top: 0;
+  }
+
+  .conquista {
+    display: flex;
+    gap: var(--e2);
+    align-items: flex-start;
+    opacity: 0.62;
+  }
+
+  .conquista.feita {
+    opacity: 1;
+  }
+
+  .medalha {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--giz-suave);
+    border-radius: 50%;
+    color: var(--giz-suave);
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .conquista.feita .medalha {
+    border-color: var(--grito);
+    background: color-mix(in srgb, var(--grito) 18%, transparent);
+    color: var(--grito);
+  }
+
+  .conquista-texto {
+    display: grid;
+    gap: 2px;
+    font-size: var(--t-1);
+  }
+
+  .conquista-texto strong {
+    font-size: var(--t0);
+  }
+
+  .conquista-texto > span {
+    color: var(--giz-suave);
+  }
+
+  .conquista-progresso {
+    display: flex;
+    align-items: center;
+    gap: var(--e1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .conquista-progresso progress {
+    width: 90px;
+    height: 6px;
+    accent-color: var(--grito);
+  }
+
+  .cartao-variante {
+    margin: var(--e4) 0;
+    overflow: hidden;
+    border: 1px solid var(--papel-borda);
+    border-radius: var(--raio-painel);
+  }
+
+  .cartao-variante h2 {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .patente-faixa {
+    position: relative;
+    padding: var(--e1) var(--e5) var(--e1) var(--e3);
+    background: var(--madeira);
+    color: var(--papel);
+    font-size: var(--t2);
+    font-weight: 800;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%);
+  }
+
+  .patente-pontos {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .patente-pontos strong {
+    font-size: var(--t1);
+  }
+
+  .patente-proxima {
+    width: 100%;
+    color: var(--giz-suave);
+    font-size: var(--t-1);
+  }
+
+  .estatisticas {
+    display: grid;
+    gap: 0;
+    margin: 0;
+  }
+
+  .estatisticas > div {
+    padding: var(--e3) var(--e4);
+    border-top: 1px solid var(--papel-borda);
+  }
+
+  .estatisticas dt {
+    font-size: var(--t-1);
+  }
+
+  .estatisticas dd {
+    margin: 0;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .perfil-titulo {
+    display: flex;
+    align-items: center;
+    gap: var(--e3);
+  }
+
+  .escolher-avatar {
+    margin: 0 0 var(--e4);
+    padding: 0;
+    border: 0;
+  }
+
+  .escolher-avatar legend {
+    margin-bottom: var(--e2);
+    padding: 0;
+    color: var(--giz-suave);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .avatar-atual {
+    display: flex;
+    align-items: center;
+    gap: var(--e3);
+  }
+
+  .avatar-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e2);
+  }
+
+  .avatar-dica {
+    margin: var(--e3) 0 var(--e2);
+    color: var(--giz-suave);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .editar-perfil .avatares-prontos button:hover:not(:disabled) {
+      transform: none;
+    }
+  }
+
+  /* Excluir conta (F6.4): bloco de lousa no fim do perfil; o botão vermelho é o mesmo do admin (4,7:1 com branco). */
+  .excluir-conta-abrir {
+    margin: var(--e5) 0 0;
+    text-align: center;
+  }
+
+  .excluir-conta {
+    margin: var(--e5) 0 0;
+    padding: var(--e4);
+    border: 3px solid var(--lousa-borda);
+    border-radius: var(--raio-painel);
+    background: var(--lousa);
+    color: var(--giz);
+    --foco: var(--grito);
+  }
+
+  .excluir-conta h2 {
+    margin-top: 0;
+  }
+
+  .excluir-conta .linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e3);
+  }
+
+  .botao-perigo {
+    border-color: var(--perigo);
+    background: var(--perigo);
+    color: var(--branco);
+  }
+
+  .botao-perigo:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .editar-perfil h2 {
+    margin: 0 0 var(--e3);
+    font-size: var(--t1);
+  }
+
+  .dados-conta {
+    display: grid;
+    gap: var(--e2);
+    margin: 0;
+  }
+
+  .dados-conta div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e1) var(--e3);
+  }
+
+  .dados-conta dt {
+    min-width: 7ch;
+    color: var(--giz-suave);
+    font-weight: 600;
+  }
+
+  .dados-conta dd {
+    margin: 0;
+  }
+
+  .conectar-google {
+    margin-top: var(--e3);
+  }
+
+  .conectar-google p {
+    margin: 0 0 var(--e2);
+    color: var(--giz-suave);
+  }
+
+  /* de refinamento-visual.css */
+  .perfil-apresentacao .perfil-titulo {
+    margin: 10px 0 7px;
+    color: var(--giz);
+    overflow-wrap: anywhere;
+  }
+
+  .cartao-variante h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    color: var(--giz);
+    font-size: 1.05rem;
+  }
+
+  .variante-emblema {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--grito) 15%, transparent);
+    color: var(--grito);
+    font-size: 1.25rem;
+  }
+
+  .patente-emblema {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--grito);
+    border-radius: 13px;
+    color: var(--grito);
+    font-size: 1.45rem;
+    background: color-mix(in srgb, var(--grito) 12%, transparent);
+  }
+
+  .estatisticas dd {
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+  }
+
+  .conquista {
+    padding: 14px;
+    border: 1px solid color-mix(in srgb, var(--giz) 12%, transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--lousa-noite) 42%, var(--lousa));
+  }
+
+  .conquista.feita {
+    border-color: color-mix(in srgb, var(--grito) 35%, transparent);
+    background: color-mix(in srgb, var(--grito) 6%, var(--lousa));
+  }
+
+  .medalha {
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--giz) 10%, transparent);
+  }
+
+  @media (max-width: 620px) {
+    .perfil-apresentacao {
+      padding: 17px;
+    }
+  }
+
+  /* perfil: números na lousa, em grade de 3 (2 no celular), sem coluna sobrando */
+  .cartao-variante {
+    border-color: var(--lousa-linha);
+    background: var(--lousa);
+    color: var(--giz);
+  }
+
+  .cartao-variante h2 {
+    background: var(--lousa-noite);
+  }
+
+  .estatisticas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 539px) {
+    .estatisticas {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .estatisticas > div {
+    border-top-color: var(--lousa-linha);
+    background: transparent;
+  }
+
+  .estatisticas dt {
+    color: var(--giz-suave);
+  }
+
+  .estatisticas dd {
+    color: var(--giz);
+  }
+
+  /* de polimento-v2.css */
+  .perfil-apresentacao {
+    background:
+    radial-gradient(ellipse at 10% 0%, color-mix(in srgb, var(--grito) 12%, transparent), transparent 70%),
+    repeating-linear-gradient(125deg, transparent 0 15px, color-mix(in srgb, var(--giz) 2%, transparent) 15px 16px),
+    var(--lousa);
+  }
+
+  .patente-emblema {
+    box-shadow: 0 5px 14px color-mix(in srgb, var(--sombra) 22%, transparent);
+  }
+
+  .conquista.feita .medalha {
+    filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--grito) 22%, transparent));
+  }
+
+  /* de tema-perfil.css */
+  /* Tema dentro das preferências do próprio perfil. */
+  .preferencias-tema {
+    display: grid;
+    gap: 12px;
+    margin: 18px 0;
+    padding: 16px;
+    border: 1px solid color-mix(in srgb, var(--giz) 19%, transparent);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--lousa-noite) 63%, var(--lousa));
+    color: var(--giz);
+  }
+
+  .preferencias-tema-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .preferencias-tema-icone {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid color-mix(in srgb, var(--grito) 35%, transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--grito) 12%, transparent);
+    color: var(--grito);
+    font-size: 1.35rem;
+  }
+
+  .preferencias-tema-cabecalho h3 {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+
+  .preferencias-tema-cabecalho p,
+  .preferencias-tema-nota {
+    margin: 0;
+    color: var(--giz-suave);
+    line-height: 1.45;
+    font-size: .85rem;
+  }
+
+  .preferencias-tema-opcoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .preferencias-tema-opcoes button {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 8px;
+    min-height: 88px;
+    min-width: 0;
+    padding: 10px 5px;
+    border: 2px solid color-mix(in srgb, var(--giz) 19%, transparent);
+    border-radius: 12px;
+    background: var(--lousa);
+    color: var(--giz);
+    font-size: clamp(.76rem, 3.1vw, .95rem);
+    font-weight: 750;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .preferencias-tema-opcoes button:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--grito) 60%, transparent);
+  }
+
+  .preferencias-tema-opcoes button[aria-pressed='true'] {
+    border-color: var(--grito);
+    background: color-mix(in srgb, var(--grito) 13%, var(--lousa));
+    color: var(--grito);
+  }
+
+  .preferencias-tema-opcoes button:focus-visible {
+    outline: 3px solid var(--grito);
+    outline-offset: 3px;
+  }
+
+  .preferencias-tema-amostra {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid color-mix(in srgb, var(--giz) 25%, transparent);
+    border-radius: 50%;
+    font-size: 1.4rem;
+  }
+
+  .preferencias-tema-amostra.amostra-auto {
+    color: var(--amostra-auto-texto);
+    background: linear-gradient(90deg, var(--amostra-claro-fundo) 50%, var(--amostra-auto-escuro) 50%);
+  }
+
+  .preferencias-tema-amostra.amostra-claro {
+    color: var(--amostra-claro-texto);
+    background: var(--amostra-claro-fundo);
+  }
+
+  .preferencias-tema-amostra.amostra-escuro {
+    color: var(--amostra-escuro-texto);
+    background: var(--amostra-escuro-fundo);
+  }
+
+  @media (max-width: 360px) {
+    .preferencias-tema {
+      padding: 12px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .preferencias-tema-opcoes {
+      gap: 5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .preferencias-tema-opcoes button {
+      transition: none;
+    }
+  }
+
+  /* de loja.css */
+  /* ---------- "Seu visual" no Editar perfil (componentes/SeuVisual.tsx) ----------
+     Cartões pequenos com a prévia da loja; o rádio fica invisível e o cartão marcado ganha borda de giz amarelo. */
+  .seu-visual {
+    /* O Editar perfil é sempre lousa (nos dois temas): textos e links em giz. */
+    --texto: var(--giz);
+    --texto-suave: var(--giz-suave);
+    --link: var(--giz);
+    color: var(--giz);
+    display: grid;
+    gap: var(--e3);
+    margin-top: var(--e4);
+    padding: var(--e3) var(--e4) var(--e4);
+    border: 1px solid var(--form-borda, var(--lousa-borda));
+    border-radius: var(--raio-painel);
+  }
+
+  .seu-visual h3 {
+    margin: 0;
+  }
+
+  .seu-visual-dica {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: var(--t-1);
+  }
+
+  .seu-visual-grupo {
+    display: grid;
+    gap: var(--e1);
+  }
+
+  .seu-visual-opcoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: var(--e2);
+  }
+
+  .seu-visual-nome {
+    grid-column: 1 / -1;
+    font-size: var(--t-1);
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+  }
+
+  .seu-visual-opcao {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    justify-items: center;
+    padding: 4px 4px 6px;
+    border: 2px solid transparent;
+    border-radius: var(--raio-botao);
+    background: color-mix(in srgb, var(--giz) 6%, transparent);
+    cursor: pointer;
+  }
+
+  .seu-visual-opcao:hover {
+    background: color-mix(in srgb, var(--giz) 12%, transparent);
+  }
+
+  .seu-visual-opcao input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .seu-visual-opcao:has(input:checked) {
+    border-color: var(--grito);
+    background: color-mix(in srgb, var(--grito) 14%, transparent);
+  }
+
+  .seu-visual-opcao:has(input:focus-visible) {
+    outline: 3px solid var(--foco);
+    outline-offset: 2px;
+  }
+
+  .seu-visual-opcao:has(input:disabled) {
+    cursor: progress;
+  }
+
+  .seu-visual-opcao .loja-previa {
+    height: 72px;
+  }
+
+  .seu-visual-opcao .previa-verso {
+    --carta-l: 36px;
+  }
+
+  .seu-visual-opcao .previa-roupa .personagem {
+    width: 72px;
+    height: 72px;
+  }
+
+  .seu-visual-opcao .previa-tampo .amostra-mesa {
+    width: 76px;
+    height: 46px;
+  }
+
+  .seu-visual-opcao .previa-moldura .avatar,
+  .seu-visual-opcao .previa-avatar .avatar {
+    scale: .8;
+  }
+
+  .seu-visual-rotulo {
+    font-size: var(--t-1);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .seu-visual-mais {
+    justify-self: start;
+    color: var(--giz);
+    font-size: var(--t-1);
+    font-weight: 700;
+  }
+
+  .seu-visual-ok {
+    margin: 0;
+    color: var(--texto);
+    font-weight: 700;
+  }
+}

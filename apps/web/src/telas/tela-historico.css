@@ -1,0 +1,258 @@
+/* Estilos que só a tela historico usa: carregam com ela (React.lazy no App).
+   Saíram das folhas globais na mesma ordem em que estavam; ficam na camada app. */
+@layer app {
+
+  /* de estilos.css */
+  .historico-vazio {
+    display: grid;
+    justify-items: start;
+    gap: var(--e2);
+    padding: var(--e4);
+    border: 3px solid var(--lousa-borda);
+    border-radius: var(--raio-painel);
+    background: var(--lousa);
+    color: var(--giz);
+  }
+
+  .historico-vazio h2 {
+    margin: 0;
+    font-family: var(--fonte-giz);
+    font-weight: 400;
+    font-size: var(--t2);
+    color: var(--grito);
+  }
+
+  .historico-vazio p {
+    margin: 0;
+    color: var(--giz-suave);
+  }
+
+  /* Histórico: cartões de lousa, a faixa da esquerda diz o resultado (verde nós, vermelho eles). */
+  .tela-historico {
+    --tom: var(--giz-suave);
+  }
+
+  .historico-resumo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e2) var(--e5);
+    margin: 0 0 var(--e4);
+    padding: var(--e3) var(--e4);
+    border: 1px solid var(--lousa-contorno);
+    border-radius: var(--raio-botao);
+    background: color-mix(in srgb, var(--lousa) 85%, transparent);
+    color: var(--giz-suave);
+    font-size: var(--t-1);
+  }
+
+  .historico-resumo strong {
+    margin-right: 2px;
+    color: var(--giz);
+    font-size: var(--t1);
+    font-weight: 800;
+  }
+
+  .historico-resumo .tom-vitoria strong {
+    color: var(--verde-giz);
+  }
+
+  .historico-resumo .tom-derrota strong {
+    color: var(--vermelho-giz);
+  }
+
+  .historico-lista {
+    display: grid;
+    gap: var(--e2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .historico-item {
+    --tom: var(--giz-suave);
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: var(--e3);
+    padding: var(--e3) var(--e4);
+    border: 1px solid var(--lousa-contorno);
+    border-left: 5px solid var(--tom);
+    border-radius: var(--raio-botao);
+    background: var(--lousa);
+    color: var(--giz);
+  }
+
+  .historico-item.tom-vitoria {
+    --tom: var(--verde-giz);
+  }
+
+  .historico-item.tom-derrota {
+    --tom: var(--vermelho-giz);
+  }
+
+  .historico-info {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .historico-resultado {
+    color: var(--tom);
+    font-weight: 800;
+    font-size: var(--t0);
+  }
+
+  .historico-modo {
+    color: var(--giz);
+    font-size: var(--t-1);
+    font-weight: 600;
+  }
+
+  .historico-data {
+    color: var(--giz-suave);
+    font-size: var(--t-1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .historico-congelado {
+    color: var(--giz-suave);
+    font-size: var(--t-1);
+    font-style: italic;
+  }
+
+  .historico-placar {
+    display: grid;
+    justify-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .historico-placar span {
+    font-size: var(--t2);
+    font-weight: 800;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .historico-placar small {
+    color: var(--giz-suave);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .historico-delta {
+    min-width: 3.2em;
+    padding: var(--e1) var(--e2);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--giz) 10%, transparent);
+    color: var(--giz-suave);
+    font-size: var(--t-1);
+    font-weight: 800;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .historico-delta.sobe {
+    background: color-mix(in srgb, var(--verde-giz) 16%, transparent);
+    color: var(--verde-giz);
+  }
+
+  .historico-delta.desce {
+    background: color-mix(in srgb, var(--vermelho-giz) 16%, transparent);
+    color: var(--vermelho-giz);
+  }
+
+  .historico-delta:empty {
+    background: none;
+  }
+
+  /* de refinamento-visual.css */
+  .historico-filtros {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .historico-filtros button {
+    min-height: 40px;
+    border-color: var(--contorno-giz);
+    border-radius: 999px;
+    background: var(--lousa);
+    color: var(--giz);
+    font-size: 0.9rem;
+  }
+
+  .historico-filtros button[aria-pressed='true'] {
+    border-color: var(--grito);
+    background: color-mix(in srgb, var(--grito) 18%, var(--lousa));
+    color: var(--grito);
+  }
+
+  .historico-sem-filtro {
+    padding: 28px 15px;
+    border: 1px dashed var(--contorno-giz);
+    border-radius: 12px;
+    text-align: center;
+    color: var(--texto-suave);
+  }
+
+  .historico-item {
+    transition: transform 180ms ease, border-color 180ms ease;
+  }
+
+  .historico-placar span {
+    letter-spacing: -0.04em;
+  }
+
+  @media (max-width: 620px) {
+    .historico-item {
+      gap: 9px;
+      padding: 12px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .historico-placar span {
+      font-size: 1.2rem;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .historico-item {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .historico-delta {
+      grid-column: 2;
+      justify-self: center;
+    }
+  }
+
+  /* de polimento-v2.css */
+  .historico-resumo strong {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .historico-item {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .historico-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 3px;
+    background: var(--tom, var(--madeira));
+    opacity: .62;
+  }
+
+  .historico-placar span {
+    font-variant-numeric: tabular-nums;
+  }
+}

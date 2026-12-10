@@ -69,7 +69,7 @@ test('2 humanos parceiros: sinal chega ao parceiro e quem recarrega volta à mes
     await bia.reload();
     await expect(bia.getByTestId('centro')).toBeVisible({ timeout: 15_000 });
     await expect(bia.getByTestId('assento-cima')).toContainText('Ana');
-    await expect(bia.getByRole('heading', { name: 'Truco' })).toHaveCount(0);
+    await expect(bia.getByRole('heading', { name: 'Truco', exact: true })).toHaveCount(0);
 
     // E consegue jogar: as duas fazem o que for preciso até uma carta da Bia sair da mão dela.
     const limite = Date.now() + 90_000;
@@ -109,8 +109,8 @@ test('dois jogadores recuperam a mesma partida após recargas sucessivas', async
     await ana.reload();
     await expect(ana.getByTestId('centro')).toBeVisible({ timeout: 15_000 });
     await expect(ana.getByTestId('assento-cima')).toContainText('Bia');
-    await expect(ana.getByRole('heading', { name: 'Truco' })).toHaveCount(0);
-    await expect(bia.getByRole('heading', { name: 'Truco' })).toHaveCount(0);
+    await expect(ana.getByRole('heading', { name: 'Truco', exact: true })).toHaveCount(0);
+    await expect(bia.getByRole('heading', { name: 'Truco', exact: true })).toHaveCount(0);
   } finally {
     await ana.context().close();
     await bia.context().close();

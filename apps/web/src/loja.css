@@ -47,13 +47,13 @@
   box-shadow: 0 0 0 2px var(--lousa);
 }
 .moldura-corda {
-  background: repeating-conic-gradient(from 0deg, #c9a15e 0 12deg, #8a6a36 12deg 24deg);
+  background: repeating-conic-gradient(from 0deg, var(--corda-clara) 0 12deg, var(--corda-escura) 12deg 24deg);
 }
 .moldura-madeira {
   /* Madeira clara entalhada (o fundo do avatar com inicial já é a madeira do tampo). */
   background:
     repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--madeira-funda) 55%, transparent) 0 4deg, transparent 4deg 30deg),
-    #d9a066;
+    var(--moldura-madeira-clara);
   box-shadow: inset 0 0 0 1px var(--madeira-funda), 0 0 0 1px var(--madeira-funda);
 }
 .moldura-neon {
@@ -78,231 +78,41 @@
 
 /* ---------- Tampos da loja (variam a madeira; mesma forma) ---------- */
 .tampo[data-superficie='marmore'] {
-  --tampo-lateral: #8e918f;
+  --tampo-lateral: var(--marmore-lateral);
   --tampo-fundo:
     linear-gradient(115deg, transparent 0 38%, rgba(120, 125, 122, .35) 39% 40%, transparent 41%),
     linear-gradient(35deg, transparent 0 62%, rgba(120, 125, 122, .28) 63% 64%, transparent 65%),
-    radial-gradient(ellipse at 30% 20%, #f7f6f1, #d9dbd6 70%);
-  --tampo-borda: inset 0 0 0 6px #b7bab6, inset 0 0 0 7px #7b7f7c;
+    radial-gradient(ellipse at 30% 20%, var(--marmore-claro), var(--marmore-sombra) 70%);
+  --tampo-borda: inset 0 0 0 6px var(--marmore-borda), inset 0 0 0 7px var(--marmore-borda-escura);
   background: var(--tampo-fundo);
   box-shadow: var(--tampo-borda), var(--sombra-tampo);
   color: var(--tinta);
 }
 .tampo[data-superficie='formica'] {
-  --tampo-lateral: #9aa3a6;
+  --tampo-lateral: var(--formica-lateral);
   --tampo-fundo:
     radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .25) 0 1px, transparent 1.5px) 0 0 / 9px 9px,
-    #8fcfbf;
-  --tampo-borda: inset 0 0 0 5px #c8ced0, inset 0 0 0 6px #7f888b;
+    var(--formica);
+  --tampo-borda: inset 0 0 0 5px var(--formica-borda), inset 0 0 0 6px var(--formica-borda-escura);
   background: var(--tampo-fundo);
   box-shadow: var(--tampo-borda), var(--sombra-tampo);
   color: var(--tinta);
 }
 .amostra-marmore {
-  border-color: #7b7f7c;
-  background: radial-gradient(ellipse at 30% 20%, #f7f6f1, #d1d3ce 70%);
+  border-color: var(--marmore-borda-escura);
+  background: radial-gradient(ellipse at 30% 20%, var(--marmore-claro), var(--marmore-amostra) 70%);
 }
 .amostra-formica {
-  border-color: #7f888b;
-  background: #8fcfbf;
+  border-color: var(--formica-borda-escura);
+  background: var(--formica);
 }
 .personalizar-mesa-preview.amostra-marmore {
-  --preview-pano: #e4e5e1;
+  --preview-pano: var(--marmore-pano);
 }
 .personalizar-mesa-preview.amostra-formica {
-  --preview-pano: #8fcfbf;
-}
-
-/* ---------- Tela da loja ---------- */
-.tela-conta.tela-loja {
-  max-width: 960px;
-}
-.loja-intro {
-  max-width: 62ch;
-  color: var(--texto-suave);
-}
-.loja-entrar {
-  font-weight: 700;
-}
-.loja-saldos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e3);
-  margin: var(--e4) 0;
-}
-.loja-saldos .saldo {
-  display: flex;
-  align-items: baseline;
-  gap: var(--e2);
-  min-width: 140px;
-  padding: var(--e2) var(--e4);
-  border: 3px solid var(--lousa-borda);
-  border-radius: var(--raio-botao);
-  background: var(--lousa);
-  color: var(--giz);
-}
-.loja-saldos dt {
-  font-size: var(--t-1);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-}
-.loja-saldos dd {
-  margin: 0;
-  font-family: var(--fonte-giz);
-  font-size: var(--t2);
-}
-.saldo-fichas dd {
-  color: var(--grito);
-}
-.loja-abas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e2);
-  margin: var(--e4) 0;
-}
-.loja-abas a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 var(--e4);
-  border: 2px solid var(--madeira-funda);
-  border-radius: var(--raio-botao);
-  background: color-mix(in srgb, var(--madeira) 25%, transparent);
-  color: inherit;
-  font-weight: 700;
-  text-decoration: none;
-}
-.loja-abas a[aria-current='page'] {
-  background: var(--madeira);
-  color: var(--papel);
-}
-.loja-abas a:focus-visible,
-.loja-cartao button:focus-visible {
-  outline: 3px solid var(--foco);
-  outline-offset: 2px;
-}
-.loja-grade {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
-  gap: var(--e3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.loja-cartao {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--e2);
-  min-width: 0;
-  padding: var(--e3);
-  border: 2px solid var(--papel-borda);
-  border-radius: var(--raio-painel);
-  background: var(--papel);
-  color: var(--tinta);
-  text-align: center;
-  /* Cartão de papel nos dois temas: foco cor de tinta (o giz amarelo dava 1,8:1 no papel, F6.1). */
-  --foco: var(--tinta);
-}
-.loja-cartao[data-estado='equipado'] {
-  border-color: var(--nos);
-  box-shadow: inset 0 0 0 1px var(--nos);
-}
-.loja-cartao h3 {
-  margin: 0;
-  font-size: var(--t0);
-}
-.loja-cartao p {
-  margin: 0;
-}
-.loja-cartao button {
-  width: 100%;
-  min-height: 44px;
-  margin-top: auto;
-}
-/* Sem saldo: legível (sem transparência) e com cara de indisponível (tracejado, sem relevo). */
-.loja-cartao button:disabled {
-  border: 2px dashed var(--papel-borda);
-  background: color-mix(in srgb, var(--tinta) 6%, var(--papel));
-  box-shadow: none;
-  color: var(--tinta-suave);
-  opacity: 1;
-}
-.loja-preco {
-  font-weight: 800;
-}
-.loja-preco.preco-fichas {
-  color: var(--madeira-funda);
-}
-.loja-preco.preco-pila {
-  color: #2a6b45;
-}
-.loja-equipado {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 44px;
-  margin-top: auto;
-  border-radius: var(--raio-botao);
-  background: color-mix(in srgb, var(--nos) 18%, transparent);
-  color: #1f5c39;
-  font-weight: 800;
-}
-.loja-previa {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 110px;
-  border-radius: var(--raio-botao);
-  background: var(--lousa);
-  overflow: hidden;
-}
-.previa-verso {
-  grid-auto-flow: column;
-  gap: 6px;
-  --carta-l: 54px;
-}
-.previa-verso .carta:first-child {
-  transform: rotate(-8deg);
-}
-.previa-verso .carta:last-child {
-  transform: rotate(7deg);
+  --preview-pano: var(--formica);
 }
 /* Habilidade: o monte quieto (de série) ou aberto em leque (Floreios). */
-.previa-habilidade {
-  --carta-l: 46px;
-}
-.previa-habilidade .carta {
-  grid-area: 1 / 1;
-  transform-origin: 50% 90%;
-}
-.previa-habilidade .carta:nth-child(2) { translate: 2px -2px; }
-.previa-habilidade .carta:nth-child(3) { translate: 4px -4px; }
-.previa-habilidade.leque .carta:nth-child(1) { transform: rotate(-24deg); translate: 0; }
-.previa-habilidade.leque .carta:nth-child(2) { translate: 0 -4px; }
-.previa-habilidade.leque .carta:nth-child(3) { transform: rotate(24deg); translate: 0; }
-.previa-roupa .personagem {
-  width: 110px;
-  height: 110px;
-}
-.previa-tampo .amostra-mesa {
-  width: 120px;
-  height: 72px;
-}
-.loja-aviso {
-  padding: var(--e2) var(--e3);
-  border-radius: var(--raio-botao);
-  font-weight: 700;
-}
-.loja-aviso-ok {
-  background: color-mix(in srgb, var(--nos) 22%, transparent);
-}
-.loja-aviso-erro {
-  background: color-mix(in srgb, var(--eles) 25%, transparent);
-  color: var(--erro-texto);
-}
 .loja-termos,
 .loja-extrato {
   margin-top: var(--e5);
@@ -312,40 +122,6 @@
   min-height: 44px;
   font-weight: 700;
   cursor: pointer;
-}
-.loja-extrato ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.loja-extrato li {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--e3);
-  padding: var(--e2) 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--giz) 18%, transparent);
-}
-.loja-extrato .credito {
-  color: var(--nos);
-  font-weight: 700;
-}
-@media (prefers-color-scheme: light) {
-  /* No azulejo claro o verde puro dava 2,9:1; um verde mais fundo passa de 4,5:1 (F6.1). */
-  .loja-extrato .credito {
-    color: color-mix(in srgb, var(--nos) 60%, var(--tinta));
-  }
-}
-.loja-extrato .debito {
-  color: var(--eles);
-  font-weight: 700;
-}
-.loja-confirmar-botoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e2);
-}
-.loja-confirmar-botoes button {
-  min-height: 44px;
 }
 
 /* ---------- Saldo no cabeçalho e cacife ---------- */
@@ -403,13 +179,8 @@
 .icone-moeda .traco,
 .icone-moeda .miolo {
   fill: none;
-  stroke: color-mix(in srgb, #000 45%, currentColor);
+  stroke: color-mix(in srgb, var(--preto) 45%, currentColor);
   stroke-width: 1.4;
-}
-.loja-saldos dt {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--e1);
 }
 .chip-cacife {
   display: inline-flex;
@@ -421,13 +192,6 @@
   font-size: var(--t-1);
   font-weight: 800;
   white-space: nowrap;
-}
-
-@media (max-width: 420px) {
-  .loja-saldos .saldo {
-    flex: 1 1 120px;
-    min-width: 0;
-  }
 }
 /* No celular só cabem as Fichas (o Pila aparece na loja e no menu a partir de 541 px). */
 @media (max-width: 540px) {
@@ -617,11 +381,6 @@
   }
 }
 
-/* Ícone do cartão de saldo da loja na cor da moeda (o rótulo continua giz). */
-.saldo-fichas .icone-moeda {
-  color: var(--grito);
-}
-
 /* Até 400 px: as quatro abas, as Fichas, o avatar e a ajuda só cabem sem a setinha do menu da conta
    (o avatar continua sendo o botão, com aria-expanded). */
 @media (max-width: 400px) {
@@ -635,114 +394,5 @@
   .cabecalho-saldo .ficha {
     gap: 3px;
   }
-}
-
-/* ---------- "Seu visual" no Editar perfil (componentes/SeuVisual.tsx) ----------
-   Cartões pequenos com a prévia da loja; o rádio fica invisível e o cartão marcado ganha borda de giz amarelo. */
-.seu-visual {
-  /* O Editar perfil é sempre lousa (nos dois temas): textos e links em giz. */
-  --texto: var(--giz);
-  --texto-suave: var(--giz-suave);
-  --link: var(--giz);
-  color: var(--giz);
-  display: grid;
-  gap: var(--e3);
-  margin-top: var(--e4);
-  padding: var(--e3) var(--e4) var(--e4);
-  border: 1px solid var(--form-borda, var(--lousa-borda));
-  border-radius: var(--raio-painel);
-}
-.seu-visual h3 {
-  margin: 0;
-}
-.seu-visual-dica {
-  margin: 0;
-  color: var(--texto-suave);
-  font-size: var(--t-1);
-}
-.seu-visual-grupo {
-  display: grid;
-  gap: var(--e1);
-}
-.seu-visual-opcoes {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
-  gap: var(--e2);
-}
-.seu-visual-nome {
-  grid-column: 1 / -1;
-  font-size: var(--t-1);
-  font-weight: 800;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--texto-suave);
-}
-.seu-visual-opcao {
-  position: relative;
-  display: grid;
-  gap: 4px;
-  justify-items: center;
-  padding: 4px 4px 6px;
-  border: 2px solid transparent;
-  border-radius: var(--raio-botao);
-  background: color-mix(in srgb, var(--giz) 6%, transparent);
-  cursor: pointer;
-}
-.seu-visual-opcao:hover {
-  background: color-mix(in srgb, var(--giz) 12%, transparent);
-}
-.seu-visual-opcao input {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-.seu-visual-opcao:has(input:checked) {
-  border-color: var(--grito);
-  background: color-mix(in srgb, var(--grito) 14%, transparent);
-}
-.seu-visual-opcao:has(input:focus-visible) {
-  outline: 3px solid var(--foco);
-  outline-offset: 2px;
-}
-.seu-visual-opcao:has(input:disabled) {
-  cursor: progress;
-}
-.seu-visual-opcao .loja-previa {
-  height: 72px;
-}
-.seu-visual-opcao .previa-verso {
-  --carta-l: 36px;
-}
-.seu-visual-opcao .previa-roupa .personagem {
-  width: 72px;
-  height: 72px;
-}
-.seu-visual-opcao .previa-tampo .amostra-mesa {
-  width: 76px;
-  height: 46px;
-}
-.seu-visual-opcao .previa-moldura .avatar,
-.seu-visual-opcao .previa-avatar .avatar {
-  scale: .8;
-}
-.seu-visual-rotulo {
-  font-size: var(--t-1);
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
-}
-.seu-visual-mais {
-  justify-self: start;
-  color: var(--giz);
-  font-size: var(--t-1);
-  font-weight: 700;
-}
-.seu-visual-ok {
-  margin: 0;
-  color: var(--texto);
-  font-weight: 700;
 }
 }

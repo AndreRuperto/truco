@@ -3,6 +3,8 @@ import { NOME_VARIANTE } from '../logica/conta';
 import { hrefDe } from '../logica/rotas';
 import type { Api } from '../rede/api';
 import { useCarregar } from '../rede/hooks';
+import './compartilhado-admin-historico-ranking.css';
+import './tela-ranking.css';
 
 export function TelaRanking({ api, variante }: { api: Pick<Api, 'ranking'>; variante: Variante }) {
   const { dados, erro, carregando } = useCarregar(() => api.ranking(variante), [variante]);

@@ -121,108 +121,6 @@ button:active:not(:disabled), a.botao-link:active {
 .pagina-ranking .painel-abas {
   box-shadow: var(--sombra-painel);
 }
-.podio-secao {
-  padding: clamp(16px, 3.5vw, 32px);
-  color: var(--giz);
-  background:
-    radial-gradient(ellipse at 50% -16%, color-mix(in srgb, var(--grito) 11%, transparent), transparent 70%),
-    radial-gradient(ellipse at 50% 105%, color-mix(in srgb, var(--nos) 17%, transparent), transparent 60%),
-    var(--lousa-noite);
-}
-.podio-titulo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  margin-bottom: 22px;
-  color: var(--grito);
-}
-.podio-titulo h2 {
-  margin: 0;
-  font-size: 1.15rem;
-  color: var(--giz);
-}
-.podio-titulo small {
-  margin-left: auto;
-  color: var(--giz-suave);
-}
-.podio-ranking {
-  display: flex;
-  align-items: end;
-  justify-content: center;
-  gap: clamp(7px, 1.5vw, 18px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.podio-item {
-  --cor-premio: #c38f63;
-  display: grid;
-  flex: 1 1 0;
-  align-content: center;
-  justify-items: center;
-  gap: 7px;
-  min-width: 0;
-  max-width: 210px;
-  min-height: 162px;
-  padding: 17px 9px;
-  border: 1px solid color-mix(in srgb, var(--cor-premio) 48%, transparent);
-  border-radius: 13px 13px 8px 8px;
-  background: linear-gradient(160deg,
-      color-mix(in srgb, var(--cor-premio) 16%, var(--lousa)),
-      var(--lousa-noite));
-  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--cor-premio) 40%, transparent), 0 12px 22px color-mix(in srgb, var(--sombra) 25%, transparent);
-  text-align: center;
-}
-.podio-item.posicao-2 { --cor-premio: #c6d0d5; min-height: 181px; }
-.podio-item.posicao-1 {
-  --cor-premio: #f4c65e;
-  min-height: 207px;
-  box-shadow: inset 0 2px 0 var(--grito), 0 10px 28px color-mix(in srgb, var(--grito) 11%, transparent);
-}
-.podio-medalha {
-  display: grid;
-  place-items: center;
-  width: 50px;
-  height: 50px;
-  border: 2px solid var(--cor-premio);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--cor-premio) 20%, var(--lousa));
-  color: var(--cor-premio);
-  font-size: 1.65rem;
-}
-.podio-nome {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  color: var(--giz);
-  font-size: clamp(0.83rem, 2vw, 1.06rem);
-}
-.podio-patente {
-  color: var(--cor-premio);
-  font-size: 0.79rem;
-  font-weight: 700;
-}
-.podio-elo {
-  color: var(--giz-suave);
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
-}
-.ranking-lista-titulo {
-  margin: 0;
-  padding: 22px 20px 12px;
-  font-size: 1.12rem;
-}
-.tabela-ranking-rolagem {
-  max-width: 100%;
-  overflow-x: auto;
-}
-.painel-abas .tabela-ranking { min-width: 480px; }
-.tabela-ranking tbody tr {
-  transition: background-color 140ms ease;
-}
-.tabela-ranking tbody tr:nth-child(-n + 3) td:first-child {
-  font-weight: 900;
-}
 
 /* Salas: pequenas mesas desenhadas apenas com CSS */
 .lista-mesas {
@@ -258,7 +156,7 @@ button:active:not(:disabled), a.botao-link:active {
   height: 68px;
   border: 7px solid var(--madeira);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 32%, #365244, var(--lousa-noite));
+  background: radial-gradient(circle at 35% 32%, var(--sala-mini-feltro), var(--lousa-noite));
   box-shadow: 0 4px 0 var(--madeira-funda), 0 10px 17px color-mix(in srgb, var(--sombra) 30%, transparent);
 }
 .sala-mini-assento {
@@ -311,89 +209,15 @@ button:active:not(:disabled), a.botao-link:active {
   border-radius: var(--raio-painel);
   box-shadow: var(--sombra-painel);
 }
-.perfil-apresentacao .perfil-titulo {
-  margin: 10px 0 7px;
-  color: var(--giz);
-  overflow-wrap: anywhere;
-}
 .perfil-apresentacao .avatar {
   flex-shrink: 0;
   box-shadow: 0 0 0 3px var(--madeira), 0 0 0 6px color-mix(in srgb, var(--grito) 22%, transparent);
 }
-.cartao-variante h2 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 20px;
-  color: var(--giz);
-  font-size: 1.05rem;
-}
-.variante-emblema {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--grito) 15%, transparent);
-  color: var(--grito);
-  font-size: 1.25rem;
-}
 .patente { padding-block: 12px 20px; }
-.patente-emblema {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 2px solid var(--grito);
-  border-radius: 13px;
-  color: var(--grito);
-  font-size: 1.45rem;
-  background: color-mix(in srgb, var(--grito) 12%, transparent);
-}
-.estatisticas dd { font-size: clamp(1.2rem, 3vw, 1.5rem); }
 .conquistas ul { gap: 12px; }
-.conquista {
-  padding: 14px;
-  border: 1px solid color-mix(in srgb, var(--giz) 12%, transparent);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--lousa-noite) 42%, var(--lousa));
-}
-.conquista.feita {
-  border-color: color-mix(in srgb, var(--grito) 35%, transparent);
-  background: color-mix(in srgb, var(--grito) 6%, var(--lousa));
-}
-.medalha { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--giz) 10%, transparent); }
 
 /* Histórico: controles de filtro, resultados e placares */
-.historico-filtros {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-.historico-filtros button {
-  min-height: 40px;
-  border-color: var(--contorno-giz);
-  border-radius: 999px;
-  background: var(--lousa);
-  color: var(--giz);
-  font-size: 0.9rem;
-}
-.historico-filtros button[aria-pressed='true'] {
-  border-color: var(--grito);
-  background: color-mix(in srgb, var(--grito) 18%, var(--lousa));
-  color: var(--grito);
-}
-.historico-sem-filtro {
-  padding: 28px 15px;
-  border: 1px dashed var(--contorno-giz);
-  border-radius: 12px;
-  text-align: center;
-  color: var(--texto-suave);
-}
-.historico-item { transition: transform 180ms ease, border-color 180ms ease; }
 .historico-item:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--tom) 50%, transparent); }
-.historico-placar span { letter-spacing: -0.04em; }
 
 /* Mesa de jogo: elevar materiais sem afetar posição ou gesto das cartas */
 .tela-mesa .placar {
@@ -423,26 +247,12 @@ button:active:not(:disabled), a.botao-link:active {
   .tela-conta { padding-inline: 12px; }
   .pagina-abertura { padding-inline: 4px; }
   .pagina-abertura h1 { font-size: clamp(1.9rem, 7vw, 2.4rem); }
-  .podio-secao { padding: 16px 10px; }
-  .podio-ranking { gap: 6px; }
-  .podio-item { padding: 12px 4px; min-height: 144px; }
-  .podio-item.posicao-2 { min-height: 158px; }
-  .podio-item.posicao-1 { min-height: 183px; }
-  .podio-medalha { width: 38px; height: 38px; font-size: 1.25rem; }
-  .podio-elo { font-size: 0.72rem; }
   .lista-dados.lista-mesas li.mesa-lista-item { grid-template-columns: 68px minmax(0, 1fr); padding: 12px; }
   .sala-mini-mesa { width: 66px; height: 72px; scale: 0.82; }
   .mesa-lista-item > button { grid-column: 1 / -1; width: 100%; }
-  .historico-item { gap: 9px; padding: 12px; }
-  .historico-placar span { font-size: 1.2rem; }
-  .perfil-apresentacao { padding: 17px; }
   .conquistas { padding: 12px; }
 }
 @media (max-width: 390px) {
-  .podio-nome { font-size: 0.75rem; }
-  .podio-patente { font-size: 0.7rem; }
-  .historico-item { grid-template-columns: minmax(0, 1fr) auto; }
-  .historico-delta { grid-column: 2; justify-self: center; }
   .cabecalho { gap: 0; }
   .cabecalho > a { padding-inline: 8px; font-size: 0.85rem; }
   .lobby-dica-cartas { max-width: 33ch; }
@@ -474,98 +284,6 @@ button:active:not(:disabled), a.botao-link:active {
   color: var(--giz);
   box-shadow: inset 0 3px 0 var(--grito);
   --foco: var(--grito);
-}
-.painel-abas,
-.pagina-ranking .painel-abas {
-  border: 1px solid var(--lousa-linha);
-  background: var(--lousa);
-  color: var(--giz);
-  --foco: var(--grito);
-}
-.painel-abas .erro-form {
-  color: var(--erro-texto);
-}
-.painel-abas .vazio p {
-  color: var(--giz-suave);
-}
-
-/* tabela do ranking */
-.ranking-lista-titulo {
-  color: var(--giz);
-}
-.tabela-ranking {
-  background: transparent;
-  color: var(--giz);
-}
-.tabela-ranking th {
-  background: var(--lousa-noite);
-  color: var(--giz-suave);
-}
-.tabela-ranking td {
-  border-top-color: var(--lousa-linha);
-}
-.tabela-ranking a {
-  color: var(--giz);
-  --foco: var(--grito);
-}
-.tabela-ranking tbody tr:hover {
-  background: color-mix(in srgb, var(--giz) 6%, transparent);
-}
-.tabela-ranking tbody tr:nth-child(-n + 3) td:first-child {
-  color: var(--grito);
-}
-.tabela-ranking td:nth-child(n + 4),
-.tabela-ranking th:nth-child(n + 4) {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.ranking-patente-celular {
-  display: none;
-}
-/* No celular a tabela cabe sem rolar de lado: a patente desce para baixo do nome. */
-@media (max-width: 539px) {
-  .painel-abas .tabela-ranking {
-    min-width: 0;
-  }
-  .tabela-ranking .col-patente {
-    display: none;
-  }
-  .ranking-patente-celular {
-    display: block;
-    color: var(--giz-suave);
-    font-size: var(--t-1);
-  }
-  .tabela-ranking td a {
-    padding-bottom: 0;
-  }
-}
-
-/* perfil: números na lousa, em grade de 3 (2 no celular), sem coluna sobrando */
-.cartao-variante {
-  border-color: var(--lousa-linha);
-  background: var(--lousa);
-  color: var(--giz);
-}
-.cartao-variante h2 {
-  background: var(--lousa-noite);
-}
-.estatisticas {
-  grid-template-columns: repeat(3, 1fr);
-}
-@media (max-width: 539px) {
-  .estatisticas {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-.estatisticas > div {
-  border-top-color: var(--lousa-linha);
-  background: transparent;
-}
-.estatisticas dt {
-  color: var(--giz-suave);
-}
-.estatisticas dd {
-  color: var(--giz);
 }
 
 /* O título das páginas fica sempre numa placa de lousa (`.tela-conta h1`): giz em qualquer tema. */

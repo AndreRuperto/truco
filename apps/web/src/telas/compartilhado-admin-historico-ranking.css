@@ -1,0 +1,15 @@
+/* Estilos que só as telas admin, historico, ranking usam: carregam com elas (React.lazy no App).
+   Saíram das folhas globais na mesma ordem em que estavam; ficam na camada app. */
+@layer app {
+
+  /* de estilos.css */
+  .vazio h2 {
+    margin: 0 0 var(--e3);
+    font-size: var(--t2);
+  }
+
+  .vazio p {
+    margin: 0 0 var(--e3);
+    color: var(--tinta-suave);
+  }
+}
