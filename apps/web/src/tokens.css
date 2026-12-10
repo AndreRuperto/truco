@@ -164,4 +164,115 @@
     --sombra-cartao-forte: 0 20px 46px color-mix(in srgb, var(--sombra) 50%, transparent);
     --dur-suave: 260ms;
   }
+
+  /* ---------- materiais e ilustrações (cada cor com nome de material e papel) ---------- */
+  :root {
+    /* Convite pelo WhatsApp */
+    --whatsapp: #1f7a4a;
+    --whatsapp-hover: #23894f;
+    /* Neutros puros (máscaras, brilho) */
+    --preto: #000;
+    /* Ambiente de plástico (cadeiras vermelhas e pé de alumínio) */
+    --plastico-vermelho: #c0392b;
+    --plastico-vermelho-luz: #d6503f;
+    --plastico-vermelho-linha: #7e2016;
+    --aluminio: #8f949a;
+    --aluminio-brilho: #d8dce0;
+    /* Luz do bar e vista 3D */
+    --luz-lampada: #ffd69a;
+    --rodape-madeira: #2a1d13;
+    --fundo-3d: #120d09;
+    /* Provocações */
+    --laco-dourado: #c8a15a;
+    --farpa-madeira: #c58b52;
+    --farpa-ponta: #f1d2a6;
+    --clarao-rosa: #ff5fb5;
+    --bolinha-papel: #ddd6c8;
+    --bolinha-sombra: #c9c0ae;
+    /* Molduras do avatar (loja) */
+    --corda-clara: #c9a15e;
+    --corda-escura: #8a6a36;
+    --moldura-madeira-clara: #d9a066;
+    /* Tampo de mármore (loja) */
+    --marmore-lateral: #8e918f;
+    --marmore-claro: #f7f6f1;
+    --marmore-sombra: #d9dbd6;
+    --marmore-borda: #b7bab6;
+    --marmore-borda-escura: #7b7f7c;
+    --marmore-amostra: #d1d3ce;
+    --marmore-pano: #e4e5e1;
+    /* Tampo de fórmica (loja) */
+    --formica-lateral: #9aa3a6;
+    --formica: #8fcfbf;
+    --formica-borda: #c8ced0;
+    --formica-borda-escura: #7f888b;
+    /* Loja: preço e equipado */
+    --preco-pila: #2a6b45;
+    --verde-equipado: #1f5c39;
+    /* Mesa de feltro (borda de madeira) */
+    --feltro-padrao: #184d37;
+    --borda-feltro-1: #4a2c1b;
+    --borda-feltro-2: #91603a;
+    --borda-feltro-3: #5a3621;
+    --borda-feltro-4: #3d2519;
+    --borda-feltro-friso: #2d1b13;
+    --borda-feltro-sombra: #342016;
+    /* Amostras de mesa (personalizar) */
+    --amostra-mesa-borda: #684027;
+    --amostra-mesa: #996039;
+    --amostra-mesa-pano: #f1ead5;
+    --amostra-feltro-borda: #5a3423;
+    --amostra-feltro-luz: #2f7550;
+    --amostra-feltro: #11452e;
+    --amostra-feltro-friso: #a89154;
+    /* Prévia da mesa (personalizar) */
+    --personalizar-fundo-1: #0f1b17;
+    --personalizar-fundo-2: #15241e;
+    --previa-madeira: #87562e;
+    --previa-borda: #5d3921;
+    --previa-feltro: #1d6342;
+    --previa-plastico-borda: #c38c10;
+    --previa-cartas: #f8f1df;
+    --previa-cartas-sombra: #1d160f;
+    /* Pódio do ranking e salas */
+    --premio-bronze: #c38f63;
+    --premio-prata: #c6d0d5;
+    --premio-ouro: #f4c65e;
+    --sala-mini-feltro: #365244;
+    /* Amostras do tema (perfil) */
+    --amostra-auto-texto: #d2cbaa;
+    --amostra-auto-escuro: #18261f;
+    --amostra-claro-fundo: #f8f3e9;
+    --amostra-claro-texto: #73501f;
+    --amostra-escuro-texto: #f5d58e;
+    --amostra-escuro-fundo: #14241b;
+    /* Vitrine das mesas (início) */
+    --vitrine-feltro: #15422d;
+    --vitrine-fundo-1: #142820;
+    --vitrine-fundo-2: #0b1914;
+    --vitrine-feltro-desafio: #354323;
+    --vitrine-feltro-ranqueada: #0e3c3b;
+    --vitrine-elo-borda: #377f91;
+    --vitrine-elo: #8fdef4;
+    --vitrine-oval-borda: #422919;
+    --vitrine-oval-luz: #679a7b;
+    --vitrine-oval-friso: #b08b53;
+    --vitrine-oval-sombra: #151c15;
+    --vitrine-oval-base: #100d0a;
+    --vitrine-carta-borda: #ac9977;
+    --vitrine-carta: #faf4e5;
+    --vitrine-assento-nos: #87bfd4;
+    --vitrine-assento-eles: #d889a1;
+    --vitrine-texto: #b3c4be;
+    --vitrine-tag-borda: #344a3d;
+    --vitrine-tag: #acbeb6;
+    --vitrine-tag-destaque: #eac65f;
+    --vitrine-tag-destaque-borda: #5b5924;
+    --vitrine-tag-ranqueada: #84d5f1;
+    --vitrine-tag-ranqueada-borda: #315f66;
+    --vitrine-botao-borda: #36473e;
+    --vitrine-botao: #f0f0e5;
+    --vitrine-botao-hover: #aa8550;
+    --vitrine-botao-fundo: #182821;
+  }
 }

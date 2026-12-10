@@ -279,7 +279,7 @@
     radial-gradient(ellipse at 36% 22%, rgba(180, 210, 150, .19), transparent 54%),
     repeating-linear-gradient(45deg, rgba(232, 246, 205, .017) 0 1px, transparent 1px 5px),
     radial-gradient(ellipse at 65% 82%, rgba(0, 14, 6, .34), transparent 72%),
-    var(--feltro-mesa, #184d37);
+    var(--feltro-mesa, var(--feltro-padrao));
 }
 /* A madeira original mantém sua textura e efeitos 2.5D já existentes. */
 .tela-mesa .mesa-ambiente > .tampo.tampo-plastico {
@@ -331,16 +331,16 @@
   border-radius: 14px;
   background:
     radial-gradient(ellipse at center, rgba(68, 92, 63, .4), transparent 68%),
-    linear-gradient(155deg, #0f1b17, #15241e);
+    linear-gradient(155deg, var(--personalizar-fundo-1), var(--personalizar-fundo-2));
 }
 .personalizar-mesa-preview {
-  --preview-pano: #87562e;
+  --preview-pano: var(--previa-madeira);
   display: grid;
   place-items: center;
   width: min(260px, 82%);
   aspect-ratio: 2.35 / 1;
   border-radius: 14px;
-  border: 8px solid #5d3921;
+  border: 8px solid var(--previa-borda);
   background:
     repeating-linear-gradient(0deg, transparent 0 8px, rgba(51, 24, 7, .07) 9px),
     radial-gradient(ellipse at 40% 29%, rgba(255, 236, 180, .14), transparent),
@@ -350,12 +350,12 @@
   transition: border-radius var(--dur-suave), background-color var(--dur-suave);
 }
 .personalizar-mesa-preview.amostra-feltro {
-  --preview-pano: #1d6342;
+  --preview-pano: var(--previa-feltro);
   border-radius: 50% / 46%;
 }
 .personalizar-mesa-preview.amostra-plastico {
   --preview-pano: var(--plastico);
-  border-color: #c38c10;
+  border-color: var(--previa-plastico-borda);
   border-radius: 18px;
 }
 .personalizar-mesa-preview .preview-aro {
@@ -367,10 +367,10 @@
   border-radius: inherit;
 }
 .personalizar-mesa-preview .preview-cartas {
-  color: #f8f1df;
+  color: var(--previa-cartas);
   font-weight: 800;
   letter-spacing: .25em;
-  text-shadow: 0 2px 4px #1d160f;
+  text-shadow: 0 2px 4px var(--previa-cartas-sombra);
   transform: rotate(-8deg);
 }
 .personalizar-mesa-opcao[aria-pressed='true'] {

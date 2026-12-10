@@ -153,16 +153,16 @@
   font-size: 1.4rem;
 }
 .preferencias-tema-amostra.amostra-auto {
-  color: #d2cbaa;
-  background: linear-gradient(90deg, #f8f3e9 50%, #18261f 50%);
+  color: var(--amostra-auto-texto);
+  background: linear-gradient(90deg, var(--amostra-claro-fundo) 50%, var(--amostra-auto-escuro) 50%);
 }
 .preferencias-tema-amostra.amostra-claro {
-  color: #73501f;
-  background: #f8f3e9;
+  color: var(--amostra-claro-texto);
+  background: var(--amostra-claro-fundo);
 }
 .preferencias-tema-amostra.amostra-escuro {
-  color: #f5d58e;
-  background: #14241b;
+  color: var(--amostra-escuro-texto);
+  background: var(--amostra-escuro-fundo);
 }
 @media (max-width: 360px) {
   .preferencias-tema { padding: 12px; }
