@@ -1,6 +1,6 @@
 # Próximos passos — Truco
 
-## 2026-12-09 · branch `fix/banca-mesa-foco` · banca 7,28 (PR #7)
+## 2026-12-09 · master · banca 7,28 (PRs #7, #8, #10)
 
 Banca `app-full-stack-node` (régua 2.1.5), resumo em `C:/projetos/_auditoria-profissional/banca/2026-12-09-truco.md`.
 Recomendações r193 a r212 no `banca/dados.json` da auditoria, todas ajustáveis agora.
@@ -12,14 +12,20 @@ Recomendações r193 a r212 no `banca/dados.json` da auditoria, todas ajustávei
   `:root` só em `tokens.css`, sem `--ui-*`/`--pol-*`, 20 regras mortas e 45 declarações sempre sobrescritas removidas.
   CSS de 191,18 para 187,58 kB (gzip 37,38 → 36,67). Prova: `scripts/estilos-computados.mjs`, 144 casos, 0 diferenças
   fora dos nomes das variáveis.
-- [ ] Mergear o PR do CSS e marcar r197 como feita na auditoria.
+- [x] PRs #8 e #10 mergeados e no ar (`/saude` com `versao 7130e92`, CSS inicial `index-DbXDGrRk.css` de 161.768 bytes);
+  r197 marcada como feita na auditoria (commit ece00dc), com o reteste.
 - [x] PR #9 (sobre o #8): as 107 cores literais viram tokens de material em `tokens.css`; fora dele, nenhum hex.
 - [x] Branch `refactor/css-telas-sob-demanda` (sobre o #9): loja, perfil, histórico, admin e ranking com
   `React.lazy`, CSS delas em `src/telas/tela-*.css`. CSS inicial 191,8 → 161,8 kB (gzip 37,6 → 32,5), JS
   inicial 441,7 → 403,4 kB. Harness com `CONTA=admin.qa@teste.dev` (servidor `truco-server-qa` no launch.json).
-- [ ] Mergear #8, #9 e o PR das telas sob demanda, nessa ordem.
+- [x] O #9 foi mergeado na branch do #8 e não chegou ao master; o commit dele (50dc14a) entrou pelo #10.
+- [ ] Conferir o CI do master no merge do #10 (run 48438197253). O do #8 deve reprovar em `dois-humanos`:
+  a correção do seletor (`exact: true`) só entrou com o #10.
 - [ ] Bug antigo, achado na separação: o admin foi feito para 1040 px (duas colunas no computador), mas
   `.tela-conta { max-width: 680px }` sempre vencia. A regra morta saiu; decidir se o admin deve ficar largo.
+- [ ] Para refactor de CSS: `node apps/web/scripts/estilos-computados.mjs` (sem conta) e, com o servidor
+  `truco-server-qa` do `C:/projetos/.claude/launch.json`, `CONTA=admin.qa@teste.dev` (perfil, histórico, admin, loja).
+  Não rodar `vite build` enquanto fotografa: o servidor serve o `dist` do disco.
 - [ ] Fundir as folhas de ajuste (`refinamento-visual`, `polimento-v2`) nos componentes (mais de 1 dia;
   cada regra muda a ordem da cascata, conferir com `estilos-computados.mjs`).
 - [ ] P2: prazo de 20 s com cerca de 14 Tabs até a mão; chips "Sua vez" sob a vaza; alvos "provocar" de 16 px.
