@@ -61,5 +61,5 @@ test('foco não se perde ao entrar, no diálogo de saída e ao sair', async ({ p
   // Saiu: o foco vai para o título do início.
   await page.keyboard.press('Enter');
   await page.getByRole('button', { name: 'Sair da mesa' }).press('Enter');
-  await expect(page.getByRole('heading', { name: 'Truco', level: 1 })).toBeFocused({ timeout: 15_000 });
+  await expect(page.getByRole('heading', { name: 'Truco', exact: true, level: 1 })).toBeFocused({ timeout: 15_000 });
 });
