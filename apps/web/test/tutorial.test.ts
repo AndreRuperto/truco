@@ -57,6 +57,19 @@ describe('passo do tutorial (sai só do estado da mesa)', () => {
     expect(passo(ferro, 0)).toMatchObject({ id: 'mao-de-ferro', topico: 'mao11' });
   });
 
+  test('mão de 10 do mineiro (2·4·8·10·12): jogar vale 4 e correr dá 2, como na mesa', () => {
+    const decide = distribuida(MINEIRO, undefined, [10, 3]);
+    expect(decide.fase).toBe('decisaoMao10');
+    const meu = passo(decide, 0)!;
+    expect(meu).toMatchObject({ id: 'mao-de-11', titulo: 'Mão de 10' });
+    expect(meu.texto).toContain('Jogar: a mão vale 4. Correr: eles levam 2.');
+    expect(passo(decide, 1)!.texto).toContain('se jogam (vale 4) ou correm (vocês levam 2)');
+    // Paulista (1·3·6·9·12) continua 3 e 1.
+    const paulista = distribuida(PAULISTA, undefined, [11, 3]);
+    expect(passo(paulista, 0)!.texto).toContain('Jogar: a mão vale 3. Correr: eles levam 1.');
+    expect(passo(paulista, 1)!.texto).toContain('se jogam (vale 3) ou correm (vocês levam 1)');
+  });
+
   test('cangada: empilhar (texto do mineiro diz que vale a de baixo) e mostrar na vez', () => {
     const MAOS = [['3o', '5o', '6o'], ['3e', '2e', '6e'], ['4o', '5e', 'Qo'], ['4e', '5c', 'Qe']];
     let s = jogar(distribuida(MINEIRO, MAOS), [[0, 0], [1, 0], [2, 0], [3, 0]]);

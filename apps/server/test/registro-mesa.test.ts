@@ -1,5 +1,5 @@
 import { botFacil, type Cadeira, type Dupla, ehFamilia, type EstadoPartida, janelaDeFamilia, mulberry32, novaPartida, REGRAS_RANQUEADA } from '@truco/engine';
-import { asc } from 'drizzle-orm';
+import { asc, eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { Banco } from '../src/banco/banco';
 import { auditoria, participacoes, partidas } from '../src/banco/schema';
@@ -7,6 +7,7 @@ import { Mesa, type Relogio } from '../src/mesa/Mesa';
 import { RegistroMesa } from '../src/registroMesa';
 import { TEMPOS } from './mesa-helpers';
 import { bloqueioAte, ratingDe } from '../src/repo/partidas';
+import { movimentar, saldosDe } from '../src/repo/carteira';
 import { criarUsuario } from '../src/repo/usuarios';
 import { servicosDeTeste } from '../src/servicos';
 import { type BancoDeTeste, bancoDeTeste } from './banco-helpers';
@@ -323,6 +324,33 @@ describe('RegistroMesa', () => {
     const [ga, pe] = pediu === 0 ? [ana, bia] : [bia, ana];
     expect((await ratingDe(b.db, ga.id, 'mineiro')).elo).toBe(1016);
     expect((await ratingDe(b.db, pe.id, 'mineiro')).elo).toBe(984);
+  });
+
+  test('revanche: cadeira que virou bot sai do registro, não é gravada como humana nem paga o cacife', async () => {
+    const s = servicosDeTeste(b.db, { agora: () => T0 });
+    const ana = await criarUsuario(b.db, { apelidoBase: 'ana' });
+    const bia = await criarUsuario(b.db, { apelidoBase: 'bia' });
+    for (const id of [ana.id, bia.id]) await b.db.transaction((tx) => movimentar(tx, id, 'fichas', 1000, 'ajuste_admin'));
+    const r = new RegistroMesa(s, { variante: 'paulista', modo: 'privada', formato: null, cacife: 100 });
+    r.sentou({ cadeira: 0, usuarioId: ana.id, nome: 'ana' });
+    r.sentou({ cadeira: 1, usuarioId: bia.id, nome: 'bia' });
+    r.iniciou([0, 1]);
+    r.terminou(fimDe(0, [12, 3]));
+    await r.ocioso();
+    const fichasBia = (await saldosDe(b.db, bia.id)).fichas;
+    // Bia saiu depois do fim (ou caiu e virou bot na revanche): a Mesa só tem a Ana como humana.
+    r.iniciou([0]);
+    await r.ocioso();
+    const [, p2] = await b.db.select().from(partidas).orderBy(asc(partidas.id));
+    const ps = await b.db.select().from(participacoes).where(eq(participacoes.partidaId, p2.id)).orderBy(asc(participacoes.cadeira));
+    expect(ps.map((p) => [p.usuarioId, p.humano])).toEqual([
+      [ana.id, true],
+      [null, false],
+      [null, false],
+      [null, false],
+    ]);
+    expect((await saldosDe(b.db, bia.id)).fichas).toBe(fichasBia);
+    expect(r.temUsuario(bia.id)).toBe(false);
   });
 
   test('denúncia (F6.5): grava na auditoria quem denunciou, o alvo, o motivo e a partida; uma por alvo', async () => {

@@ -57,6 +57,29 @@ describe('segurar e arrastar a carta', () => {
     expect(aoJogar).toHaveBeenCalledTimes(1);
   });
 
+  test('a carta deixa de ser jogável no meio do arrasto (prazo acabou): volta ao lugar e soltar não joga', () => {
+    const aoJogar = vi.fn();
+    const props = { cobriveis: [], variante: 'mineiro' as const, vira: null, aoJogar };
+    const { rerender } = render(<Mao cartas={[...cartas]} jogaveis={[0, 1, 2]} {...props} />);
+    const el = screen.getByRole('button', { name: /^7 de copas/ });
+    fireEvent.pointerDown(el, { pointerId: 1, button: 0, clientX: 100, clientY: 500 });
+    fireEvent.pointerMove(el, { pointerId: 1, clientX: 120, clientY: 450 });
+    expect(el).toHaveClass('arrastando');
+
+    rerender(<Mao cartas={[...cartas]} jogaveis={[]} {...props} />);
+    expect(el).not.toHaveClass('arrastando');
+    expect(el.style.translate).toBe('');
+    fireEvent.pointerUp(el, { pointerId: 1, clientX: 120, clientY: 500 - DISTANCIA_JOGAR - 50 });
+    expect(aoJogar).not.toHaveBeenCalled();
+
+    // A mão muda (a carta saiu por tempo) e a vez volta: nenhuma outra carta herda o deslocamento.
+    rerender(<Mao cartas={[cartas[0], cartas[2]]} jogaveis={[0, 1]} {...props} />);
+    for (const b of screen.getAllByRole('button')) {
+      expect(b).not.toHaveClass('arrastando');
+      expect(b.style.translate).toBe('');
+    }
+  });
+
   test('enquanto arrasta, a carta acompanha e avisa quando soltar já joga', () => {
     montar();
     const el = screen.getByRole('button', { name: /^7 de copas/ });

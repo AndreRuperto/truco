@@ -2,7 +2,7 @@ import { type Cadeira, type Dupla, duplaDe, type Variante } from '@truco/engine'
 import { and, asc, desc, eq, gt, isNotNull, isNull, sql } from 'drizzle-orm';
 import type { Formato, ItemHistorico, LinhaRanking, PerfilApi, RatingVariante } from '../api/tipos';
 import type { Banco } from '../banco/banco';
-import { bloqueiosFila, participacoes, partidas, ratings, usuarios, VARIANTES } from '../banco/schema';
+import { bloqueiosFila, carteiras, participacoes, partidas, ratings, usuarios, VARIANTES } from '../banco/schema';
 import type { ModoMesa } from '../mesa/protocolo';
 import { conquistasDe } from '../ranking/conquistas';
 import { ELO_INICIAL, novosPontos, patenteDe, proximaPatente } from '../ranking/elo';
@@ -10,7 +10,7 @@ import { type Contadores, contadoresZerados, percentual } from '../ranking/estat
 import { deltaAbandono, deltasDoFim, type JogadorRanqueado } from '../ranking/resultado';
 import { cacifeEfetivo, dividirPote } from '../loja/regras';
 import { LIMITE_MESMO_GRUPO_24H } from '../ranking/mesmoGrupo';
-import { movimentar, saldosDe } from './carteira';
+import { movimentar } from './carteira';
 
 /** O que `Banco` e uma transação têm em comum (o que as funções abaixo usam). */
 type Exec = Pick<Banco, 'select' | 'insert' | 'update' | 'delete'>;
@@ -124,7 +124,12 @@ export async function iniciarPartidaComCacife(db: Banco, i: InicioPartida, agora
     let cacife = 0;
     if ((i.cacife ?? 0) > 0 && asDuas) {
       const saldos = [];
-      for (const a of quem) saldos.push((await saldosDe(tx, a.usuarioId)).fichas);
+      // FOR UPDATE: uma compra noutra aba espera o débito, em vez de baixar o saldo entre a leitura e o
+      // débito (SaldoInsuficiente derrubaria a gravação). Em ordem de id: duas mesas não se travam.
+      for (const a of [...quem].sort((x, y) => x.usuarioId - y.usuarioId)) {
+        const [c] = await tx.select({ fichas: carteiras.fichas }).from(carteiras).where(eq(carteiras.usuarioId, a.usuarioId)).for('update');
+        saldos.push(c?.fichas ?? 0);
+      }
       cacife = cacifeEfetivo(i.cacife ?? 0, saldos);
     }
     if (cacife === 0) return { id: p.id, cacife: 0, pote: 0 };

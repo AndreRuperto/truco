@@ -121,15 +121,17 @@ export function passoDoTutorial(msg: MsgEstado, nome: (c: Cadeira) => string): P
     };
   }
   if (v.fase === 'decisaoMao10') {
+    // Jogar sobe a mão um degrau na escada; correr entrega o primeiro (mineiro 4 e 2, paulista 3 e 1).
+    const [correr, jogando] = ESCADAS[v.regras.pontuacao];
     return tem('mao10')
       ? {
           id: 'mao-de-11',
           titulo: `Mão de ${limite}`,
-          texto: `Vocês chegaram a ${limite}: veja as cartas do parceiro e decida. Jogar: a mão vale 3. Correr: eles levam 1. Ela já é trucada: pedir truco nela entrega a mão.`,
+          texto: `Vocês chegaram a ${limite}: veja as cartas do parceiro e decida. Jogar: a mão vale ${jogando}. Correr: eles levam ${correr}. Ela já é trucada: pedir truco nela entrega a mão.`,
           topico: 'mao11',
           repete: true,
         }
-      : { id: 'mao-de-11-outro', titulo: `Mão de ${limite}`, texto: `Eles chegaram a ${limite} e estão decidindo se jogam (vale 3) ou correm (vocês levam 1).`, topico: 'mao11' };
+      : { id: 'mao-de-11-outro', titulo: `Mão de ${limite}`, texto: `Eles chegaram a ${limite} e estão decidindo se jogam (vale ${jogando}) ou correm (vocês levam ${correr}).`, topico: 'mao11' };
   }
   if (v.fase === 'empilhando') {
     return {

@@ -1,5 +1,8 @@
+import type { PGlite } from '@electric-sql/pglite';
 import { eq } from 'drizzle-orm';
+import { drizzle as drizzlePglite } from 'drizzle-orm/pglite';
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
+import * as schema from '../src/banco/schema';
 import { partidas } from '../src/banco/schema';
 import { contadoresZerados } from '../src/ranking/estatisticas';
 import { movimentar, saldosDe } from '../src/repo/carteira';
@@ -63,6 +66,20 @@ describe('cacife na partida', () => {
     const p = await iniciar([humano(0, ana), humano(1, bia), bot(2), bot(3)], 500);
     expect(p).toMatchObject({ cacife: 60, pote: 120 });
     expect([await fichas(ana), await fichas(bia)]).toEqual([940, 0]);
+  });
+
+  test('trava as carteiras dos pagantes (FOR UPDATE) antes de calcular o cacife: uma compra noutra aba espera o débito', async () => {
+    // O PGlite tem uma conexão só e não intercala transações; confere-se a trava nas consultas.
+    const ana = await comFichas('ana', 1000);
+    const bia = await comFichas('bia', 1000);
+    const sqls: string[] = [];
+    const db = drizzlePglite({ client: (b.db as unknown as { $client: PGlite }).$client, schema, logger: { logQuery: (q) => void sqls.push(q) } });
+    const p = await iniciarPartidaComCacife(db, { variante: 'paulista', modo: 'privada', formato: null, assentos: [humano(0, ana), humano(1, bia), bot(2), bot(3)], cacife: 100 }, T0);
+    expect(p).toMatchObject({ cacife: 100, pote: 200 });
+    const debito = sqls.findIndex((q) => /^update "carteiras"/i.test(q));
+    expect(debito).toBeGreaterThan(0);
+    const travadas = sqls.slice(0, debito).filter((q) => /^select .* from "carteiras" .* for update$/i.test(q));
+    expect(travadas).toHaveLength(2);
   });
 
   test('sem pagante numa das duplas, ou com saldo zero, não há cacife', async () => {

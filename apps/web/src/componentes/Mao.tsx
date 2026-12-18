@@ -44,6 +44,10 @@ export function Mao({ cartas, jogaveis, cobriveis, variante, vira, aoJogar, pilh
   // Segurar e arrastar: a carta segue o dedo/mouse; soltar acima da mão joga, perto dela volta.
   const [arrasto, setArrasto] = useState<Arrasto | null>(null);
   const ignorarClique = useRef(false);
+  // A mão ou as jogáveis mudaram no meio do arrasto (o prazo acabou, a carta saiu): a carta volta ao
+  // lugar e o `indice` guardado não desloca outra. Chave em texto: cada estado traz arrays novos.
+  const chaveMao = `${cartas.map((c) => (c ? idCarta(c) : '-')).join()}|${jogaveis.join()}`;
+  useEffect(() => setArrasto(null), [chaveMao]);
   const jogar = (i: number) => {
     aoJogar(i, cobrindo);
     setCobrir(false);
@@ -65,10 +69,11 @@ export function Mao({ cartas, jogaveis, cobriveis, variante, vira, aoJogar, pilh
       return { ...a, dx, dy, moveu: a.moveu || Math.hypot(dx, dy) > LIMIAR_ARRASTO };
     });
   };
-  const soltar = (e: EventoPonteiro<HTMLButtonElement>) => {
+  const soltar = (ok: boolean, e: EventoPonteiro<HTMLButtonElement>) => {
     const a = arrasto;
     if (!a || a.id !== e.pointerId) return;
     setArrasto(null);
+    if (!ok) return; // deixou de ser jogável: só encerra o arrasto
     const moveu = a.moveu || Math.hypot(e.clientX - a.x0, e.clientY - a.y0) > LIMIAR_ARRASTO;
     if (!moveu) return; // foi um toque: o clique cuida
     ignorarClique.current = true;
@@ -94,7 +99,7 @@ export function Mao({ cartas, jogaveis, cobriveis, variante, vira, aoJogar, pilh
               style={meu ? { translate: `${meu.dx}px ${meu.dy}px` } : undefined}
               onPointerDown={ok ? (e) => pegar(i, e) : undefined}
               onPointerMove={ok ? mover : undefined}
-              onPointerUp={ok ? soltar : undefined}
+              onPointerUp={(e) => soltar(ok, e)}
               onPointerCancel={() => setArrasto(null)}
               onClick={() => {
                 if (ignorarClique.current) {

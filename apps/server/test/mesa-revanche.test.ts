@@ -44,6 +44,8 @@ describe('revanche na mesma mesa', () => {
     t.mesa.revanche('a');
     expect(t.estado('a')!.visao!.fase).not.toBe('fimPartida');
     expect(t.estado('a')!.cadeiras[2].tipo).toBe('bot');
+    // Quem caiu e virou bot deixa de contar como humano (o registro tira a cadeira dele).
+    expect(t.mesa.cadeirasHumanas()).toEqual([0]);
     const r = ateOFim({ modo: 'ranqueada' });
     expect(r.estado('a')!.revanche).toBeNull();
     r.mesa.revanche('a');
