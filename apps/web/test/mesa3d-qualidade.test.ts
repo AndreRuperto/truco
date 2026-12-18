@@ -47,6 +47,16 @@ describe('MedidorFps', () => {
     expect(rodar(m, FPS_MINIMO + 6, JANELA_S * 4)).toBe(0);
   });
 
+  test('mesa parada (limite de 30 FPS): os quadros ociosos não contam, mesmo saindo a ~20 FPS em tela de 60 Hz', () => {
+    const m = new MedidorFps(false);
+    // 60 Hz com variação do relógio: 2 quadros ficam pouco abaixo de 1/30 s e o desenho sai no 3º.
+    let pedidos = 0;
+    for (let t = 0; t < JANELA_S * 4; t += 3 / 60) if (m.registrar(3 / 60, true)) pedidos++;
+    expect(pedidos).toBe(0);
+    // A mesa voltou a se mexer e o aparelho é lento de verdade: aí desce.
+    expect(rodar(m, 10, JANELA_S * 2)).toBe(1);
+  });
+
   test('nível forçado pela URL nunca muda', () => {
     const m = new MedidorFps(true);
     expect(rodar(m, 5, JANELA_S * 4)).toBe(0);

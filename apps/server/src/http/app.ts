@@ -232,6 +232,8 @@ export function configurarApp(app: Application, s: Servicos, x: ExtrasApp = {}):
     const digitado = typeof req.body?.apelido === 'string' ? req.body.apelido.trim().toLowerCase() : '';
     if (digitado !== u.apelido.toLowerCase()) return void res.status(400).json({ erro: 'digite o seu apelido para confirmar' });
     await excluirConta(s.banco, u.id, s.agora());
+    // Como no banimento: os WebSockets abertos (mesa, fila) guardam o apelido antigo e cairiam fora da anonimização.
+    x.derrubarConta?.(u.id);
     log.info('conta_removida', { usuarioId: u.id });
     res.setHeader('Set-Cookie', cookieApagado(s.producao));
     res.status(204).end();

@@ -8,7 +8,7 @@ import { auditoria, bloqueiosFila, participacoes, partidas } from '../src/banco/
 import { LimiteTaxa } from '../src/auth/limite';
 import { FilaRoom } from '../src/FilaRoom';
 import { MesaRoom } from '../src/MesaRoom';
-import { chaveRegras, SAIDA_CONTA_SUSPENSA, SAIDA_PARTIDA_CANCELADA } from '../src/mesa/protocolo';
+import { chaveRegras, SAIDA_CADEIRA_PERDIDA, SAIDA_CONTA_SUSPENSA, SAIDA_PARTIDA_CANCELADA } from '../src/mesa/protocolo';
 import { ratingDe } from '../src/repo/partidas';
 import { itemPorId } from '../src/loja/catalogo';
 import { movimentar, saldosDe } from '../src/repo/carteira';
@@ -789,6 +789,33 @@ describe('queda e volta (F4.3)', () => {
     await volta.leave(true);
     await esperarAsync(async () => (await banco.db.select().from(participacoes).where(eq(participacoes.usuarioId, ana.u.id)))[0].abandonou);
   });
+
+  test('quem volta depois que a revanche começou sem ele sai com SAIDA_CADEIRA_PERDIDA (não fica congelado)', async () => {
+    const tempos = MesaRoom.tempos;
+    // Ninguém joga: o prazo de cada humano esgota em 5 ms e a jogada automática decide.
+    MesaRoom.tempos = { botMs: 1, pausaMaoMs: 1, jogadaMs: 5, ritualMs: 5, conferirMs: 5, janelaFamiliaMs: 1, distribuicaoMs: 1 };
+    try {
+      const sala = await new Client(URL_TESTE).create('mesa', { variante: 'mineiro', humanos: 2, nome: 'Ana', modo: 'privada' });
+      const ma = coletor(sala);
+      const salaBia = await new Client(URL_TESTE).joinById(sala.roomId, { nome: 'Bia' });
+      await esperar(() => !!ma.estado?.some((x) => x.visao?.fase === 'fimPartida'), 25_000);
+      const token = salaBia.reconnectionToken;
+      // Bia cai no fim (queda, não saída): a cadeira fica guardada pelo prazo de reconexão.
+      // Sem a volta automática do SDK: ela só volta depois da revanche.
+      salaBia.reconnection.enabled = false;
+      salaBia.connection.close(4010, 'queda simulada');
+      // Dois humanos na privada: parceiros, Bia na cadeira 2.
+      await esperar(() => ma.estado?.at(-1)?.cadeiras[2].conectado === false);
+      sala.send('revanche');
+      await esperar(() => ma.estado?.at(-1)?.cadeiras[2].tipo === 'bot' && ma.estado?.at(-1)?.visao?.fase !== 'fimPartida');
+
+      // Sem cadeira, a volta é recusada com um código próprio (antes era aceita e nada chegava).
+      await expect(new Client(URL_TESTE).reconnect(token)).rejects.toMatchObject({ code: SAIDA_CADEIRA_PERDIDA });
+      await sala.leave();
+    } finally {
+      MesaRoom.tempos = tempos;
+    }
+  }, 40_000);
 });
 
 describe('conta suspensa (auditoria de segurança 2026-11-10)', () => {
@@ -875,6 +902,37 @@ describe('mesa com cacife', () => {
     expect((await saldosDe(banco.db, ana.id)).fichas).toBe(900);
     expect((await saldosDe(banco.db, bia.id)).fichas).toBe(900);
   });
+
+  test('revanche depois que o outro saiu: quem saiu não é gravado nem paga o cacife da nova partida', async () => {
+    const tempos = MesaRoom.tempos;
+    // Ninguém joga: o prazo de cada humano esgota em 5 ms e a jogada automática decide.
+    MesaRoom.tempos = { botMs: 1, pausaMaoMs: 1, jogadaMs: 5, ritualMs: 5, conferirMs: 5, janelaFamiliaMs: 1, distribuicaoMs: 1 };
+    try {
+      const { u: ana, cliente: ca } = await logadoCom('ana@x.com', 1000);
+      const { u: bia, cliente: cb } = await logadoCom('bia@x.com', 1000);
+      const sala = await ca.joinOrCreate('mesa', { humanos: 2, cacife: 100 });
+      const ma = coletor(sala);
+      const outra = await cb.joinOrCreate('mesa', { humanos: 2, cacife: 100 });
+      await esperar(() => !!ma.estado?.some((x) => x.visao?.fase === 'fimPartida'), 25_000);
+      await esperarAsync(async () => (await banco.db.select().from(partidas))[0]?.terminadaEm != null);
+      const fichasBia = (await saldosDe(banco.db, bia.id)).fichas;
+
+      // Bia fecha a aba depois do fim: a cadeira dela vira bot; Ana pede revanche sozinha.
+      await outra.leave();
+      await esperar(() => ma.estado?.at(-1)?.cadeiras[1].tipo === 'bot');
+      sala.send('revanche');
+      await esperarAsync(async () => (await banco.db.select().from(partidas)).length === 2);
+      await esperar(() => ma.estado?.at(-1)?.visao?.fase !== 'fimPartida' && ma.estado?.at(-1)?.cacife?.efetivo !== undefined);
+
+      const [, p2] = await banco.db.select().from(partidas).orderBy(partidas.id);
+      const ps = await banco.db.select().from(participacoes).where(eq(participacoes.partidaId, p2.id));
+      expect(ps.filter((x) => x.humano).map((x) => x.usuarioId)).toEqual([ana.id]);
+      expect(ps.some((x) => x.usuarioId === bia.id)).toBe(false);
+      expect((await saldosDe(banco.db, bia.id)).fichas).toBe(fichasBia);
+    } finally {
+      MesaRoom.tempos = tempos;
+    }
+  }, 40_000);
 
   test('joinOrCreate não junta mesas de cacifes diferentes', async () => {
     const { cliente: ca } = await logadoCom('ana@x.com', 1000);

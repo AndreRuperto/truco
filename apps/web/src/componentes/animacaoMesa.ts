@@ -841,6 +841,7 @@ class AnimadorRitual {
 export function useAnimacaoRitual(movimentos: readonly Movimento[] | undefined, minha: Cadeira, camada: RefObject<HTMLElement>) {
   const visto = useRef<number | null>(null);
   const animador = useRef<AnimadorRitual | null>(null);
+  const camadaDoAnimador = useRef<HTMLElement | null>(null);
 
   useLayoutEffect(() => {
     const lista = movimentos ?? [];
@@ -851,6 +852,13 @@ export function useAnimacaoRitual(movimentos: readonly Movimento[] | undefined, 
     if (desde === null || ultimo < desde || movimentoReduzido()) return;
     const capa = camada.current;
     if (!capa) return;
+    // A camada só existe no Tampo (2D): ir ao 3D e voltar monta outra div; o animador da antiga
+    // (fora do DOM) larga o que tinha e dá lugar a um novo.
+    if (animador.current && camadaDoAnimador.current !== capa) {
+      animador.current.limpar();
+      animador.current = null;
+    }
+    camadaDoAnimador.current = capa;
     const ani = (animador.current ??= new AnimadorRitual(capa));
     for (const { id, msg } of lista) if (id > desde) ani.tocar(msg, minha);
   }, [movimentos, minha, camada]);

@@ -1,6 +1,7 @@
 import type { Room } from '@colyseus/sdk';
 import type { OpcoesEntrada } from '../logica/lobby';
-import type { Loja, SalaLike } from './loja';
+import { SAIDA_CADEIRA_PERDIDA } from '@truco/protocolo';
+import { AVISO_CADEIRA_PERDIDA, type Loja, type SalaLike } from './loja';
 import { importarComRecarga } from './recarga';
 import { urlServidor } from './url';
 
@@ -91,6 +92,7 @@ const RESERVA_EXPIRADA = 524; // MATCHMAKE_EXPIRED: token vencido ou reserva ven
 function fimDaReconexao(e: unknown): string | null {
   const code = (e as { code?: unknown } | null)?.code;
   const texto = mensagem(e);
+  if (code === SAIDA_CADEIRA_PERDIDA) return AVISO_CADEIRA_PERDIDA;
   if (code === SALA_DESCARTADA || /disposed|not found/i.test(texto)) {
     return 'A mesa foi encerrada (você ficou fora por muito tempo, o servidor reiniciou ou a partida acabou). Entre de novo para jogar.';
   }

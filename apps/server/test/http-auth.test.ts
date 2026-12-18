@@ -355,6 +355,21 @@ describe('excluir a conta (F6.4)', () => {
     expect(nova.id).not.toBe(eu.id);
   });
 
+  test('derruba as conexões de mesa e fila da conta excluída (nenhuma participação nova com o apelido antigo)', async () => {
+    const derrubadas: number[] = [];
+    const outro = await subirApp(s, { derrubarConta: (id) => void derrubadas.push(id) });
+    try {
+      expect((await outro.pedir('/api/auth/link', { corpo: { email: 'ana@x.com' } })).status).toBe(204);
+      const link = extrairLink(s.caixaTeste!.enviados.at(-1)!.texto)!;
+      const cookie = cookieDe((await outro.pedir('/api/auth/link/confirmar', { corpo: { token: tokenDoLink(link) } })).setCookie);
+      const eu = (await outro.pedir('/api/eu', { cookie })).json.usuario;
+      expect((await outro.pedir('/api/eu', { metodo: 'DELETE', corpo: { apelido: 'ana' }, cookie })).status).toBe(204);
+      expect(derrubadas).toEqual([eu.id]);
+    } finally {
+      await outro.fechar();
+    }
+  });
+
   test('ninguém pode escolher um apelido de conta removida', async () => {
     const cookie = await entrarPorLink('ana@x.com');
     expect((await app.pedir('/api/eu', { metodo: 'PATCH', corpo: { apelido: 'Jogador removido 7' }, cookie })).status).toBe(400);

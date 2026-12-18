@@ -327,6 +327,15 @@ describe('loja', () => {
     expect(tokens.at(-1)).toBeNull();
   });
 
+  test('cadeira perdida na revanche (4022): vai ao início, avisa e esquece o token, sem ficar em "reconectando"', () => {
+    const { loja, sala, tokens } = montar();
+    loja.conectar(sala);
+    sala.receber('estado', msgEstado(distribuida(PAULISTA)));
+    sala.emit('leave', 4022);
+    expect(loja.getSnapshot()).toMatchObject({ status: 'fora', erro: { mensagem: 'A revanche começou sem você: um bot ficou com a sua cadeira.' } });
+    expect(tokens.at(-1)).toBeNull();
+  });
+
   test('queda involuntária preserva a cadeira e mantém recuperação automática', () => {
     const { loja, sala, tokens } = montar();
     loja.conectar(sala);

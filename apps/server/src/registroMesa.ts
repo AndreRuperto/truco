@@ -73,8 +73,12 @@ export class RegistroMesa {
   /**
    * A gravação roda depois (microtarefa): o `sentar` do último humano dispara o início
    * antes de a sala chamar `sentou` para ele.
+   *
+   * `cadeirasHumanas` (as da Mesa agora): quem saiu depois do fim ou caiu antes da revanche
+   * virou bot e sai do registro, para não ser gravado nem pagar o cacife da partida nova.
    */
-  iniciou(): void {
+  iniciou(cadeirasHumanas?: readonly Cadeira[]): void {
+    if (cadeirasHumanas) for (const c of CADEIRAS) if (!cadeirasHumanas.includes(c)) this.humanos.delete(c);
     const s = this.s;
     if (!s || this.desligando) return;
     // Revanche na mesma sala: contadores do zero; a partida anterior já foi gravada.

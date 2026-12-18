@@ -844,7 +844,7 @@ export const criarCena3D: CriarCena3D = (container, opcoes) => {
     renderer.render(cena, camera);
     rotulos.render(cena, camera);
     balaoNoQuadro();
-    if (medidor.registrar(desde)) {
+    if (medidor.registrar(desde, ocioso)) {
       const abaixo = nivelAbaixo(nivel);
       if (abaixo) aplicarNivel(abaixo);
     }

@@ -38,6 +38,8 @@ export const SAIDA_PARTIDA_CANCELADA = 4020;
 export const SAIDA_FILA_SUBSTITUIDA = 4011;
 /** Close code: a conta foi suspensa pelo admin; a cadeira não fica guardada (vira abandono). */
 export const SAIDA_CONTA_SUSPENSA = 4021;
+/** Close code: quem caiu voltou depois que a revanche começou sem ele (a cadeira já é de um bot). */
+export const SAIDA_CADEIRA_PERDIDA = 4022;
 
 export const ehSinal = (x: unknown): x is Sinal => (SINAIS as readonly unknown[]).includes(x);
 export const ehFala = (x: unknown): x is Fala => (FALAS as readonly unknown[]).includes(x);

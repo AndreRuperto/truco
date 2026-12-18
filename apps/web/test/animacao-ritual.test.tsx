@@ -66,6 +66,32 @@ describe('useAnimacaoRitual', () => {
     expect(() => vi.runAllTimers()).not.toThrow();
   });
 
+  test('2D, 3D e 2D de novo: os fantasmas vão para a camada nova, não para a que saiu do DOM', () => {
+    const animar = vi.fn(() => ({ cancel: vi.fn(), onfinish: null, oncancel: null }) as unknown as Animation);
+    const original = HTMLElement.prototype.animate;
+    HTMLElement.prototype.animate = animar;
+    try {
+      // `key` diferente = o Tampo montou outra div (a camada só existe no 2D).
+      function PalcoTrocado({ movimentos, vez }: { movimentos: Movimento[]; vez: number }) {
+        const camada = useRef<HTMLDivElement>(null);
+        useAnimacaoRitual(movimentos, 0, camada);
+        return (
+          <div>
+            <div data-testid="monte" />
+            <div key={vez} ref={camada} data-testid={`camada-${vez}`} />
+          </div>
+        );
+      }
+      const { rerender } = render(<PalcoTrocado movimentos={[]} vez={1} />);
+      rerender(<PalcoTrocado movimentos={[riffle(1)]} vez={1} />);
+      expect(screen.getByTestId('camada-1').querySelector('.fantasma-ritual')).not.toBeNull();
+      rerender(<PalcoTrocado movimentos={[riffle(1), riffle(2)]} vez={2} />);
+      expect(screen.getByTestId('camada-2').querySelector('.fantasma-ritual')).not.toBeNull();
+    } finally {
+      HTMLElement.prototype.animate = original;
+    }
+  });
+
   test('prefers-reduced-motion: nada se move', () => {
     vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: true }));
     const { rerender } = render(<Palco movimentos={[]} />);
