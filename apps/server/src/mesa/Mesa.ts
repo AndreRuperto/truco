@@ -287,6 +287,11 @@ export class Mesa {
     return i < 0 ? null : (i as Cadeira);
   }
 
+  /** Cadeiras com humano sentado (conectado ou não); as que viraram bot ficam de fora. */
+  cadeirasHumanas(): Cadeira[] {
+    return CADEIRAS.filter((c) => this.humanoNaVez(c));
+  }
+
   /** Dica (carta sinalizada pelo parceiro) que a cadeira tem nesta mão. Exposto para testes/depuração. */
   dicaPara(c: Cadeira): Carta | null {
     return this.dicas[c];

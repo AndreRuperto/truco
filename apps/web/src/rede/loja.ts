@@ -1,6 +1,6 @@
 import type { AcaoJogador, Cadeira } from '@truco/engine';
 import type { ResultadoDenuncia } from '../componentes/Denunciar';
-import { type Fala, type MsgAcao, type MsgAvatares, type MsgBatida, type MsgChat, type MsgErro, type MsgEstado, type MsgFala, type MsgProvocacao, type MsgSinal, SAIDA_CONTA_SUSPENSA, SAIDA_PARTIDA_CANCELADA, type Sinal } from '@truco/protocolo';
+import { type Fala, type MsgAcao, type MsgAvatares, type MsgBatida, type MsgChat, type MsgErro, type MsgEstado, type MsgFala, type MsgProvocacao, type MsgSinal, SAIDA_CADEIRA_PERDIDA, SAIDA_CONTA_SUSPENSA, SAIDA_PARTIDA_CANCELADA, type Sinal } from '@truco/protocolo';
 import { type Evento, FALA_TEXTO, type NovoEvento, textoDaAcao } from '../logica/eventos';
 import { resumoDaVolta } from '../logica/volta';
 
@@ -75,6 +75,9 @@ export interface OpcoesLoja {
 
 /** `CloseCode.CONSENTED` do @colyseus/sdk 0.18: saída pedida (leave(true) ou o servidor). */
 export const SAIDA_CONSENTIDA = 4000;
+
+/** Aviso de `SAIDA_CADEIRA_PERDIDA`: quem caiu voltou depois que a revanche começou sem ele. */
+export const AVISO_CADEIRA_PERDIDA = 'A revanche começou sem você: um bot ficou com a sua cadeira.';
 
 const INICIAL: EstadoLoja = { status: 'fora', msg: null, eventos: [], erro: null, chat: [], salaId: null, movimentos: [] };
 
@@ -193,6 +196,11 @@ export function criarLoja(o: OpcoesLoja = {}) {
       if (code === SAIDA_CONTA_SUSPENSA) {
         largar(true);
         erro('Sua conta foi suspensa.');
+        return;
+      }
+      if (code === SAIDA_CADEIRA_PERDIDA) {
+        largar(true);
+        erro(AVISO_CADEIRA_PERDIDA);
         return;
       }
       if (code === SAIDA_PARTIDA_CANCELADA) {

@@ -61,9 +61,12 @@ export class MedidorFps {
   private janelas = 0;
   constructor(private forcado: boolean) {}
 
-  /** Um quadro desenhado, `dt` segundos depois do anterior. Devolve true quando é hora de descer. */
-  registrar(dt: number): boolean {
-    if (this.forcado) return false;
+  /**
+   * Um quadro desenhado, `dt` segundos depois do anterior. Devolve true quando é hora de descer.
+   * `ocioso`: a mesa parada limita a 30 FPS (em 60 Hz sai a ~20), o que não diz nada do aparelho; não conta.
+   */
+  registrar(dt: number, ocioso = false): boolean {
+    if (this.forcado || ocioso) return false;
     this.tempo += dt;
     this.quadros++;
     if (this.tempo < JANELA_S) return false;

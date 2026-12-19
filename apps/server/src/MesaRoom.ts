@@ -2,7 +2,7 @@ import { type AuthContext, type Client, ErrorCode, Room, type RoomException, typ
 import type { Cadeira } from '@truco/engine';
 import { randomInt, randomUUID } from 'node:crypto';
 import { Mesa, type Tempos } from './mesa/Mesa';
-import { filtroDaSala, limparNome, opcoesDaSala, SAIDA_CONTA_SUSPENSA, SAIDA_PARTIDA_CANCELADA, temposDaMesa } from './mesa/protocolo';
+import { filtroDaSala, limparNome, opcoesDaSala, SAIDA_CADEIRA_PERDIDA, SAIDA_CONTA_SUSPENSA, SAIDA_PARTIDA_CANCELADA, temposDaMesa } from './mesa/protocolo';
 import { RegistroMesa } from './registroMesa';
 import { saldosDe } from './repo/carteira';
 import { visualDe } from './repo/loja';
@@ -263,7 +263,7 @@ export class MesaRoom extends Room {
       aoIniciar: () => {
         this.lock().catch((e) => log.erro('mesa_falha_trancar', { sala: this.roomId, erro: e }));
         if (this.reservados) MesaRoom.ranqueadasIniciadas.add(this.roomId);
-        this.registro.iniciou();
+        this.registro.iniciou(this.mesa.cadeirasHumanas());
       },
       aoTerminar: (s) => {
         this.registro.terminou(s);
@@ -358,6 +358,8 @@ export class MesaRoom extends Room {
   onReconnect(client: Client) {
     // Reconexão que já estava pendente quando a conta foi suspensa.
     if (this.suspensa(client)) return void this.kickClient(client.sessionId, SAIDA_CONTA_SUSPENSA);
+    // A revanche começou sem quem caiu e a cadeira virou bot: não há estado para mandar.
+    if (this.mesa.cadeiraDe(client.sessionId) === null) return void this.kickClient(client.sessionId, SAIDA_CADEIRA_PERDIDA);
     this.mesa.reconectar(client.sessionId);
   }
 

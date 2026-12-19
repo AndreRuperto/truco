@@ -157,6 +157,15 @@ describe('tentarReconectar', () => {
     expect(loja.getSnapshot()).toMatchObject({ status: 'fora', erro: { mensagem: 'A sessão da mesa expirou. Entre novamente para jogar.' } });
   });
 
+  test('cadeira perdida na revanche (código 4022): apaga o token e explica, sem continuar tentando', async () => {
+    gravarToken('r1:t1');
+    const cliente = { joinOrCreate: vi.fn(), reconnect: vi.fn(async () => Promise.reject(erroColyseus('', 4022))) };
+    const loja = novaLoja();
+    expect(await tentarReconectar(loja, cliente)).toBe(false);
+    expect(lerToken()).toBeNull();
+    expect(loja.getSnapshot()).toMatchObject({ status: 'fora', erro: { mensagem: 'A revanche começou sem você: um bot ficou com a sua cadeira.' } });
+  });
+
   test('servidor fora do ar (sem resposta): continua tentando e guarda o token', async () => {
     gravarToken('r1:t1');
     const cliente = { joinOrCreate: vi.fn(), reconnect: vi.fn(async () => Promise.reject(new TypeError('Failed to fetch'))) };
