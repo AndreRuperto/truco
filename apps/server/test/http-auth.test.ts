@@ -2,7 +2,8 @@ import { eq } from 'drizzle-orm';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from 'vitest';
 import { extrairLink } from '../src/auth/emails';
 import { LimiteTaxa } from '../src/auth/limite';
-import { carteiras, lancamentos, linksMagicos, participacoes, partidas, ratings, sessoes, usuarios } from '../src/banco/schema';
+import { auditoria, carteiras, lancamentos, linksMagicos, participacoes, partidas, ratings, sessoes, usuarios } from '../src/banco/schema';
+import { registrarAuditoria } from '../src/repo/auditoria';
 import { criarUsuario } from '../src/repo/usuarios';
 import { type Servicos, servicosDeTeste } from '../src/servicos';
 import { type BancoDeTeste, bancoDeTeste } from './banco-helpers';
@@ -353,6 +354,22 @@ describe('excluir a conta (F6.4)', () => {
     await entrarPorLink('ana@x.com');
     const nova = (await b.db.select().from(usuarios).where(eq(usuarios.email, 'ana@x.com')))[0];
     expect(nova.id).not.toBe(eu.id);
+  });
+
+  test('tira o apelido das denúncias contra a conta e não mexe nas denúncias contra os outros', async () => {
+    const cookie = await entrarPorLink('ana@x.com');
+    const eu = (await app.pedir('/api/eu', { cookie })).json.usuario;
+    const bia = await criarUsuario(b.db, { apelidoBase: 'bia', email: 'bia@x.com' });
+    const agora = new Date();
+    const detalhe = (nome: string) => ({ partidaId: 7, cadeira: 1, nome, motivo: 'xingou' });
+    await registrarAuditoria(b.db, { adminId: bia.id, acao: 'denuncia', alvoId: eu.id, detalhe: detalhe('ana') }, agora);
+    await registrarAuditoria(b.db, { adminId: eu.id, acao: 'denuncia', alvoId: bia.id, detalhe: detalhe('bia') }, agora);
+
+    expect((await app.pedir('/api/eu', { metodo: 'DELETE', corpo: { apelido: 'ana' }, cookie })).status).toBe(204);
+
+    const linhas = await b.db.select().from(auditoria);
+    expect(linhas.find((l) => l.alvoId === eu.id)?.detalhe).toEqual(detalhe('Jogador removido'));
+    expect(linhas.find((l) => l.alvoId === bia.id)?.detalhe).toEqual(detalhe('bia'));
   });
 
   test('derruba as conexões de mesa e fila da conta excluída (nenhuma participação nova com o apelido antigo)', async () => {
