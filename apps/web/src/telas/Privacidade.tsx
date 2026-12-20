@@ -36,6 +36,16 @@ export function TelaPrivacidade() {
           <strong>Jogo:</strong> partidas, placares, estatísticas (truco pedido, aceito, corridas), Elo e patente, conquistas.
         </li>
         <li>
+          <strong>Sem conta:</strong> o apelido que você escolher aparece na mesa e fica no histórico da partida.
+        </li>
+        <li>
+          <strong>Denúncias:</strong> quem denunciou, o apelido de quem foi denunciado, a partida e o motivo escrito. Só a
+          administração do Truco vê.
+        </li>
+        <li>
+          <strong>Chat da mesa:</strong> a mensagem vai para quem está na mesa e não é guardada no banco de dados.
+        </li>
+        <li>
           <strong>Loja:</strong> saldo e extrato de Fichas e os itens que você tem. Não há compra com dinheiro, então não
           guardamos dados de pagamento.
         </li>
@@ -82,6 +92,14 @@ export function TelaPrivacidade() {
         <li>
           Ao excluir a conta, apagamos e-mail, Google, foto, apelido e ranking na hora. As partidas continuam no histórico
           de quem jogou com você, como “Jogador removido”, e o extrato de Fichas fica guardado sem identificação.
+        </li>
+        <li>
+          Denúncias continuam guardadas depois da exclusão, com “Jogador removido” no lugar do apelido. O motivo fica como foi
+          escrito.
+        </li>
+        <li>
+          O apelido usado sem conta fica no histórico da partida. Para tirar, escreva para {RESPONSAVEL.email} dizendo o
+          apelido e o dia do jogo.
         </li>
       </ul>
 

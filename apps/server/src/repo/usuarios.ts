@@ -3,7 +3,7 @@ import { randomInt } from 'node:crypto';
 import type { PerfilGoogle } from '../auth/google';
 import { gerarToken, hashToken } from '../auth/tokens';
 import type { Banco } from '../banco/banco';
-import { bloqueiosFila, linksMagicos, participacoes, ratings, sessoes, usuarios } from '../banco/schema';
+import { auditoria, bloqueiosFila, linksMagicos, participacoes, ratings, sessoes, usuarios } from '../banco/schema';
 import { AVATARES_PRONTOS, type PreferenciasMesa } from '../api/tipos';
 import { limparNome, opcoesDaSala } from '../mesa/protocolo';
 
@@ -378,7 +378,7 @@ export async function limparExpirados(db: Banco, agora: Date): Promise<{ sessoes
 /**
  * Exclusão de conta pedida pela própria pessoa (F6.4, LGPD). Anonimiza em vez de apagar: o extrato
  * (carteira, lançamentos, pedidos) e as partidas dos outros continuam de pé, mas sem e-mail, Google,
- * foto, preferências nem o apelido antigo. Sessões, links mágicos, ranking e bloqueios de fila somem.
+ * foto, preferências nem o apelido antigo (nem nas denúncias contra ela). Sessões, links mágicos, ranking e bloqueios de fila somem.
  */
 export async function excluirConta(db: Banco, id: number, agora: Date): Promise<void> {
   await db.transaction(async (tx) => {
@@ -389,6 +389,11 @@ export async function excluirConta(db: Banco, id: number, agora: Date): Promise<
     await tx.delete(ratings).where(eq(ratings.usuarioId, id));
     await tx.delete(bloqueiosFila).where(eq(bloqueiosFila.usuarioId, id));
     await tx.update(participacoes).set({ nome: NOME_REMOVIDO }).where(eq(participacoes.usuarioId, id));
+    // A denúncia copia o apelido do denunciado (`registroMesa.ts`); o motivo e a partida continuam.
+    await tx
+      .update(auditoria)
+      .set({ detalhe: sql`jsonb_set(${auditoria.detalhe}, '{nome}', to_jsonb(${NOME_REMOVIDO}::text), false)` })
+      .where(and(eq(auditoria.acao, 'denuncia'), eq(auditoria.alvoId, id)));
     await tx
       .update(usuarios)
       .set({

@@ -1,13 +1,13 @@
 /**
- * Páginas legais (F6.4, decisão D8): o texto é um rascunho até o André aprovar.
- * Ao aprovar: trocar `RASCUNHO_LEGAL` para false, preencher `RESPONSAVEL` e a data de `VIGENCIA`.
+ * Páginas legais (F6.4, decisão D8). Ao mudar o texto, atualizar `VIGENCIA`; `RASCUNHO_LEGAL` volta a true
+ * enquanto uma versão nova não for aprovada.
  */
-export const RASCUNHO_LEGAL = true;
+export const RASCUNHO_LEGAL = false;
 
-/** Quem responde pelos dados (LGPD, art. 41). A preencher antes de publicar. */
+/** Quem responde pelos dados (LGPD, art. 41). */
 export const RESPONSAVEL = {
-  nome: '[nome do responsável]',
+  nome: 'André Ruperto',
   email: 'andrerupertodev@gmail.com',
 };
 
-export const VIGENCIA = '[data de vigência]';
+export const VIGENCIA = '20 de dezembro de 2026';

@@ -47,7 +47,7 @@ Recomendações r193 a r212 no `banca/dados.json` da auditoria, todas ajustávei
 - [x] Banco intocado: coluna `carteiras.pila`, tabela `pedidos` e lançamentos antigos ficam como histórico (nenhuma migração).
 - [x] Vocabulário: "apostáveis" virou "usadas nas mesas"; textos do jogo trocaram "sobe a aposta" por "a mão vale ainda mais". Termos e Privacidade sem Pila nem InfinitePay.
 - [x] Testes: servidor 495, web 623, e2e `loja.spec.ts` e `cabecalho-saldo.spec.ts` (4) passando localmente.
-- [ ] **Termos e Privacidade:** preencher `RESPONSAVEL` (nome) e `VIGENCIA` em `apps/web/src/logica/legal.ts` (dados do André).
+- [x] **Termos e Privacidade** (20/12, no PR da branch `fix/privacidade-e-termos`; o merge é a aprovação do texto): preencher `RESPONSAVEL` (nome) e `VIGENCIA` em `apps/web/src/logica/legal.ts` (dados do André).
 - [ ] No Railway, apagar as variáveis `LOJA_PAGAMENTO` e `INFINITEPAY_*` se existirem (não fazem mais nada).
 - [ ] Quem tinha saldo de Pila (só ajustes de teste, a compra fechou em 25/11) não tem onde gastar: converter à mão por ajuste de admin, se aparecer alguém.
 - [x] Testes Playwright instáveis no CI corrigidos (06/12, PR #2): retries=1 só no CI; cliques com folga de 3 s no CI (anúncio, floreios); floreios recomeça a partida se ela acabar antes da vez de embaralhar; tutorial aceita o treinador que reabre sozinho no passo seguinte.
@@ -93,7 +93,7 @@ Próximo: Fase 7 (beta com gente de verdade). Fase 6 (acessibilidade, carga e p�
 - [x] Gate local: 1208 testes unitários; E2E 104 ok, 0 falhas.
 
 PARAR (precisam do André):
-- [ ] Aprovar o texto de Privacidade e Termos (D8); preencher `RESPONSAVEL.nome` e `VIGENCIA` (o e-mail já está) e trocar `RASCUNHO_LEGAL` para false.
+- [x] (20/12, mesmo PR) Aprovar o texto de Privacidade e Termos (D8); preencher `RESPONSAVEL.nome` e `VIGENCIA` (o e-mail já está) e trocar `RASCUNHO_LEGAL` para false.
   Idade mínima (13 anos; Pila só 18+) foi proposta minha: decidir.
 - [ ] Leitor de tela real (TalkBack/VoiceOver) e zoom 200%: NAO_EXECUTADO.
 
