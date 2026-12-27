@@ -1,5 +1,11 @@
 # Próximos passos — Truco
 
+## 27/12/2026: pendências da revisão de código de 18/12
+
+Conferidas lendo a branch principal em 27/12, sem rodar testes. As de impacto baixo não entram aqui.
+
+- [ ] Log de erro descarta a causa embrulhada pelo Drizzle (`apps/server/src/log.ts:15`). A serialização de Error não inclui cause. Esforço pequeno.
+
 ## 2026-12-09 · master · banca 7,28 (PRs #7, #8, #10)
 
 Banca `app-full-stack-node` (régua 2.1.5), resumo em `C:/projetos/_auditoria-profissional/banca/2026-12-09-truco.md`.
